@@ -497,7 +497,7 @@ function tp(el,txt,k,d,w){return new Promise(res=>{el.classList.add('cur');const
 /* split text into plain chunks and numbered markers like (১) */
 function chunks(x){const o=[];let buf=[];const fl=()=>{if(buf.length){o.push(['',buf.join('\n')]);buf=[]}};
 x.split('\n').forEach(l=>{const m=l.match(/^[\(\[]([০-৯]+)[\)\]]$/);if(m){while(buf.length&&buf[buf.length-1]==='')buf.pop();fl();o.push(['n',m[1]]);return}buf.push(l)});fl();return o}
-function pop(it){ov.classList.add('on');document.body.classList.add('modal');document.querySelector('.pbody').scrollTop=0;const M=it.p&&it.p.length>1;
+function pop(it){document.documentElement.style.setProperty('--pab-nav-bottom',Math.max(0,document.getElementById('gigaNavigation').getBoundingClientRect().bottom)+'px');ov.classList.add('on');document.body.classList.add('modal');document.querySelector('.pbody').scrollTop=0;const M=it.p&&it.p.length>1;
 document.getElementById('pk').textContent=it.c;
 document.getElementById('pt').textContent=M?it.a:(it.t===it.c?'':it.t);
 const pa=document.getElementById('pa');pa.textContent=M?'':it.a;pa.classList.toggle('au',!M&&it.a==='জয়ন্ত দাস');
@@ -623,3 +623,6 @@ function hide(){cp.style.display='none';document.body.classList.remove('modal');
 document.getElementById('cclose').onclick=hide;
 cp.addEventListener('click',e=>{if(e.target===cp)hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cp.style.display==='flex')hide()})})();
+
+function syncPabNavBottom(){document.documentElement.style.setProperty('--pab-nav-bottom',Math.max(0,document.getElementById('gigaNavigation').getBoundingClientRect().bottom)+'px')}
+addEventListener('resize',syncPabNavBottom);addEventListener('scroll',syncPabNavBottom,{passive:true});syncPabNavBottom();
