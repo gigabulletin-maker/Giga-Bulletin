@@ -182,3 +182,9 @@ body.modal{overflow:hidden}
 #lb .sl{min-width:0}
 #cpop{z-index:2147483647}
 @media(max-width:759px){#ov .pop{--pp:clamp(14px,5vw,32px)}#lb #lx{right:calc(18px + env(safe-area-inset-right,0px))}#lb .gallery-author{padding-inline:76px}}
+
+/* Keep sticky navigation visible when opening poems deep in the page. */
+body:has(#ov.on){overflow-x:clip;overflow-y:visible}
+html:has(#ov.on){overflow-y:hidden}
+body:has(#ov.on) #gigaNavigation{position:fixed;top:0;left:0;right:0;width:100%;z-index:10000}
+body:has(#ov.on) .hero{margin-top:var(--pab-nav-bottom,62px)}
