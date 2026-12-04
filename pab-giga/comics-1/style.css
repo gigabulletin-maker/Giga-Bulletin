@@ -73,6 +73,5 @@ footer{background:linear-gradient(#1c1c1d,#050505)}
 .swing,.fl{will-change:transform}
 @media(max-width:700px){.fw{filter:drop-shadow(-5px 6px 8px rgba(0,0,0,.45))}.ov{backdrop-filter:none}}
 
-/* Keep contribution dialog above shared navigation. */
 #ov.ov{z-index:2147483647}
 #ov .xb{right:0}
