@@ -1,0 +1,40 @@
+
+:root{--ink:#171717;--paper:#fff;--acid:#e8ff53;--red:#ec413e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:'Noto Serif Bengali',serif}header{background:#101010;color:#fff;position:relative;overflow:hidden;padding:clamp(58px,10vw,110px) 6vw 72px;isolation:isolate}header:before{content:' ';position:absolute;width:70vw;height:70vw;border:1px solid #ffffff20;border-radius:50%;right:-30vw;top:-35vw;box-shadow:0 0 0 8vw #ffffff05,0 0 0 17vw #ffffff04;z-index:-1}header:after{content:'';position:absolute;bottom:0;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,var(--acid) 0 52px,#111 52px 62px,var(--red) 62px 76px,#111 76px 88px)}.hero-inner{max-width:1100px;margin:auto}.eyebrow{display:flex;align-items:center;gap:15px;font:700 .9rem 'Baloo Da 2';letter-spacing:.18em;color:var(--acid)}.eyebrow:before{content:'';width:38px;height:2px;background:var(--acid)}h1{font-size:clamp(4rem,15vw,11rem);letter-spacing:-.08em;line-height:1.25;margin:5px 0 0;color:#fff;font-weight:800;transform:rotate(-2deg);text-shadow:7px 8px 0 #d63b3b}h1 span{color:var(--acid)}.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-top:40px;border-top:1px solid #555;padding-top:18px}.hero-bottom strong{font-size:clamp(1.1rem,3vw,1.8rem)}.hero-bottom small{font:700 1rem 'Baloo Da 2';color:#aaa}.sheet{max-width:1000px;margin:auto;padding:65px clamp(18px,5vw,70px) 55px}.intro-mark{font:700 .8rem 'Baloo Da 2';letter-spacing:.18em;color:#777;margin-bottom:26px}.para{font-size:clamp(1.05rem,2vw,1.22rem);line-height:2.15;text-align:justify;margin:0 0 2em;overflow-wrap:anywhere}.para:first-of-type:first-letter{float:left;font-size:4.8em;line-height:.88;font-weight:800;padding:10px 12px 0 0;color:#e2433c}.fragment{position:relative;margin:54px -4vw;padding:38px clamp(20px,5vw,55px);background:#171717;color:#fff;transform:rotate(-1deg);box-shadow:13px 13px 0 var(--acid)}.fragment p{font-size:clamp(1.18rem,3vw,1.8rem);font-weight:700;line-height:1.85;margin:0;white-space:pre-line}.fragment:before{content:'';display:block;font:700 .72rem 'Baloo Da 2';letter-spacing:.2em;color:var(--acid);margin-bottom:15px}.fragment.alt{background:#eff0e8;color:#151515;box-shadow:-12px 12px 0 #e84a42;transform:rotate(1deg)}.fragment.alt:before{color:#bc312d}.fragment.yellow{background:var(--acid);color:#151515;box-shadow:12px 12px 0 #151515;transform:rotate(-.6deg)}.fragment.yellow:before{color:#555}.margin-note{border-left:6px solid var(--red);padding:10px 22px;margin:42px 0;background:#f7f7f7}.margin-note .para{margin:0}.divider{height:clamp(90px,15vw,170px);margin:55px calc(50% - 50vw);background:linear-gradient(180deg,#fff,#111 48%,#111 55%,#fff);position:relative}.divider:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--acid);font-size:40px}.cta-wrap{margin:60px auto 25px;text-align:center}.cta{display:inline-flex;align-items:center;gap:25px;background:var(--acid);color:#111;padding:18px 22px 18px 30px;border:2px solid #111;box-shadow:8px 8px 0 #111;text-decoration:none;font-size:clamp(1.1rem,3vw,1.6rem);font-weight:800;transition:transform .2s,box-shadow .2s}.cta:hover{transform:translate(4px,4px);box-shadow:4px 4px 0 #111}.cta b{font:700 1.8rem 'Baloo Da 2';background:#111;color:var(--acid);width:50px;height:50px;display:grid;place-items:center;border-radius:50%}footer{background:radial-gradient(ellipse at 50% 100%,#66211c 0%,#161010 50%,#090909 90%);padding:20px 15px 24px;text-align:center}.give{display:inline-flex;align-items:center;gap:12px;color:#ffb3a7;text-decoration:none;font:700 clamp(18px,3vw,23px) 'Baloo Da 2'}.give .orb{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffb3a7;border-radius:50%;font-size:24px;transition:transform .25s}.give:hover .orb{transform:rotate(45deg)}@media(max-width:550px){header{padding-bottom:48px}h1{font-size:clamp(3.8rem,18vw,6rem)}.sheet{padding-top:42px}.fragment{margin-left:0;margin-right:0;box-shadow:6px 8px 0 var(--acid)}.fragment.alt{box-shadow:-6px 8px 0 var(--red)}.fragment.yellow{box-shadow:6px 8px 0 #111}.para{line-height:2}.cta{gap:12px;padding:12px 12px 12px 17px}.cta b{width:42px;height:42px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}/* Red / black / white / grey editorial palette; no gradients */
+:root{--ink:#171717;--paper:#fff;--acid:#b72b35;--red:#b72b35}
+header{background:#111;color:#fff;padding:clamp(48px,8vw,85px) 6vw 58px}
+header:before{box-shadow:0 0 0 8vw #ffffff05,0 0 0 17vw #ffffff04}
+header:after{background:#b72b35}
+.eyebrow{font:700 clamp(1.05rem,2.8vw,1.45rem) 'Noto Serif Bengali',serif;color:#e5e5e5;letter-spacing:0}
+.eyebrow:before{background:#b72b35}
+h1{font-size:clamp(2rem,7.8vw,6rem);line-height:1.5;letter-spacing:-.035em;transform:none;text-shadow:4px 5px 0 #8c222c;white-space:nowrap;margin:12px 0 0}
+.hero-bottom{margin-top:20px;justify-content:flex-end}
+.fragment{background:#171717;box-shadow:13px 13px 0 #b72b35}
+.fragment:before{display:none}
+.fragment.alt{background:#ededed;box-shadow:-12px 12px 0 #b72b35}
+.fragment.yellow{background:#b72b35;color:#fff;box-shadow:12px 12px 0 #333}
+.cta{background:#b72b35;color:#fff;box-shadow:8px 8px 0 #111}
+.cta b{color:#fff}
+footer{background:#151010}
+@media(max-width:550px){h1{font-size:clamp(1.3rem,6.6vw,2.7rem);white-space:nowrap}.fragment{box-shadow:6px 8px 0 #b72b35}.fragment.yellow{box-shadow:6px 8px 0 #333}}
+
+/* Experimental constructivist title — only the header is redesigned */
+header{min-height:clamp(310px,43vw,480px);padding:58px 6vw 56px;background:#ececec;display:flex;align-items:center;color:#111;isolation:isolate}
+header:before{content:"";position:absolute;z-index:-1;width:clamp(180px,33vw,430px);height:clamp(180px,33vw,430px);border:clamp(35px,6vw,80px) solid #b72b35;border-radius:50%;top:-35%;right:-7%;box-shadow:none;transform:rotate(-16deg)}
+header:after{content:"";height:14px;left:0;right:0;bottom:0;background:repeating-linear-gradient(90deg,#111 0 65px,#b72b35 65px 100px,#eee 100px 110px)}
+.hero-inner{width:100%;max-width:1180px;position:relative;z-index:1}
+.hero-inner:before{content:"";position:absolute;right:5%;bottom:14%;width:clamp(35px,7vw,95px);aspect-ratio:1;background:#111;transform:rotate(26deg);z-index:-1}
+.hero-inner:after{content:"";position:absolute;right:20%;top:-35px;width:clamp(40px,8vw,105px);height:12px;background:#b72b35;transform:rotate(-35deg);z-index:-1}
+.eyebrow{display:inline-flex;background:#111;color:#fff;font:700 clamp(.95rem,2vw,1.3rem) 'Noto Serif Bengali',serif;padding:7px 22px;letter-spacing:0;transform:rotate(-3deg);box-shadow:6px 6px 0 #b72b35}
+.eyebrow:before{display:none}
+header h1{position:relative;display:table;font-size:clamp(1.65rem,7.1vw,6.4rem);line-height:1.55;letter-spacing:-.055em;white-space:nowrap;margin:28px 0 0;color:#111;text-shadow:none;transform:none;font-weight:800;max-width:100%}
+header h1:after{content:"";position:absolute;left:0;bottom:6px;width:100%;height:clamp(5px,1vw,12px);background:#b72b35;z-index:-1;transform:skewX(-25deg)}
+.hero-bottom{justify-content:flex-start;margin-top:22px;border-top:0;padding-top:0}
+.hero-bottom small{font:700 clamp(.95rem,2vw,1.1rem) 'Noto Serif Bengali',serif;color:#b72b35;border-left:4px solid #111;padding-left:12px}
+@media(max-width:550px){header{min-height:290px;padding:48px 5vw 45px}header:before{top:-18%;right:-23%}header h1{font-size:clamp(1.45rem,6.8vw,2.6rem);margin-top:26px}.hero-inner:before{right:3%;bottom:-15%}}
+
+
+/* Preserve every authored poetry line as a single visual line. */
+.fragment p{white-space:normal}
+.fragment .poetry-line{display:block;white-space:nowrap;width:max-content;max-width:none;line-height:1.85}
+
+html,body{max-width:100%;overflow-x:clip}
