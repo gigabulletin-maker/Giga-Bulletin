@@ -1,0 +1,43 @@
+
+:root{--ink:#141414;--red:#e0372f;--blue:#2a5fd0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fffdf8;color:var(--ink);font-family:'Noto Serif Bengali',serif;overflow-x:hidden}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 16px,#fffdf8 16px 26px,var(--blue) 26px 42px,#fffdf8 42px 52px)}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:44px 18px;background:#101826;color:#fff;contain:paint}
+.mail{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero h1,.hero .by{position:relative;z-index:2}
+h1{margin:0;max-width:16em;text-shadow:0 2px 14px #000;font-weight:800;font-size:clamp(1.6rem,7vw,3.2rem);line-height:1.5;text-wrap:balance}
+.by{margin:10px 0 0;font-size:clamp(1rem,4.2vw,1.3rem);font-weight:600;color:#ddd}
+.by b{color:#fff;border-bottom:3px solid var(--red)}
+main{max-width:680px;margin:0 auto;padding:44px 22px 64px}
+main p{margin:0 0 1.1em;font-size:clamp(1.08rem,3vw,1.22rem);line-height:2;overflow-wrap:anywhere;white-space:pre-line;text-align:justify}
+main p.l{text-align:left}
+main p.r{text-align:right}
+main p.b{padding-left:2em;text-indent:-1.25em}
+main p.head{text-align:center;font-weight:800;font-size:1.5em;margin:2em 0 1em}
+main p.note{width:fit-content;max-width:100%;margin:1.6em auto;padding:.4em 1.4em;border:2px dotted #888;color:#555;text-align:center;font-size:.95em}
+.end{position:relative;display:block;width:fit-content;max-width:100%;margin:2.8em auto 0;padding:14px 46px 18px;font-size:.95em;line-height:1.7;text-align:center;font-weight:700;color:#fff;background:linear-gradient(#101826,#1d2d4a);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%)}
+.end::before{content:"";position:absolute;inset:5px 24px 9px;border:1px dashed rgba(255,255,255,.4);pointer-events:none}
+.end::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#fffdf8 10px 16px,var(--blue) 16px 26px,#fffdf8 26px 32px)}
+footer{padding:34px 6vw calc(26px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(#111,#050505)}
+.give{display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;color:#fff}
+.give:focus-visible{outline:2px solid #e6e6e6;outline-offset:10px;border-radius:12px}
+.badge{position:relative;width:clamp(70px,10vw,92px);aspect-ratio:1;display:grid;place-items:center}
+.orbit{position:absolute;inset:0;width:100%;height:100%}
+.orbit text{font:700 14px 'Baloo Da 2',sans-serif;letter-spacing:.04em;fill:#ffe9de}
+.core{width:46%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#070707;font-size:clamp(20px,4vw,32px);background:linear-gradient(135deg,#ff3d5e,#ff9b92 55%,#ffe9de);transition:transform .3s}
+.give:hover .core,.give:focus-visible .core{transform:scale(1.15)}
+.give-t{font:700 clamp(20px,3.8vw,28px) 'Baloo Da 2',sans-serif;letter-spacing:.02em;color:#ffb3a7}
+.ov{display:none;position:fixed;inset:0;background:rgba(10,10,10,.65);backdrop-filter:blur(5px);z-index:99;align-items:center;justify-content:center;padding:22px}
+.box{position:relative;width:min(100%,420px);background:#fff;border-top:5px solid var(--red);border-radius:4px;padding:42px 26px 28px;text-align:center;line-height:1.9;color:#1a1a1a;box-shadow:0 18px 55px rgba(0,0,0,.4);animation:popIn .35s cubic-bezier(.2,.8,.2,1)}
+.box a{display:inline-block;margin-top:18px;padding:10px 28px;background:#111;color:#fff;border-radius:3px;text-decoration:none;font-weight:700}
+.box a:active{opacity:.85;transform:translateY(1px)}
+.xb{position:absolute;z-index:3;top:-20px;right:-12px;width:44px;height:44px;padding:0;border:3px solid #fff;border-radius:50%;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:transform .3s}
+.xb:hover{transform:rotate(90deg)}
+.xb:focus-visible{outline:2px solid #111;outline-offset:4px}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#ov.ov{z-index:2147483647}
+#ov .xb{right:0}
