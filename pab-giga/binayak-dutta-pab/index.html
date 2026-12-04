@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rhizome — বিনায়ক দত্ত</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Serif+Bengali:wght@400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="/Navigation/navigation.css">
+</head>
+<body>
+<nav aria-label="Giga main navigation" class="giga-nav" id="gigaNavigation">
+<a class="nav-logo" href="/" aria-label="Giga Bulletin home"><img src="https://lh3.googleusercontent.com/d/1wb2WC5Co9J8RjmLUKGZqTPhj4_fS9gX1=w200" alt="Giga Bulletin logo" width="46" height="46"></a>
+<button class="nav-arrow nav-prev" type="button" aria-label="Previous navigation items" title="Previous"><span>‹</span></button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="gigaNavLinks" aria-label="Open navigation"><i></i><i></i><i></i></button>
+<button class="nav-backdrop" type="button" aria-label="Close navigation"></button>
+<div class="nav-links" id="gigaNavLinks" aria-label="Main menu"><div class="nav-drawer-head"><button class="nav-drawer-close" type="button" aria-label="Close navigation">×</button></div>
+<a href="/">Home</a>
+<a href="/giga-bulletin/">Giga Bulletin</a>
+<a href="/giga-journal/">Giga Journal</a>
+<a href="/giga-flow/">Giga Flow</a>
+<a href="/giga-translation/">Giga Translation</a>
+<a href="/giga-poetry-ground/">Giga Poetry Ground</a>
+<a href="/magazine-and-books/">Magazine and Books</a>
+<a href="/giga-canvas/">Giga Canvas</a>
+<a href="/contribute-to-giga/">Contribute to Giga</a>
+<a href="/feedback-for-giga/">Feedback for Giga</a>
+<a href="/privacy-policy/">Privacy Policy</a>
+<a href="/cookie-policy/">Cookie Policy</a>
+<a href="/contact-us/">Contact Us</a>
+<a href="/faq/">FAQ</a>
+</div>
+<button class="nav-arrow nav-next" type="button" aria-label="Next navigation items" title="Next"><span>›</span></button>
+</nav>
+
+<header class="rh-hero" id="top">
+  <div class="rh-grain" aria-hidden="true"></div>
+  
+  <div class="rh-visual" aria-hidden="true">
+    <svg viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet">
+      <g class="root-lines" fill="none" stroke="#b5b9a6" stroke-linecap="round">
+        <path d="M500 224 C420 170 350 270 280 210 S150 170 65 240 M500 224 C570 150 650 270 735 190 S865 135 945 210" stroke-width="2.5"/>
+        <path d="M500 224 C445 280 370 240 330 340 S215 370 170 430 M500 224 C560 275 640 245 685 330 S795 380 840 430" stroke-width="2"/>
+        <path d="M280 210 Q245 155 260 85 M330 340 Q300 310 245 318 M735 190 Q770 140 745 65 M685 330 Q745 295 790 320 M500 224 Q485 165 510 80 M500 224 Q520 300 495 435" stroke-width="1.5"/>
+        <path d="M180 193 Q160 150 115 125 M385 210 Q390 145 360 105 M600 210 Q620 125 665 92 M825 170 Q850 120 905 100 M380 300 Q370 360 335 405 M610 295 Q600 365 635 420" stroke-width="1"/>
+      </g>
+      <g fill="#b6bb9f" opacity=".85"><circle cx="500" cy="224" r="7"/><circle cx="280" cy="210" r="4"/><circle cx="735" cy="190" r="4"/><circle cx="330" cy="340" r="3"/><circle cx="685" cy="330" r="3"/></g>
+      <g class="rh-leaves" fill="none" stroke="#c7cbb5" stroke-width="1.2"><path d="M260 85 Q215 40 203 100 Q242 120 260 85Z M745 65 Q780 15 815 60 Q785 95 745 65Z M510 80 Q475 32 445 63 Q465 99 510 80Z M115 125 Q65 85 60 145 Q92 156 115 125Z M905 100 Q955 60 964 120 Q930 140 905 100Z"/></g>
+    </svg>
+  </div>
+  <div class="rh-center"><h1>❛Rhizome❜</h1><p class="rh-author">ফটোগ্রাফার: বিনায়ক দত্ত</p></div>
+  
+</header>
+
+<main class="gal"><div class="cols" id="cols"></div></main>
+
+<section class="contribute">
+  <a class="give" href="https://www.gigabulletin.in/contribute-to-giga" target="_blank" rel="noopener noreferrer" aria-label="Contribute to GIGA">
+    <span class="badge">
+      <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="orb" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#orb" textLength="500">CONTRIBUTE TO GIGA • CONTRIBUTE TO GIGA •</textPath></text></svg>
+      <span class="core"><b>↗</b></span>
+    </span>
+    <span class="give-t">Contribute to GIGA</span>
+  </a>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="cx" id="cx" aria-label="Close">✕</button>
+  <div class="dots" id="dots"></div>
+  <div class="stage" id="stage"><div class="strip" id="strip"></div></div>
+</div>
+
+<div class="pop" id="pop">
+  <div class="pbox" role="dialog" aria-modal="true">
+    <button class="pclose" id="pclose" aria-label="Close">✕</button>
+    <div class="ptext">আপনার দৈনন্দিন ব্যয়ের সামান্য মূল্য গিগা বুলেটিনে কন্ট্রিবিউট করুন, আপনার সামান্য অনুদান আমাদের উদ্যোগটিকে এগিয়ে নিয়ে যেতে সাহায্য করবে, অশেষ ধন্যবাদ—</div>
+    <a class="pbtn" href="https://www.gigabulletin.in/contribute-to-giga" target="_blank" rel="noopener">Contribute</a>
+  </div>
+</div>
+
+<script src="./script.js"></script>
+<script src="/Navigation/navigation.js" defer></script>
+</body>
+</html>
