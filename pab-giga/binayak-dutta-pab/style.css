@@ -133,3 +133,5 @@ body{background:var(--cream)}
 
 /* Keep full-screen photo controls above shared navigation. */
 #lb.lb.on{z-index:2147483647}
+
+#lb .cx{right:calc(28px + env(safe-area-inset-right,0px))}
