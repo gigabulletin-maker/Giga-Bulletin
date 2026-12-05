@@ -169,11 +169,19 @@ function shuffled(arr){
   return a;
 }
 
-/* One shuffled pass contains every translation exactly once, with no
-   duplicates or filler entries. 26 authors = 10 + 10 + 6. */
+/* Keep each round full: the final short round borrows exactly the missing
+   portraits from the end of the previous full round, without duplicates
+   within a round. For 26 authors: 10 + 10 + (6 new + 4 previous). */
 const shuffledFull=shuffled(POETS);
 const batches=[];
-for(let i=0;i<shuffledFull.length;i+=SLOTS) batches.push(shuffledFull.slice(i,i+SLOTS));
+for(let i=0;i<shuffledFull.length;i+=SLOTS){
+  const batch=shuffledFull.slice(i,i+SLOTS);
+  if(i>0&&batch.length<SLOTS){
+    batch.push(...batches[batches.length-1].slice(-(SLOTS-batch.length)));
+  }
+  batches.push(batch);
+}
+const cycleLength=batches.reduce((total,batch)=>total+batch.length,0);
 let currentBatch=[],batchIndex=-1,focusIndex=0;
 let rotDeg=0,stepCount=0,dragStartRot=0;
 let dialInView=false,poetSet=false,dragging=false;
@@ -219,11 +227,11 @@ function render(){
 }
 function snapTo(step){
   stepCount=step;
-  const pos=wrap(step,shuffledFull.length);
+  const pos=wrap(step,cycleLength);
   const nextBatch=Math.floor(pos/SLOTS);
   if(nextBatch!==batchIndex) loadBatch(nextBatch);
   focusIndex=pos-nextBatch*SLOTS;
-  const cycle=Math.floor(step/shuffledFull.length);
+  const cycle=Math.floor(step/cycleLength);
   rotDeg=-360*(cycle*batches.length+nextBatch)-STEP*focusIndex;
   render();
 }
