@@ -1,0 +1,116 @@
+:root{--bg:#e9f1f5;--fg:#23313c;--ac:#d98a1f;--core:#fff4d6;--mc:#f3d9a0;--dim:.16;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Noto Serif Bengali','Noto Serif',serif;-webkit-font-smoothing:antialiased;transition:background .5s ease,color .5s ease}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:0 0;z-index:20}
+
+/* ===== SUN: sits BEHIND the poetry blocks, soft and blurred ===== */
+.orb{position:fixed;left:86%;top:8vh;width:clamp(190px,34vw,340px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;mix-blend-mode:normal;filter:blur(10px);transform:translateX(-50%);
+  background:radial-gradient(circle,var(--core) 0 9%,color-mix(in srgb,var(--core) 70%,var(--orb,#ffcf70)) 15%,var(--orb,#ffcf70) 24%,color-mix(in srgb,var(--orb,#ffcf70) 55%,transparent) 36%,color-mix(in srgb,var(--orb,#ffcf70) 22%,transparent) 52%,color-mix(in srgb,var(--orb,#ffcf70) 6%,transparent) 66%,transparent 76%);
+  transition:opacity .35s ease,filter .6s ease}
+/* ===== REALISTIC FULL MOON: detailed lunar surface and soft moonlight ===== */
+#orb{left:0;top:0;transform:translate3d(calc(var(--ox,0)*1px),calc(var(--oy,0)*1vh),0) translateX(-50%) scale(var(--os,1));will-change:transform,opacity}
+.orb.moon{width:clamp(118px,18vw,190px);will-change:opacity;mix-blend-mode:screen;border-radius:50%;opacity:0;pointer-events:none;
+  background:
+   /* bright craters + Tycho (bottom) with its rays */
+   radial-gradient(circle at 45% 84%,#fff 0 1.6%,rgba(255,255,255,.85) 2.6%,transparent 4.2%),
+   radial-gradient(ellipse 5% 22% at 45% 84%,rgba(255,255,255,.55),transparent 100%),
+   radial-gradient(ellipse 22% 4% at 45% 84%,rgba(255,255,255,.4),transparent 100%),
+   radial-gradient(circle at 33% 40%,#fff 0 1.4%,rgba(255,255,255,.75) 2.4%,transparent 3.8%),
+   radial-gradient(circle at 24% 41%,rgba(255,255,255,.95) 0 1.1%,rgba(255,255,255,.55) 2%,transparent 3.2%),
+   radial-gradient(circle at 18% 54%,rgba(255,255,255,.85) 0 1.1%,transparent 3%),
+   radial-gradient(circle at 61% 60%,rgba(255,255,255,.7) 0 1%,transparent 2.6%),
+   /* small dark craters */
+   radial-gradient(circle at 52% 70%,rgba(120,128,144,.35) 0 2%,transparent 3.4%),
+   radial-gradient(circle at 70% 76%,rgba(120,128,144,.3) 0 1.8%,transparent 3.2%),
+   radial-gradient(circle at 36% 80%,rgba(120,128,144,.3) 0 1.6%,transparent 3%),
+   radial-gradient(circle at 58% 14%,rgba(120,128,144,.28) 0 1.6%,transparent 3%),
+   /* maria: soft grey seas seen from Earth */
+   radial-gradient(ellipse 9% 7% at 82% 34%,rgba(138,148,165,.5) 0 45%,transparent 100%),
+   radial-gradient(ellipse 8% 10% at 77% 57%,rgba(148,158,174,.4) 0 45%,transparent 100%),
+   radial-gradient(ellipse 15% 11% at 63% 43%,rgba(136,146,163,.48) 0 48%,transparent 100%),
+   radial-gradient(ellipse 11% 11% at 55% 27%,rgba(134,144,161,.5) 0 48%,transparent 100%),
+   radial-gradient(ellipse 18% 16% at 36% 28%,rgba(130,140,158,.52) 0 48%,transparent 100%),
+   radial-gradient(ellipse 21% 27% at 21% 47%,rgba(144,154,171,.46) 0 46%,transparent 100%),
+   radial-gradient(ellipse 12% 8% at 41% 67%,rgba(146,156,172,.42) 0 46%,transparent 100%),
+   radial-gradient(ellipse 7% 7% at 27% 66%,rgba(144,154,170,.42) 0 46%,transparent 100%),
+   radial-gradient(ellipse 14% 6% at 50% 46%,rgba(160,170,186,.25) 0 46%,transparent 100%),
+   /* bright highland base with limb darkening */
+   radial-gradient(circle at 50% 50%,#fffdf6 0,#f6f5ef 50%,#e3e5e8 80%,#b7bcc6 100%);
+  filter:drop-shadow(0 0 12px rgba(240,245,255,.85)) drop-shadow(0 0 36px rgba(190,210,255,.55)) drop-shadow(0 0 80px rgba(160,190,255,.35));
+  transition:opacity .28s ease,top .35s ease,left .35s ease,filter .5s ease}
+.orb.moon::before{content:"";position:absolute;inset:-65%;border-radius:50%;background:radial-gradient(circle,rgba(215,230,255,.42),rgba(195,214,255,.2) 38%,rgba(170,195,255,.07) 58%,transparent 72%);z-index:-1}
+.stars i{position:fixed;z-index:0;width:4px;height:4px;border-radius:50%;background:#fff;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .8s;box-shadow:0 0 6px 2px rgba(255,255,255,.85),0 0 16px 5px rgba(190,210,255,.45)}
+.stars i::before,.stars i::after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);width:16px;height:1px;transform:translate(-50%,-50%)}
+.stars i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.stars i:nth-child(1){left:16vw;top:15vh}.stars i:nth-child(2){left:38vw;top:8vh}.stars i:nth-child(3){left:60vw;top:22vh}.stars i:nth-child(4){left:86vw;top:38vh}
+.night .stars i{opacity:1;animation:tw 2.8s ease-in-out infinite alternate}
+.night .stars i:nth-child(2){animation-delay:-.9s}.night .stars i:nth-child(3){animation-delay:-1.8s}.night .stars i:nth-child(4){animation-delay:-2.3s}
+@keyframes tw{from{opacity:.35;transform:scale(.7)}to{opacity:1;transform:scale(1.15)}}
+.ray{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,color-mix(in srgb,var(--orb,#ffcf70) 22%,transparent),transparent 45%);opacity:var(--rayo,1)}
+nav#nav{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:14px}
+nav#nav a{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--fg);display:block;transition:.3s}
+nav#nav a.on{background:var(--ac);border-color:var(--ac);transform:scale(1.5)}
+nav#nav a:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+
+/* ===== NEW title section: a living horizon — gradient title, glass contents chips, hills that take the colour of the hour ===== */
+header{position:relative;z-index:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 5vw clamp(78px,15vw,130px);overflow-x:clip}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 70% at 50% 40%,rgba(64,206,200,.4),rgba(110,190,225,.2) 46%,transparent 74%);opacity:var(--tq,1);transition:opacity .4s;pointer-events:none}
+header>*{position:relative}
+.kick{display:flex;align-items:center;gap:14px;font-weight:800;font-size:clamp(.9rem,3vw,1.2rem);letter-spacing:.3em;padding-left:.3em;color:#c62828;animation:rise 1s both}
+.kick::before,.kick::after{content:"";width:clamp(22px,8vw,48px);height:2px;background:var(--ac)}
+h1{margin:clamp(2px,1vw,8px) 0 0;display:flex;justify-content:center;font-weight:800;font-size:clamp(1.2rem,4.6vw,1.9rem);line-height:1.4;transform:translate(calc(var(--px,0)*-12px),calc(var(--py,0)*-7px));transition:transform .3s ease-out;filter:drop-shadow(0 .05em 0 color-mix(in srgb,var(--ac) 38%,transparent))}
+h1 span{display:inline-block;padding:.05em .02em;background:linear-gradient(180deg,var(--fg) 22%,var(--ac) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2){animation-delay:.2s}h1 span:nth-child(3){animation-delay:.4s}
+.poet{margin-top:0;font-weight:800;line-height:1.35;white-space:nowrap}
+.poet small{display:inline;font-size:clamp(1.35rem,5.9vw,2.2rem);font-weight:800;margin-right:.35em;color:var(--ac)}
+.poet b{display:inline;font-size:clamp(1.6rem,7vw,2.6rem);font-weight:800;background:linear-gradient(100deg,var(--fg) 42%,#fff2b8 50%,var(--fg) 58%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3.2s 1.4s ease-out both}
+.hills{position:absolute;left:-3%;bottom:-1px;width:106%;height:clamp(80px,15vw,140px);z-index:0;pointer-events:none;overflow:visible}
+.hills path{transition:transform .3s ease-out}
+.hills .a{fill:color-mix(in srgb,var(--ac) 22%,var(--bg));transform:translateX(calc(var(--px,0)*-8px))}
+.hills .b{fill:color-mix(in srgb,var(--ac) 38%,var(--bg));transform:translateX(calc(var(--px,0)*10px))}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+/* ===== end title section ===== */
+
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 clamp(26px,8vw,40px) 6vh 34px}
+section{margin:10vh 0 0;padding:clamp(24px,5vw,44px) clamp(18px,4.5vw,40px) clamp(26px,5vw,44px);border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 40px rgba(20,30,50,.14),inset 0 1px 0 rgba(255,255,255,.65);scroll-margin-top:4vh}
+.night section{background:linear-gradient(135deg,rgba(5,9,22,.32),rgba(5,9,22,.2));border-color:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+main section:first-child{margin-top:5vh}
+h2{color:#4a2c17;transition:color .5s ease}
+.night h2{color:#f3dc8f}
+h2{margin:0 0 6vh;font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.4;font-weight:800;position:relative;padding-bottom:16px}
+h2::after{content:"";position:absolute;left:20px;bottom:-2px;width:clamp(118px,33vw,166px);height:18px;background:linear-gradient(100deg,var(--ac) 0%,color-mix(in srgb,var(--ac) 76%,#fff0c2) 43%,color-mix(in srgb,var(--ac) 16%,transparent) 100%);clip-path:polygon(0 64%,9% 48%,18% 54%,29% 25%,38% 42%,49% 13%,58% 34%,69% 19%,78% 36%,89% 17%,100% 22%,94% 43%,84% 49%,75% 66%,65% 53%,54% 82%,44% 62%,33% 91%,23% 67%,12% 82%,2% 76%);filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--ac) 25%,transparent));transform:rotate(-2deg);transform-origin:left center;animation:brush 3.2s ease-in-out infinite alternate}
+@keyframes brush{from{transform:rotate(-1.5deg) scaleX(.94)}to{transform:rotate(.8deg) scaleX(1.04)}}
+.poem{font-size:clamp(1.08rem,3.4vw,1.3rem);line-height:1.7;font-weight:600;overflow-wrap:break-word}
+.l{display:block;white-space:pre-wrap;min-height:1em}
+.prose .l{margin-bottom:.7em;line-height:1.75}
+footer{position:relative;z-index:2;overflow:hidden;background:#000;padding:clamp(16px,2.4vw,24px) 6vw calc(clamp(16px,2.4vw,24px) + env(safe-area-inset-bottom,0px));text-align:center}
+footer::before{content:"";position:absolute;left:50%;top:50%;width:min(92vw,820px);aspect-ratio:2/1;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(242,196,107,.32),transparent 68%);pointer-events:none}
+.give{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;color:#fff}
+.give:focus-visible{outline:2px solid #e6e6e6;outline-offset:10px;border-radius:12px}
+.badge{position:relative;width:clamp(72px,10vw,92px);aspect-ratio:1;display:grid;place-items:center}
+.badge::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(242,196,107,.6);animation:rip 3.2s ease-out infinite}
+@keyframes rip{from{transform:scale(.82);opacity:.9}to{transform:scale(1.4);opacity:0}}
+.orbit{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
+.orbit text{font:400 13px 'Bebas Neue',sans-serif;letter-spacing:.1em;fill:#f7e6bd}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:relative;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;color:#070707;font-size:clamp(20px,4vw,32px);box-shadow:0 0 40px rgba(242,196,107,.55);transition:transform .45s cubic-bezier(.2,.9,.3,1.4)}
+.core::before{content:"";position:absolute;inset:-30%;background:conic-gradient(#ffc247,#ff8a4a,#f7e6bd,#ff8a4a,#ffc247);animation:spin 6s linear infinite}
+.core b{position:relative;font-weight:400;line-height:1}
+.give:hover .core,.give:focus-visible .core{transform:scale(1.2)}
+.give-t{font:400 clamp(24px,4vw,34px) 'Bebas Neue',sans-serif;letter-spacing:.16em;background:linear-gradient(90deg,#fff3e0,#ffc247,#ff8a4a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.2em}
+.pop{display:none;position:fixed;inset:0;background:rgba(10,12,25,.72);z-index:999;align-items:center;justify-content:center;padding:16px}
+.pbox{position:relative;max-width:420px;width:100%;background:#f9f3e3;color:#23313c;border:2px solid #23313c;border-radius:50% 50% 14px 14px/38% 38% 14px 14px;padding:56px 28px 28px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.pclose{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;border:0;background:#d98a1f;color:#fff;font-weight:700;cursor:pointer}
+.ptext{line-height:1.9;margin-bottom:22px;font-size:1rem}
+.pbtn{display:inline-block;padding:10px 28px;font:400 1.15rem 'Bebas Neue',sans-serif;letter-spacing:.14em;color:#fff;text-decoration:none;background:#23313c;border-radius:10px}
+.pbtn:hover{background:#d98a1f}
+section.off h2::after,footer.off .badge::before,footer.off .orbit,footer.off .core::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Shared Giga navigation compatibility. */
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+.pop{z-index:2147483647}
+.bar{top:62px;pointer-events:none}
