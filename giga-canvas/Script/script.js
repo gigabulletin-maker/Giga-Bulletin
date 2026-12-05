@@ -20,21 +20,35 @@ let bristles=null,penW=0,oilMX=0,oilMY=0;
 let oilStarted=false,oilRidgeOff=0,oilRidgeTarget=0,oilShineOff=0,oilShineTarget=0,oilPrevLX=0,oilPrevLY=0,oilPrevRX=0,oilPrevRY=0,oilPrevWidth=0;
 
 /* canvas fills the workspace box (works for sidebar and stacked layouts) */
+let pixelRatio=1;
 function resize(){
   w=workspace.clientWidth;h=workspace.clientHeight;
-  if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;
+  // Logical drawing coordinates stay in CSS pixels; the visible canvas is
+  // sharp on high-density screens without affecting the exported paper.
+  pixelRatio=Math.min(window.devicePixelRatio||1,2);
+  const bw=Math.max(1,Math.round(w*pixelRatio)),bh=Math.max(1,Math.round(h*pixelRatio));
+  if(cv.width!==bw)cv.width=bw;
+  if(cv.height!==bh)cv.height=bh;
 }
+function fitZoom(){return Math.max(.01,Math.min(w/PAPER_W,h/PAPER_H)*.8)}
 resize();
 cameraX=w/2;cameraY=h/2;
-zoom=Math.min(w/PAPER_W,h/PAPER_H)*.8;
+zoom=fitZoom();
 let FIT_ZOOM=zoom;
 let pw=w,ph=h;
-new ResizeObserver(()=>{
+function refitWorkspace(){
+  const oldZoom=zoom,relativeZoom=zoom/FIT_ZOOM;
   resize();
-  cameraX+=(w-pw)/2;cameraY+=(h-ph)/2;
+  FIT_ZOOM=fitZoom();
+  zoom=Math.min(MAX_ZOOM,Math.max(Math.min(MIN_ZOOM,FIT_ZOOM),FIT_ZOOM*relativeZoom));
+  const scale=zoom/oldZoom;
+  cameraX=w/2+(cameraX-pw/2)*scale;
+  cameraY=h/2+(cameraY-ph/2)*scale;
   pw=w;ph=h;
   requestRender();
-}).observe(workspace);
+}
+new ResizeObserver(refitWorkspace).observe(workspace);
+window.addEventListener('resize',refitWorkspace);
 
 function save(){
   // Reuse discarded history buffers while preserving all 15 undo snapshots.
@@ -63,12 +77,13 @@ function applyRatio(r){
   PAPER_W=nW;PAPER_H=nH;paper.width=nW;paper.height=nH;
   p.drawImage(cur,0,0);
   cameraX=w/2;cameraY=h/2;
-  zoom=Math.min(w/PAPER_W,h/PAPER_H)*.8;FIT_ZOOM=zoom;
+  zoom=fitZoom();FIT_ZOOM=zoom;
   requestRender();
 }
 ratio.onchange=()=>applyRatio(ratio.value);
 
 function render(){
+  x.setTransform(pixelRatio,0,0,pixelRatio,0,0);
   x.fillStyle='#111';x.fillRect(0,0,w,h);
   x.save();x.translate(cameraX,cameraY);x.scale(zoom,zoom);
   x.drawImage(paper,-PAPER_W/2,-PAPER_H/2);
@@ -90,7 +105,7 @@ function flashZoomLabel(){
   zoomTimer=setTimeout(()=>zoomLabel.style.opacity=0,700);
 }
 function zoomAtPoint(px,py,nz){
-  nz=Math.min(Math.max(nz,MIN_ZOOM),MAX_ZOOM);
+  nz=Math.min(Math.max(nz,Math.min(MIN_ZOOM,FIT_ZOOM)),MAX_ZOOM);
   const wx=(px-cameraX)/zoom,wy=(py-cameraY)/zoom;
   cameraX=px-wx*nz;cameraY=py-wy*nz;zoom=nz;
 }
@@ -104,7 +119,7 @@ cv.addEventListener('wheel',e=>{
 },{passive:false});
 
 /* pointers: draw (1 finger) / pinch-zoom + pan (2 fingers) */
-const pointers=new Map();let pinch=null;
+const pointers=new Map();let pinch=null,gestureActive=false;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 
@@ -123,13 +138,15 @@ function beginDrawAt(px,py){
   }
 }
 cv.onpointerdown=e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
   cv.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
   if(pointers.size===2){
-    draw=false;
+    if(draw){finishStroke();draw=false;}
+    gestureActive=true;
     const [a,b]=[...pointers.values()];
-    pinch={startDist:dist(a,b),startZoom:zoom,startCameraX:cameraX,startCameraY:cameraY,startMid:mid(a,b)};
-  }else if(pointers.size===1){pinch=null;beginDrawAt(e.offsetX,e.offsetY)}
+    pinch={startDist:Math.max(1,dist(a,b)),startZoom:zoom,startCameraX:cameraX,startCameraY:cameraY,startMid:mid(a,b)};
+  }else if(pointers.size===1&&!gestureActive){pinch=null;beginDrawAt(e.offsetX,e.offsetY)}
 };
 
 /* colour helpers */
@@ -496,11 +513,12 @@ setInterval(()=>{
 },35);
 
 cv.onpointermove=e=>{
-  if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
   if(pointers.size===2&&pinch){
     const[a,b]=[...pointers.values()];
     const m=mid(a,b);
-    const nz=Math.min(Math.max(pinch.startZoom*(dist(a,b)/pinch.startDist),MIN_ZOOM),MAX_ZOOM);
+    const nz=Math.min(Math.max(pinch.startZoom*(dist(a,b)/pinch.startDist),Math.min(MIN_ZOOM,FIT_ZOOM)),MAX_ZOOM);
     const wx=(pinch.startMid.x-pinch.startCameraX)/pinch.startZoom,wy=(pinch.startMid.y-pinch.startCameraY)/pinch.startZoom;
     cameraX=m.x-wx*nz;cameraY=m.y-wy*nz;zoom=nz;
     flashZoomLabel();requestRender();return;
@@ -649,7 +667,7 @@ cv.onpointermove=e=>{
   lx=nx;ly=ny;lt=t;requestRender();
 };
 
-function endPointer(e){
+function finishStroke(){
   const was=draw,m=brush.value,col=color.value;
   function close(a,pl,pr,alpha){
     p.globalAlpha=alpha;p.fillStyle=col;p.beginPath();p.moveTo(pl[0],pl[1]);p.lineTo(lx,ly);p.lineTo(pr[0],pr[1]);p.closePath();p.fill();p.globalAlpha=1;requestRender();
@@ -661,12 +679,17 @@ function endPointer(e){
   if(was&&m==='প্যালেট নাইফ'){knifeFinish(col);knifePoints=[];knifeUnder=null;}
 
 
-  pointers.delete(e.pointerId);draw=false;pinch=null;
   if(was)save();
-  if(pointers.size===1){const[r]=[...pointers.values()];beginDrawAt(r.x,r.y)}
+}
+function endPointer(e){
+  if(!pointers.has(e.pointerId))return;
+  if(draw)finishStroke();
+  pointers.delete(e.pointerId);draw=false;pinch=null;
+  if(!pointers.size)gestureActive=false;
 }
 cv.onpointerup=endPointer;
 cv.onpointercancel=endPointer;
+cv.onlostpointercapture=endPointer;
 cv.onpointerleave=e=>{if(e.buttons===0)endPointer(e)};
 
 function restore(img){p.fillStyle='white';p.fillRect(0,0,PAPER_W,PAPER_H);p.drawImage(img,0,0);render()}

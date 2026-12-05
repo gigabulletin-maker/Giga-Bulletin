@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 
 
-<link rel="stylesheet" href="Style/style.css">
+<link rel="stylesheet" href="/giga-canvas/Style/style.css?v=canvas-2">
 <link rel="stylesheet" href="/Navigation/navigation.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
     <div class="cap">তুলি ও ক্যানভাস</div>
     <div class="row">
       <div class="group">🖌️
-        <select id="brush">
+        <select id="brush" aria-label="Brush type">
           <option selected>ইঙ্ক পেন</option><option>সাধারণ পেন</option><option>পেনসিল</option>
           <option>শুকনো তুলি</option><option>ভেজা তুলি</option>
           <option>তেলরঙ</option><option>প্যালেট নাইফ</option>
@@ -57,21 +57,21 @@
         </select>
       </div>
       <div class="group">🖼️
-        <select id="ratio">
+        <select id="ratio" aria-label="Canvas aspect ratio">
           <option value="1:1" selected>১ঃ১</option><option value="4:5">৪ঃ৫</option>
           <option value="5:4">৫ঃ৪</option><option value="9:16">৯ঃ১৬</option><option value="16:9">১৬ঃ৯</option>
         </select>
       </div>
     </div>
     <div class="cap">আকার</div>
-    <div class="row"><div class="group">📏<input id="size" type="range" min="1" max="600" value="60"></div></div>
+    <div class="row"><div class="group">📏<input id="size" aria-label="Brush size" type="range" min="1" max="600" value="60"></div></div>
     <div class="cap">কাজ ও রঙ</div>
     <div class="row">
-      <div class="group"><button id="undo">↩️</button></div>
-      <div class="group"><button id="redo">↪️</button></div>
-      <div class="group"><button id="clear">❌</button></div>
+      <div class="group"><button id="undo" aria-label="Undo">↩️</button></div>
+      <div class="group"><button id="redo" aria-label="Redo">↪️</button></div>
+      <div class="group"><button id="clear" aria-label="Clear canvas">❌</button></div>
       <div class="group"><input id="color" type="color" value="#000000"><button id="colorToggle" aria-label="Open advanced color palette" aria-haspopup="dialog"><span class="colorButtonSwatch" aria-hidden="true"></span><span>রঙ</span><span class="colorButtonArrow" aria-hidden="true">▾</span></button></div>
-      <div class="group"><button id="download">📥</button></div>
+      <div class="group"><button id="download" aria-label="Download PNG">📥</button></div>
     </div>
   </div>
 
@@ -110,7 +110,7 @@
 </dialog>
 
 
-<script src="Script/script.js" defer></script>
+<script src="/giga-canvas/Script/script.js?v=canvas-2" defer></script>
 <script src="/Navigation/navigation.js" defer></script>
 </body>
 </html>
