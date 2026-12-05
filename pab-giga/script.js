@@ -443,7 +443,6 @@ I("সম্পাদকের প্রতি সহ-সম্পাদক","�
 I("ডিজিটাল পেইন্টিং","শুভদীপ সান্যাল",["12Ot8nzP4QMCUwb0sBSwBSEcdPi1aeos7","1ymbi9TC52lNqiN8S2IZGVDHs0cZzfvej","1xp3-B4VQtRjmHLTe46dZe2wES59uM6e3"],"ডিজিটাল পেইন্টিং"),
 I("Rhizome","বিনায়ক দত্ত",B+"binayak-dutta-pab/","ফটোগ্রাফি"),
 I("ঘোড়ার পেটে চাঁদের মাংস","সূর্যাভ বিশ্বাস",B+"surjabha-biswas-pab/","প্রহসন"),
-I("সুরগুলো যতি-চিহ্ন-হীন","শুভদীপ সান্যাল","https://www.gigabulletin.in/surgulo-joto-chinho-hin","গান"),
 I("ডিজিটাল পেইন্টিং","অগ্নিভ ভট্টাচার্য্য",["1LydTgxG8nIg9wsHbpB6-VtrTbotzmqdF"],"ডিজিটাল পেইন্টিং"),
 I("একটি অলৌকিক আত্মহত্যা ও আলফাল কিছু কথা","সৌমাল্য চ্যাটার্জি",B+"soumalya-chatterjee-pab/","গল্প"),
 I("তাসমানিয়ান বাঘের মাংস","সব্যসাচী রায়",B+"comics-2/","কমিক্স")
