@@ -97,8 +97,7 @@ const pdfImageIds = [
 ];
 const pdfCard = document.createElement('a');
 pdfCard.className = 'pdf-card';
-pdfCard.href = 'https://www.gigabulletin.in/pdf-magazine-and-books';
-pdfCard.target = '_blank';
+pdfCard.href = '/pdf-magazine-and-books/';
 pdfCard.innerHTML = `
   <div class="pdf-fan">
     ${pdfImageIds.map(id => `<div class="pdf-fan-img" data-gid="${id}"></div>`).join('')}
