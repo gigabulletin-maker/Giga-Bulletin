@@ -1,0 +1,81 @@
+:root{--milk:#faf3f2;--blush:#ecd5d5;--rose:#cf8a8d;--red:#b5545c;--deep:#6a3b41;--ink:#33292b;--paper:#fffafa;--silver:#d3d5db}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,#fbf4f3 0%,#f1e4e4 45%,#f8eeed 100%);background-attachment:fixed}
+body{font-family:'Noto Serif Bengali',serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+
+/* HERO: a thread loops and drops into the page */
+.hero{min-height:52vh;display:grid;place-items:center;text-align:center;padding:56px 18px 44px;background:radial-gradient(circle at 20% 15%,#f3e4e4,transparent 45%),radial-gradient(circle at 85% 80%,#eed6d6,transparent 45%),transparent;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 18s ease-in-out infinite}
+.b1{width:60vmin;height:60vmin;background:#e6cfd1;left:-12vmin;top:-8vmin}
+.b2{width:48vmin;height:48vmin;background:#eac3c5;right:-10vmin;bottom:6vmin;animation-delay:-8s}
+@keyframes float{50%{transform:translate(4vmin,3vmin) scale(1.08)}}
+.hero h1{position:relative;z-index:2;margin:0;font-weight:800;font-size:clamp(1.5rem,6.2vw,2.8rem);line-height:1.5;color:var(--deep);text-shadow:none}
+.hero h1 small{display:block;margin-top:14px;font-size:.62em;font-weight:500;line-height:1.6;color:var(--red);letter-spacing:.02em}
+.loop{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.loop path{fill:none;stroke-linecap:round}
+#lp{stroke:var(--rose);stroke-width:2;stroke-linejoin:round}
+#l2{stroke:var(--silver);stroke-width:1.3}
+.glow{stroke:#d5d8de;stroke-width:5;opacity:.12;filter:url(#gl)}
+/* Distributed across the entire document (not fixed to the iframe viewport).
+   This keeps the floating leaves visible while Google Sites scrolls the embed. */
+.petals{position:absolute;top:0;left:0;right:0;height:100%;z-index:1;pointer-events:none;overflow:hidden;contain:paint}
+.petals i{position:absolute;top:var(--leaf-top);left:var(--leaf-left);width:14px;height:20px;background:linear-gradient(135deg,#e3e5ea,var(--rose));border-radius:80% 0 80% 0;opacity:0;will-change:transform,opacity;animation:rise var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes rise{
+  0%{transform:translate3d(0,80px,0) rotate(0deg) scale(var(--leaf-scale));opacity:0}
+  12%{opacity:.65}
+  82%{opacity:.65}
+  100%{transform:translate3d(var(--dx),-420px,0) rotate(var(--r)) scale(var(--leaf-scale));opacity:0}
+}
+
+/* THREAD */
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:30px 16px 20px 46px}
+.thread{position:absolute;left:22px;top:0;bottom:0;width:2px;background:var(--rose)}
+.thread b{display:block;width:100%;height:var(--p,0%);background:var(--deep)}
+.nav{position:fixed;right:0;top:42%;width:54px;height:44px;z-index:5;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.nav.show{opacity:1;visibility:visible}
+.nt{position:absolute;inset:0;z-index:2;width:54px;height:44px;border:0;padding:0 0 0 14px;background:linear-gradient(135deg,var(--rose),var(--red));color:#fff;font:800 1rem 'Noto Serif Bengali',serif;cursor:pointer;clip-path:polygon(0 50%,26% 0,100% 0,100% 100%,26% 100%);transition:background .3s;animation:nudge 2.6s ease-in-out infinite}
+.nav.open .nt{background:var(--deep);animation:none}
+@keyframes nudge{50%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.nt{animation:none}}
+.nl{position:absolute;inset:0;pointer-events:none}
+.ring{position:absolute;left:50%;top:50%;width:calc(var(--R)*2);height:calc(var(--R)*2);margin:calc(var(--R)*-1) 0 0 calc(var(--R)*-1);border-radius:50%;border:1.5px dashed var(--rose);clip-path:inset(0 50% 0 0);opacity:0;transform:scale(.3);transition:.5s}
+.nav.open .ring{opacity:.55;transform:scale(1)}
+.nl a{position:absolute;left:calc(50% - 16px);top:6px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;font-size:.82rem;color:var(--red);background:rgba(255,250,250,.96);border:1px solid var(--rose);text-decoration:none;opacity:0;transform:translate(0,0) scale(.3);transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s,background .2s;transition-delay:0s}
+.nav.open .nl a{opacity:1;pointer-events:auto;transform:translate(var(--x),var(--y)) scale(1);transition-delay:calc(var(--i)*35ms)}
+.nav.open .nl a:hover{transform:translate(var(--x),var(--y)) scale(1.18)}
+.nl a.on{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* POEM SLIPS */
+.poem-box{scroll-margin-top:36px;position:relative;margin:0 0 54px}
+.poem-box::before{content:"";position:absolute;left:-31px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:3px solid var(--red);transition:.5s}
+.poem-box.in::before{background:var(--red);box-shadow:0 0 0 4px var(--blush)}
+.slip{background:var(--paper);border:1px solid var(--blush);border-radius:6px 28px 6px 28px;padding:26px clamp(18px,5vw,40px) 32px;box-shadow:0 6px 18px rgba(106,59,65,.12);clip-path:circle(0% at 0 30px);transition:clip-path 1.3s cubic-bezier(.2,.7,.2,1)}
+.in .slip{clip-path:circle(150% at 0 30px)}
+.poem-box:last-child{margin-bottom:0}
+.wrap{padding-bottom:10px}
+.slip h2{margin:0 0 18px;font-weight:800;font-size:2.6rem;line-height:1;color:var(--rose)}
+.txt{font-size:clamp(1rem,3.4vw,1.12rem);line-height:2.05;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* FOOTER */
+footer{position:relative;z-index:1;background:var(--deep);padding:22px 0;margin-top:8px}
+.tw{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.tw.d{cursor:grabbing}
+.tk{display:flex;gap:12px;width:max-content;padding:6px 10px;will-change:transform}
+.btn{flex:0 0 auto;min-width:140px;height:46px;padding:0 20px;display:flex;align-items:center;justify-content:center;font:700 14px 'Noto Serif Bengali',serif;color:var(--deep);text-decoration:none;white-space:nowrap;background:var(--blush);border-radius:6px 20px 6px 20px;-webkit-user-drag:none;transition:.25s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* POPUP */
+.ov{display:none;position:fixed;inset:0;background:rgba(60,45,48,.4);z-index:99;align-items:center;justify-content:center;padding:16px}
+.pop{position:relative;max-width:420px;width:100%;background:var(--paper);border:2px solid var(--red);border-radius:8px 36px 8px 36px;padding:44px 32px 32px;text-align:center;box-shadow:0 8px 24px rgba(91,69,73,.15)}
+.pop p{margin:0 0 20px;font-size:.98rem;line-height:1.8}
+.pop a{display:inline-block;padding:10px 28px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border-radius:999px}
+.x{position:absolute;top:12px;right:14px;width:30px;height:30px;border-radius:50%;border:1px solid var(--red);background:var(--paper);color:var(--red);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.slip{transition:none;clip-path:none}.blob,.petals i{animation:none}}
+
+/* Visible editorial introduction: genuine searchable text, styled to fit the page. */
+
+/* Shared-navigation compatibility: sticky navigation and original overlays. */
+html,body{max-width:100%;overflow-x:clip}
+.ov{z-index:2147483647}
