@@ -1,0 +1,67 @@
+:root{color-scheme:light;--paper:#f6f4ee;--ink:#262622;--muted:#807e75;--accent:#a64e39}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Serif Bengali',serif;-webkit-tap-highlight-color:transparent} .hero{height:clamp(340px,55vh,570px);position:relative;display:flex;align-items:end;overflow:hidden;background:#252823}.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.8) brightness(.56);transition:filter .5s}.hero .bg.lq{filter:grayscale(1) blur(12px) brightness(.5)}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,12,.5),transparent 90%),linear-gradient(0deg,rgba(0,0,0,.68),transparent 80%)}.hero-inner{z-index:1;position:relative;width:min(100%,1080px);margin:0 auto;padding:45px clamp(22px,6vw,70px) 54px}.hero h1{margin:0;color:#fffdf6;font-size:clamp(3.5rem,9vw,7.8rem);font-weight:800;line-height:1.2;letter-spacing:-.045em}.translator{display:block;color:#f0e9d9;font-size:clamp(1.05rem,2.4vw,1.45rem);margin-top:15px}.hero-kicker{display:none}main{width:min(100%,1030px);margin:0 auto;padding:36px clamp(20px,5vw,65px) 0}.poem-card{position:relative;padding:clamp(50px,8vw,92px) 0 clamp(54px,8vw,96px);border-bottom:1px solid #d1cfc7;scroll-margin-top:20px}.poem-card:first-of-type{padding-top:34px}.poem-heading{display:grid;grid-template-columns:clamp(58px,10vw,112px) minmax(0,1fr);gap:clamp(15px,3vw,35px);align-items:start;margin-bottom:36px}.folio{font:400 clamp(2.7rem,6.8vw,5.5rem)/1.15 'Noto Serif Bengali',serif;color:var(--accent);letter-spacing:-.08em;border-top:2px solid var(--accent);padding-top:13px}.poem-title{margin:0;padding-top:11px;font-size:clamp(1.65rem,4.4vw,3rem);line-height:1.4;font-weight:800;letter-spacing:-.025em}.poem{white-space:pre-wrap;overflow-wrap:break-word;text-align:left;margin:0 0 0 clamp(73px,13vw,147px);font-size:clamp(1.06rem,2.4vw,1.25rem);line-height:2.12;font-weight:400;max-width:740px}.sub-letter{display:block;font-weight:800;font-size:1.2em;color:var(--accent);margin:20px 0 5px;line-height:1.6}.bio{margin:100px 0 80px;padding:40px 0 0;border-top:3px double #a8a59c}.bio-heading{font-size:clamp(2rem,5vw,3.4rem);line-height:1.3;margin:0 0 38px;font-weight:800}.bio-photo{float:right;width:min(40%,260px);margin:0 0 22px 32px;border:10px solid white;box-shadow:0 8px 32px #0002}.bio-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1)}.bio p{font-size:clamp(1.02rem,2.2vw,1.17rem);line-height:2.15;text-align:justify;margin:0 0 24px}.bio:after{content:'';display:block;clear:both}footer{background:#1e201e;padding:48px 6vw 40px;text-align:center}.give{display:inline-flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:#fff}.badge{position:relative;width:85px;aspect-ratio:1;display:grid;place-items:center}.orbit{position:absolute;inset:0;width:100%;height:100%}.orbit text{font:400 13px 'Bebas Neue',sans-serif;letter-spacing:.1em;fill:#f5ddd3}.core{width:46%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff3d5e,#ff9b92 55%,#ffe9de);color:#070707;font-size:28px;transition:transform .3s}.give:hover .core{transform:scale(1.15)}.give-t{font:400 clamp(24px,4vw,34px) 'Bebas Neue',sans-serif;letter-spacing:.16em;color:#ffb3a7}.ov{display:none;position:fixed;inset:0;background:#1e1c1bc9;backdrop-filter:blur(5px);z-index:99;align-items:center;justify-content:center;padding:22px}.box{position:relative;width:min(100%,420px);background:#f7f3e9;padding:42px 26px 28px;text-align:center;line-height:1.9;box-shadow:0 18px 55px #0005;animation:popIn .35s ease-out}.box a{display:inline-block;margin-top:18px;padding:10px 28px;background:#242824;color:white;text-decoration:none;font-weight:700}.xb{position:absolute;top:-17px;right:-13px;width:48px;height:48px;border:0;border-radius:50%;background:var(--accent);color:white;font-size:20px;cursor:pointer}.box-copy{position:relative}@keyframes popIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@media(max-width:600px){.hero{height:360px}.hero-inner{padding-bottom:45px}.poem-heading{grid-template-columns:55px minmax(0,1fr);gap:15px;margin-bottom:25px}.folio{font-size:2.65rem}.poem-title{font-size:clamp(1.5rem,6vw,2.1rem)}.poem{margin-left:0;font-size:1.09rem;line-height:2.05}.poem-card{padding:58px 0 68px}.bio{margin-top:70px}.bio-photo{width:42%;margin-left:16px;border-width:6px}.bio p{line-height:2}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Poster-inspired typographic cover — poems and content unchanged */
+.poster-hero{height:clamp(430px,67vh,700px);min-height:430px;isolation:isolate;background:#a34943;align-items:center;border-bottom:12px solid #e9d8cb}
+.poster-hero .bg{filter:grayscale(1) sepia(.32) contrast(1.14) brightness(.82);opacity:.32;mix-blend-mode:multiply;object-position:center 35%;transform:scale(1.06)}
+.poster-hero .bg.lq{filter:grayscale(1) sepia(.35) blur(12px) brightness(.75)}
+.poster-hero:after{background:linear-gradient(125deg,rgba(106,28,31,.25),rgba(151,56,52,.58) 60%,rgba(83,23,29,.66)),repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,238,225,.018) 4px 5px);z-index:0}
+.poster-hero:before{content:'';position:absolute;z-index:1;inset:20px;border:1px solid rgba(255,239,220,.44);pointer-events:none}
+.poster-hero .hero-inner{max-width:1200px;padding:90px clamp(32px,9vw,118px);width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:100%}
+.hero-mark{font:400 15px 'Bebas Neue',sans-serif;color:#f6ded2;letter-spacing:.3em;border-bottom:1px solid rgba(255,232,216,.65);padding-bottom:12px;margin-bottom:clamp(28px,5vw,65px)}
+.poster-hero h1{position:relative;z-index:2;font-size:clamp(4rem,10vw,9.5rem);line-height:1.13;max-width:880px;letter-spacing:-.065em;color:#fff4e7;text-shadow:5px 7px 0 rgba(76,22,25,.28);font-weight:800}
+.poster-hero .translator{color:#ffe9d8;font-size:clamp(1.15rem,2.4vw,1.65rem);margin-top:35px;border-left:3px solid #f6d5bd;padding-left:18px}
+.hero-sideword{position:absolute;z-index:1;right:28px;bottom:35px;writing-mode:vertical-rl;font:400 14px 'Bebas Neue',sans-serif;letter-spacing:.28em;color:#ffe8da;opacity:.65}
+.hero-seal{position:absolute;right:clamp(55px,12vw,160px);top:15%;font-size:clamp(60px,12vw,155px);color:rgba(255,226,204,.18);line-height:1}
+/* Soft red screen-print portrait */
+.bio-photo{position:relative;background:#b64e4a;padding:0;border:9px solid #fff9f1;box-shadow:12px 14px 0 #d7c3b9,0 15px 35px #4c23222b;transform:rotate(1.3deg);overflow:hidden}
+.bio-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,207,184,.22),rgba(163,42,46,.32)),repeating-linear-gradient(0deg,rgba(255,245,231,.035) 0 1px,transparent 1px 4px);mix-blend-mode:multiply;pointer-events:none}
+.bio-photo img{filter:grayscale(1) sepia(.4) contrast(1.12) brightness(1.04);mix-blend-mode:multiply}
+.bio-heading{border-left:5px solid #a64e39;padding-left:20px}
+@media(max-width:600px){.poster-hero{height:470px;min-height:470px}.poster-hero:before{inset:12px}.poster-hero .hero-inner{padding:75px 30px}.poster-hero h1{font-size:clamp(3.8rem,14vw,5.8rem);line-height:1.2}.poster-hero .translator{margin-top:28px}.hero-mark{margin-bottom:38px}.hero-sideword{right:18px;bottom:23px;font-size:11px}.hero-seal{top:20%;right:12%}.bio-photo{border-width:5px;box-shadow:6px 8px 0 #d7c3b9}}
+
+/* New title design: restrained asymmetric typographic cover, no extra copy */
+.new-title-hero{height:clamp(390px,66vh,680px);min-height:390px;display:block;isolation:isolate;background:#e9d7c9;border:0}
+.new-title-hero .bg{opacity:.22;filter:grayscale(1) sepia(.4) contrast(1.05) brightness(1.22);mix-blend-mode:multiply;object-position:center 38%;transform:scale(1.02)}
+.new-title-hero .bg.lq{filter:grayscale(1) sepia(.4) blur(12px) brightness(1.2)}
+.new-title-hero:after{background:linear-gradient(105deg,rgba(244,230,218,.96) 0%,rgba(244,230,218,.72) 54%,rgba(165,75,65,.19) 100%)}
+.new-title-hero:before{content:"";position:absolute;z-index:1;right:clamp(20px,7vw,95px);top:0;width:clamp(10px,2vw,24px);height:100%;background:#ad5e55;opacity:.88}
+.title-frame{position:relative;z-index:2;height:100%;width:min(100%,1200px);margin:auto;display:flex;align-items:center;padding:clamp(35px,7vw,100px)}
+.title-content{position:relative;padding:18px 0 22px clamp(24px,4vw,55px);border-left:2px solid #a65a50}
+.new-title-hero h1{font-size:clamp(4.2rem,12vw,10rem);line-height:1.12;letter-spacing:-.065em;color:#5b302d;text-shadow:none;font-weight:800;margin:0}
+.new-title-hero .translator{display:inline-block;color:#6d4641;font-size:clamp(1.03rem,2.4vw,1.45rem);margin-top:28px;padding:14px 0 0;border:0;border-top:1px solid #b7887f}
+@media(max-width:600px){.new-title-hero{height:440px;min-height:440px}.new-title-hero:before{right:16px;width:9px}.title-frame{padding:26px}.title-content{padding-left:18px}.new-title-hero h1{font-size:clamp(3.75rem,15vw,6rem)}.new-title-hero .translator{margin-top:22px}}
+/* Wider title rules and compact single-line heading */
+.new-title-hero .title-content{width:min(100%,1050px);padding-right:12px}
+.new-title-hero h1{font-size:clamp(2.2rem,7.1vw,6.2rem);letter-spacing:-.055em;white-space:nowrap}
+.new-title-hero .translator{display:block;width:min(100%,780px);border-top:1px solid #b7887f}
+@media(max-width:600px){.new-title-hero h1{font-size:clamp(1.75rem,7.6vw,3.25rem)}.new-title-hero .title-content{padding-left:12px}.new-title-hero .translator{width:100%}}
+
+/* Quiet abstract printmaking in place of the title photograph */
+.new-title-hero{isolation:isolate}
+.new-title-hero .title-art{position:absolute;z-index:0;inset:0 0 0 48%;overflow:hidden;pointer-events:none;opacity:.72;background:repeating-linear-gradient(105deg,transparent 0 19px,rgba(131,67,59,.025) 20px 21px)}
+.new-title-hero .art-disc{position:absolute;width:min(58vw,520px);aspect-ratio:1;right:-9%;top:7%;border-radius:50%;background:radial-gradient(circle at 32% 33%,rgba(247,226,211,.9),rgba(171,80,74,.26) 52%,rgba(120,54,51,.07) 72%,transparent 74%);filter:blur(2px)}
+.new-title-hero .art-arc{position:absolute;width:min(52vw,470px);height:min(52vw,470px);right:7%;top:16%;border:clamp(16px,3vw,38px) solid rgba(145,65,59,.18);border-left-color:transparent;border-bottom-color:rgba(145,65,59,.06);border-radius:50%;transform:rotate(-28deg);filter:blur(1.5px)}
+.new-title-hero .art-stroke{position:absolute;right:19%;top:-15%;width:clamp(15px,2.8vw,32px);height:135%;background:rgba(143,69,61,.18);transform:rotate(27deg);filter:blur(5px)}
+.new-title-hero .art-stroke-two{right:31%;top:18%;height:78%;width:clamp(5px,1vw,12px);background:rgba(117,59,53,.14);transform:rotate(-24deg)}
+.new-title-hero:after{background:linear-gradient(90deg,rgba(244,230,218,.92),rgba(244,230,218,.38) 62%,rgba(244,230,218,.05))}
+.new-title-hero .title-frame{position:relative;z-index:2}
+.bio{margin-bottom:24px;padding-bottom:0}
+.bio p:last-of-type{margin-bottom:0}
+footer{padding:18px 6vw calc(15px + env(safe-area-inset-bottom,0px))}
+footer .badge{width:66px}
+footer .give{gap:4px}
+footer .give-t{font-size:clamp(20px,3vw,26px)}
+@media(max-width:600px){.new-title-hero .title-art{left:32%;opacity:.53}.bio{margin-bottom:18px}footer{padding-top:15px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}footer .badge{width:58px}}
+
+/* Mobile-only: shorter title section; desktop unchanged */
+@media (max-width:600px){
+  .new-title-hero{height:210px!important;min-height:210px!important;}
+  .new-title-hero .title-frame{padding:14px 22px!important;}
+  .new-title-hero h1{font-size:clamp(1.7rem,7vw,2.65rem)!important;white-space:nowrap;}
+  .new-title-hero .translator{margin-top:9px!important;padding-top:7px!important;}
+}
+
+/* Shared GIGA navigation compatibility. */
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+.ov{z-index:2147483647}
