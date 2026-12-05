@@ -44,7 +44,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal/ashis-saha-poetry-series-jrm",
+          "url": "/jrm-giga-journal/ashis-saha-poetry-series-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -63,7 +63,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal/ashis-saha-poetry-series-jrm",
+          "url": "/jrm-giga-journal/ashis-saha-poetry-series-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -83,7 +83,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal/ashis-saha-poetry-series-jrm",
+          "url": "/jrm-giga-journal/ashis-saha-poetry-series-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -104,7 +104,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal/rana-roychowdhury-poetries-jrm",
+          "url": "/jrm-giga-journal/rana-roychowdhury-poetries-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -147,7 +147,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় কবিতাসিরিজ",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal/sabyasachi-roy-poetry-series-jrm",
+          "url": "/jrm-giga-journal/sabyasachi-roy-poetry-series-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -167,7 +167,7 @@ const GIGA_INPUT = {
     {
       "label": "জড় রঙিন মুক্তি",
       "detail": "সংখ্যায় কবিতাসিরিজ",
-      "url": "https://www.gigabulletin.in/jrm-giga-journal/pratyush-banerjee-poetry-series-jrm",
+      "url": "/jrm-giga-journal/pratyush-banerjee-poetry-series-jrm/",
       "banner": false,
       "feedOnly": false
     }
@@ -187,7 +187,7 @@ const GIGA_INPUT = {
     {
       "label": "জড় রঙিন মুক্তি",
       "detail": "সংখ্যায় কবিতাসিরিজ",
-      "url": "https://www.gigabulletin.in/jrm-giga-journal/pratyush-banerjee-poetry-series-jrm",
+      "url": "/jrm-giga-journal/pratyush-banerjee-poetry-series-jrm/",
       "banner": false,
       "feedOnly": false
     }
@@ -207,7 +207,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় কবিতাসিরিজ",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal/sabyasachi-roy-poetry-series-jrm",
+          "url": "/jrm-giga-journal/sabyasachi-roy-poetry-series-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -512,7 +512,7 @@ const GIGA_INPUT = {
       "tags": [],
       "customBanner": {
         "label": "জয়া বসাকের কবিতা সিরিজ",
-        "url": "https://www.gigabulletin.in/jrm-giga-journal/jaya-basak-poetry-series-jrm"
+        "url": "/jrm-giga-journal/jaya-basak-poetry-series-jrm/"
       },
       "onCanvas": false
     },
@@ -545,7 +545,7 @@ const GIGA_INPUT = {
         {
           "label": "পোস্ট পিস্কেল নীরবতা",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/ppn-giga",
+          "url": "/ppn-giga/",
           "banner": false,
           "feedOnly": false
         }
@@ -633,7 +633,7 @@ const GIGA_INPUT = {
         {
           "label": "পুনরায় আলোর বৃশ্চিক",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/pab-giga",
+          "url": "/pab-giga/",
           "banner": false,
           "feedOnly": false
         }
@@ -673,7 +673,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি-সংখ্যায় পেইন্টিং",
           "detail": "",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal/samiran-ghosh-paintings-jrm",
+          "url": "/jrm-giga-journal/samiran-ghosh-paintings-jrm/",
           "banner": false,
           "feedOnly": true
         }
@@ -730,7 +730,7 @@ const GIGA_INPUT = {
         {
           "label": "পোস্ট পিক্সেল নীরবতা-সংখ্যায় ফটোগ্রাফি সিরিজ",
           "detail": "",
-          "url": "https://www.gigabulletin.in/ppn-giga/binayak-dutta-photography-ppn",
+          "url": "/ppn-giga/binayak-dutta-photography-ppn/",
           "banner": false,
           "feedOnly": false
         }
@@ -770,7 +770,7 @@ const GIGA_INPUT = {
         {
           "label": "পোস্ট পিক্সেল নীরবতা-সংখ্যায় ফটোগ্রাফি সিরিজ",
           "detail": "",
-          "url": "https://www.gigabulletin.in/ppn-giga/sayan-ghosh-photography-ppn",
+          "url": "/ppn-giga/sayan-ghosh-photography-ppn/",
           "banner": false,
           "feedOnly": true
         }
@@ -1010,14 +1010,14 @@ const GIGA_INPUT = {
       "author": "দেবরূপ সরকার",
       "embed": "https://www.youtube.com/embed/wgfbCodVe9M?si=Ecpdn8jFEu41yNqY",
       "posterUrl": "https://i.ytimg.com/vi/wgfbCodVe9M/hqdefault.jpg",
-      "published": "https://www.gigabulletin.in/ppn-giga/film1-debrup-sarkar-ppn",
+      "published": "/ppn-giga/film1-debrup-sarkar-ppn/",
       "isNew": false,
       "quote": null,
       "tags": [
         {
           "label": "পোস্ট পিস্কেল নীরবতা",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/ppn-giga",
+          "url": "/ppn-giga/",
           "banner": false,
           "feedOnly": true
         }
@@ -1031,14 +1031,14 @@ const GIGA_INPUT = {
       "author": "অগ্নিভ ভট্টাচার্য্য",
       "embed": "https://www.youtube.com/embed/nXBHQAeK1dE?si=hU4h22w4oMgOK0ZD",
       "posterUrl": "https://i.ytimg.com/vi/nXBHQAeK1dE/hqdefault.jpg",
-      "published": "https://www.gigabulletin.in/ppn-giga/film5-agnibha-bhatyacharjee-ppn",
+      "published": "/ppn-giga/film5-agnibha-bhatyacharjee-ppn/",
       "isNew": false,
       "quote": null,
       "tags": [
         {
           "label": "পোস্ট পিস্কেল নীরবতা",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/ppn-giga",
+          "url": "/ppn-giga/",
           "banner": false,
           "feedOnly": true
         }
@@ -1052,14 +1052,14 @@ const GIGA_INPUT = {
       "author": "শুভদীপ সান্যাল",
       "embed": "https://www.youtube.com/embed/rTSBTxGbXJw?si=a-bxJ2-VDbXw8Emz",
       "posterUrl": "https://i.ytimg.com/vi/rTSBTxGbXJw/hqdefault.jpg",
-      "published": "https://www.gigabulletin.in/ppn-giga/film4-subhadip-sanyal-ppn",
+      "published": "/ppn-giga/film4-subhadip-sanyal-ppn/",
       "isNew": false,
       "quote": null,
       "tags": [
         {
           "label": "পোস্ট পিস্কেল নীরবতা",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/ppn-giga",
+          "url": "/ppn-giga/",
           "banner": false,
           "feedOnly": true
         }
@@ -1073,14 +1073,14 @@ const GIGA_INPUT = {
       "author": "শুভদীপ সান্যাল",
       "embed": "https://www.youtube.com/embed/ut9Jmzk-sKI?si=Bg_vQA250wAsrqcL",
       "posterUrl": "https://i.ytimg.com/vi/ut9Jmzk-sKI/hqdefault.jpg",
-      "published": "https://www.gigabulletin.in/jrm-giga-journal/docu-film-hoptak-kachra-and-debrup-sarkar-jrm",
+      "published": "/jrm-giga-journal/docu-film-hoptak-kachra-and-debrup-sarkar-jrm/",
       "isNew": false,
       "quote": null,
       "tags": [
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/jrm-giga-journal",
+          "url": "/jrm-giga-journal/",
           "banner": false,
           "feedOnly": true
         }
@@ -1094,14 +1094,14 @@ const GIGA_INPUT = {
       "author": "দেবরূপ সরকার",
       "embed": "https://www.youtube.com/embed/d_EPGGQdbKs?si=-BrAFMW9SaDXJlw5",
       "posterUrl": "https://i.ytimg.com/vi/d_EPGGQdbKs/hqdefault.jpg",
-      "published": "https://www.gigabulletin.in/ppn-giga/film2-debrup-sarkar-ppn",
+      "published": "/ppn-giga/film2-debrup-sarkar-ppn/",
       "isNew": false,
       "quote": null,
       "tags": [
         {
           "label": "পোস্ট পিস্কেল নীরবতা",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/ppn-giga",
+          "url": "/ppn-giga/",
           "banner": false,
           "feedOnly": true
         }
@@ -1115,14 +1115,14 @@ const GIGA_INPUT = {
       "author": "শুভদীপ সান্যাল",
       "embed": "https://www.youtube.com/embed/aoxyJB9rQpY?si=AXmRdfAh0CZZCOml",
       "posterUrl": "https://i.ytimg.com/vi/aoxyJB9rQpY/hqdefault.jpg",
-      "published": "https://www.gigabulletin.in/ppn-giga/film3-subhadip-sanyal-ppn",
+      "published": "/ppn-giga/film3-subhadip-sanyal-ppn/",
       "isNew": false,
       "quote": null,
       "tags": [
         {
           "label": "পোস্ট পিস্কেল নীরবতা",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "https://www.gigabulletin.in/ppn-giga",
+          "url": "/ppn-giga/",
           "banner": false,
           "feedOnly": true
         }
@@ -1246,7 +1246,9 @@ document.addEventListener("error",event=>{
  const width=im.dataset.imageWidth||"700";
  im.src=`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${width}`;
 },true);
-const CANVAS="https://www.gigabulletin.in/giga-canvas";
+const CANVAS="/giga-canvas/";
+// Root-relative publication links stay in GIGA; genuine external resources keep their separate tab.
+const isLocalFeedLink = href => typeof href==="string" && href.startsWith("/") && !href.startsWith("//");
 
 const TEXT=[...data,...ESSAYS,...TEXTS],items=[...TEXT,...ARTS,...FILMS],NP=TEXT.length;
 const stubs=["linear-gradient(180deg,#f3d6d3,#e9b5b0)","linear-gradient(180deg,#e6e6e6,#b9b9b9)","linear-gradient(180deg,#e9b5b0,#cf8f89)","linear-gradient(180deg,#d9d9d9,#a9a9a9)"];
@@ -1267,7 +1269,7 @@ function poetryTag(d){
   if(d.ground===false)return null;
   if(["তৈমুর খান","প্রত্যুষ ব্যানার্জি","ফাল্গুনী তমসা"].includes(d.poet))return null;
   const row=mk("div","poetry-tag"),link=mk("a","btn","Giga Poetry Ground");
-  link.href="https://www.gigabulletin.in/giga-poetry-ground";link.target="_blank";link.rel="noopener";
+  link.href="/giga-poetry-ground/";link.target=isLocalFeedLink(link.getAttribute("href"))?"_self":"_blank";link.rel="noopener";
   link.onclick=e=>e.stopPropagation();link.onkeydown=e=>e.stopPropagation();
   row.append(mk("em","","Written on"),link);return row;
 }
@@ -1284,12 +1286,12 @@ function acts(d,inPopup=false){
   const w=mk("div","acts");
   if(inPopup)return w;
   if(!inPopup&&d.onCanvas!==false&&(d.onCanvas===true||d.poet!=="অগ্নিভ ভট্টাচার্য্য")){
-    const row=mk("div","ln"),canvas=mk("a","btn r","Giga Canvas");canvas.href=CANVAS;canvas.target="_blank";canvas.rel="noopener";
+    const row=mk("div","ln"),canvas=mk("a","btn r","Giga Canvas");canvas.href=CANVAS;canvas.target=isLocalFeedLink(canvas.getAttribute("href"))?"_self":"_blank";canvas.rel="noopener";
     row.append(mk("em","","Paint on"),canvas);w.appendChild(row);
   }
-  if(d.pub&&(!inPopup||!d.pub.feedOnly)){const row=mk("div","ln"),link=mk("a",d.pub.banner?"bnr":"btn",d.pub.t);link.href=d.pub.url;link.target="_blank";link.rel="noopener";if(d.pub.t.startsWith("গিগা বুলেটিন ।। ")){link.classList.add("issue-tag");link.replaceChildren(mk("span","issue-giga","গিগা"),document.createTextNode(" "),mk("span","issue-bulletin","বুলেটিন"),document.createTextNode(" "),mk("span","issue-number",d.pub.t.slice("গিগা বুলেটিন ".length)))}row.append(link);w.appendChild(row);
-    if(d.pub.after){const note=mk("div","ln publication-line");if(d.pub.banner){const issue=mk("a","btn","পোস্ট পিক্সেল নীরবতা");issue.href="https://www.gigabulletin.in/ppn-giga";issue.target="_blank";issue.rel="noopener";note.append(issue,mk("em","","সংখ্যায় প্রকাশিত"))}else {row.classList.add("publication-line");row.append(mk("em","",d.pub.after))}if(d.pub.banner)w.appendChild(note)}}
-  for(const tag of (d.extraTags||[])){if(inPopup&&tag.feedOnly)continue;const row=mk("div","ln"),link=mk("a",tag.banner?"bnr":"btn",tag.label);link.href=tag.url;link.target="_blank";link.rel="noopener";row.append(link);if(tag.detail){row.classList.add("publication-line");row.append(mk("em","",tag.detail))}w.appendChild(row)}
+  if(d.pub&&(!inPopup||!d.pub.feedOnly)){const row=mk("div","ln"),link=mk("a",d.pub.banner?"bnr":"btn",d.pub.t);link.href=d.pub.url;link.target=isLocalFeedLink(link.getAttribute("href"))?"_self":"_blank";link.rel="noopener";if(d.pub.t.startsWith("গিগা বুলেটিন ।। ")){link.classList.add("issue-tag");link.replaceChildren(mk("span","issue-giga","গিগা"),document.createTextNode(" "),mk("span","issue-bulletin","বুলেটিন"),document.createTextNode(" "),mk("span","issue-number",d.pub.t.slice("গিগা বুলেটিন ".length)))}row.append(link);w.appendChild(row);
+    if(d.pub.after){const note=mk("div","ln publication-line");if(d.pub.banner){const issue=mk("a","btn","পোস্ট পিক্সেল নীরবতা");issue.href="/ppn-giga/";issue.target=isLocalFeedLink(issue.getAttribute("href"))?"_self":"_blank";issue.rel="noopener";note.append(issue,mk("em","","সংখ্যায় প্রকাশিত"))}else {row.classList.add("publication-line");row.append(mk("em","",d.pub.after))}if(d.pub.banner)w.appendChild(note)}}
+  for(const tag of (d.extraTags||[])){if(inPopup&&tag.feedOnly)continue;const row=mk("div","ln"),link=mk("a",tag.banner?"bnr":"btn",tag.label);link.href=tag.url;link.target=isLocalFeedLink(link.getAttribute("href"))?"_self":"_blank";link.rel="noopener";row.append(link);if(tag.detail){row.classList.add("publication-line");row.append(mk("em","",tag.detail))}w.appendChild(row)}
   return w;
 }
 function textCard(i){
@@ -1302,7 +1304,7 @@ function esy(i){
   s.append(mk("div","stub",d.poet));
   newRibbon(d,s);
   const b=mk("div","pb");b.append(mk("div","lab","কবিতা আলোচনা"),mk("h3","et",d.title),mk("p","pv",d.text));
-  const a=mk("a","series",d.btn.t);a.href=d.btn.url;a.target="_blank";a.rel="noopener";a.onclick=e=>e.stopPropagation();a.onkeydown=e=>e.stopPropagation();
+  const a=mk("a","series",d.btn.t);a.href=d.btn.url;a.target=isLocalFeedLink(a.getAttribute("href"))?"_self":"_blank";a.rel="noopener";a.onclick=e=>e.stopPropagation();a.onkeydown=e=>e.stopPropagation();
   const w=mk("div","ew");w.appendChild(a);b.appendChild(w);const tag=poetryTag(d);if(tag)b.appendChild(tag);s.appendChild(b);b.querySelector(".pv").style.textAlign="justify";key(s,()=>openPoem(i));return s;
 }
 function gal(i){
@@ -1353,7 +1355,7 @@ function openFilm(i){
   const tv=mk("div","film-tv"),screen=mk("div","film-screen"),player=mk("iframe");
   player.title=d.title+" — "+d.poet;player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";player.referrerPolicy="strict-origin-when-cross-origin";player.allowFullscreen=true;player.loading="eager";player.setAttribute("width","640");player.setAttribute("height","360");player.src=d.embed;
   screen.append(player);const base=mk("div","film-tv-base"),brand=mk("div","film-tv-brand");brand.append(mk("b","","GIGA"),mk("span","","FILM"));base.append(brand);tv.append(screen,base);room.append(tv);
-  const published=mk("a","btn film-published","প্রকাশিত ফিল্ম");published.href=d.published;published.target="_blank";published.rel="noopener";room.append(published);
+  const published=mk("a","btn film-published","প্রকাশিত ফিল্ম");published.href=d.published;published.target=isLocalFeedLink(published.getAttribute("href"))?"_self":"_blank";published.rel="noopener";room.append(published);
 
   filmModal.append(close,room);watchFilmTitle(title);filmModal.classList.remove("scrolled");filmModal.classList.add("on");filmModal.scrollTop=0;filmReelVisible=true;filmReelObserver?.disconnect();filmReelObserver?.observe(heading);syncFilmReel();resumeWork();close.focus({preventScroll:true});
 }
