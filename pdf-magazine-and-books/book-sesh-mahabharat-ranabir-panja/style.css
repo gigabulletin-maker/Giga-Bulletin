@@ -1,0 +1,137 @@
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Serif Bengali',serif}
+body{background:#f4f4f5}
+
+/* ============================================================
+   HERO / TITLE BOX
+   ============================================================ */
+.hero{
+  background:#050505;
+  padding:5vh 4vw 6vh;
+  display:flex;
+  justify-content:center;
+}
+.hero-inner{
+  max-width:640px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.hero .rule{
+  width:min(46vw,220px);
+  height:2px;
+  background:linear-gradient(90deg,transparent,#c9a227,transparent);
+}
+.hero .byline{
+  color:#cfc6b3;
+  font-size:clamp(0.95rem,2.4vw,1.15rem);
+  letter-spacing:.06em;
+  margin:1.6vh 0 .8vh;
+  font-weight:500;
+}
+.hero .booktitle{
+  color:#f3ead9;
+  font-weight:800;
+  font-size:clamp(2rem,6.5vw,3.6rem);
+  line-height:1.25;
+  margin:.6vh 0 1.8vh;
+}
+
+/* ============================================================
+   FLIPBOOK
+   ============================================================ */
+#app{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2.4vh;padding:5vh 3vw 6vh;background:linear-gradient(160deg,#f4f4f5,#e2e2e5);
+}
+#stage{
+  position:relative;
+  width:min(62vh,84vw);
+  aspect-ratio:3/4;
+  perspective:280vh;
+  touch-action:none;
+}
+#zoomWrap{width:100%;height:100%;transform-origin:center center;transition:transform .05s linear}
+.page{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:1.2vh;overflow:hidden;
+box-shadow:0 1.2vh 3.5vh rgba(30,30,35,.3);background:#fdfcf9;
+border:1px solid #e0e0e2;
+contain:layout style paint;
+transform-style:preserve-3d;transform-origin:0% 50%;
+transition:transform .7s cubic-bezier(.4,.1,.2,1);cursor:grab}
+.page.dragging{transition:none;cursor:grabbing}
+.page .imgbox{width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+background:#fff;backface-visibility:hidden;position:relative;opacity:1}
+.page img{max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none}
+.page .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent 55%);
+opacity:0;pointer-events:none;transition:opacity .1s linear}
+.pageBack{position:absolute;top:0;left:0;width:100%;height:100%;
+background:#fdfcf9;transform:rotateY(180deg);backface-visibility:hidden;opacity:0}
+.corner{position:absolute;top:0;right:0;width:4vh;height:4vh;
+background:linear-gradient(225deg,rgba(0,0,0,.14) 50%,transparent 50%);pointer-events:none}
+
+#controls{display:flex;gap:2.4vh;z-index:5}
+.navbtn{
+  font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:clamp(1rem,2.4vh,1.35rem);
+  padding:1.7vh 4.2vh;border-radius:6vh;cursor:pointer;
+  background:linear-gradient(160deg,#1c1c1e,#050505);
+  color:#f3ead9;border:1.5px solid #c9a227;
+  box-shadow:0 .6vh 1.6vh rgba(0,0,0,.28), 0 0 0 rgba(201,162,39,0);
+  transition:transform .15s ease, box-shadow .2s ease;
+}
+.navbtn:hover{box-shadow:0 .8vh 2vh rgba(0,0,0,.32), 0 0 1.4vh rgba(201,162,39,.5)}
+.navbtn:active{transform:scale(.94)}
+.navbtn:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.navbtn.next{background:linear-gradient(160deg,#e0c369,#c9a227);color:#1a1305;border-color:#8a6c14}
+.navbtn.next:hover{box-shadow:0 .8vh 2vh rgba(0,0,0,.32), 0 0 1.6vh rgba(201,162,39,.7)}
+
+#dots{display:flex;gap:0.9vh}
+.dot{width:0.9vh;height:0.9vh;border-radius:50%;background:#c9c9cc;transition:.3s}
+.dot.active{background:#050505;width:2.4vh;border-radius:0.6vh}
+
+/* ============================================================
+   FOOTER — solid black, silver draggable ticker
+   ============================================================ */
+footer.site-footer{background:#000000;padding:22px 0;width:100%}
+.ticker-wrapper{width:100%;display:flex;align-items:center;overflow:hidden;background:transparent;
+cursor:grab;touch-action:pan-y;user-select:none}
+.ticker-wrapper.dragging{cursor:grabbing}
+.ticker{display:flex;width:max-content;gap:14px;padding:6px 10px;will-change:transform}
+.btn{flex:0 0 auto;min-width:150px;padding:0 18px;height:50px;display:flex;justify-content:center;
+align-items:center;font-family:'Noto Serif Bengali',serif;font-size:14px;font-weight:700;
+color:#2b2b2b;text-decoration:none;white-space:nowrap;
+background:linear-gradient(135deg,#f4f4f4,#d8d8d8,#bdbdbd,#e8e8e8);
+border:1px solid #999999;border-radius:12px;
+box-shadow:0 0 10px rgba(255,255,255,.15),0 2px 4px rgba(0,0,0,.35);
+position:relative;overflow:hidden;transition:.3s;-webkit-user-drag:none}
+.btn::before{content:"";position:absolute;top:0;left:0;width:50%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+transform:translateX(-240%);will-change:transform;animation:shine 3s infinite}
+@keyframes shine{0%{transform:translateX(-240%)}100%{transform:translateX(280%)}}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 16px rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.45)}
+@media (max-width:768px){.btn{min-width:120px;height:46px;font-size:12.5px}}
+
+/* POPUP */
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;
+align-items:center;justify-content:center;padding:16px}
+.popup-box{position:relative;max-width:420px;width:100%;
+background:linear-gradient(160deg,#4a4a4a,#2b2b2b 70%);border:1px solid #8c8c8c;border-radius:14px;
+padding:32px 26px 26px;box-shadow:0 0 24px rgba(255,255,255,.12),0 8px 30px rgba(0,0,0,.5);
+text-align:center;transform-origin:center;transition:transform .25s ease}
+.popup-close{position:absolute;top:-12px;right:-8px;
+background:linear-gradient(135deg,#f2f2f2,#b8b8b8);color:#2b2b2b;border:1px solid #999999;
+border-radius:50%;width:26px;height:26px;font-size:13px;font-weight:700;cursor:pointer;
+display:flex;align-items:center;justify-content:center;line-height:1;
+box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:5}
+.popup-close:hover{background:linear-gradient(135deg,#ffffff,#cccccc)}
+.popup-title{font-family:'Noto Serif Bengali',serif;font-size:clamp(.95rem,2.6vw,1.08rem);
+color:#e6e6e6;line-height:1.8;margin-bottom:22px}
+.popup-btn{display:inline-block;padding:10px 28px;font-family:'Noto Serif Bengali',serif;
+font-size:.95rem;font-weight:700;color:#2b2b2b;text-decoration:none;
+background:linear-gradient(135deg,#f4f4f4,#cfcfcf);border:1px solid #999999;border-radius:10px;
+box-shadow:0 2px 6px rgba(0,0,0,.4);transition:.25s}
+.popup-btn:hover{background:linear-gradient(135deg,#ffffff,#dcdcdc);transform:scale(1.05)}
+
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+.popup-overlay{z-index:2147483647}
