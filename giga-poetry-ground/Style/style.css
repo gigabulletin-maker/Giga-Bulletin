@@ -944,8 +944,8 @@ html.gpg-drag-active #gpg-page .cards{overscroll-behavior:contain;scroll-behavio
 #gpg-page .wordbox-resize::before,#gpg-page .wordbox-resize::after{content:'';height:3px;flex:1;border-radius:999px;background:linear-gradient(#b6a0b5,#eee6f0);box-shadow:0 1px 0 #fff,0 -1px 0 #9b839b55}
 #gpg-page .resize-grip{display:flex;align-items:center;gap:7px;padding:3px 12px;border:1px solid #bfa6bb;border-radius:20px;background:linear-gradient(#fff9fc,#e3d6e6);box-shadow:0 2px 3px #5e40551c;font:16px/18px Arial,sans-serif}
 #gpg-page .resize-roller{width:25px;height:8px;border-radius:6px;background:repeating-linear-gradient(90deg,#b198af 0 1px,transparent 1px 4px),linear-gradient(#eee5f1,#c3acc5,#f7edf8);border:1px solid #ad91a9}
-#gpg-page .wordbox-resize:hover .resize-grip,#gpg-page .wordbox-resize.is-resizing .resize-grip{border-color:#965371;color:#793451;box-shadow:0 0 0 3px #b783a124}
-#gpg-page .wordbox-resize:focus-visible{outline:2px solid #965371;outline-offset:2px;border-radius:8px}
+#gpg-page .wordbox-resize{outline:none;-webkit-tap-highlight-color:transparent}
+#gpg-page .wordbox-resize:focus-visible:not(.is-resizing) .resize-grip{outline:2px solid #965371;outline-offset:2px}
 html.wordbox-resizing,html.wordbox-resizing *{cursor:ns-resize!important;user-select:none!important}
 
 

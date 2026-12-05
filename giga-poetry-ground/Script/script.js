@@ -242,7 +242,7 @@ function setupWordboxResize(box,shell,label){
  const min=180,max=1200;let drag=null,resizeFrame=0,pendingHeight=0;
  const updateAria=()=>{handle.setAttribute('aria-valuemin',min);handle.setAttribute('aria-valuemax',max);handle.setAttribute('aria-valuenow',Math.round(box.getBoundingClientRect().height))};
  function setHeight(height){const value=Math.max(min,Math.min(max,height));box.style.height=value+'px';box.style.minHeight=value+'px';box.style.maxHeight=value+'px';handle.setAttribute('aria-valuenow',Math.round(value))}
- handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();drag={id:e.pointerId,y:e.clientY,height:box.getBoundingClientRect().height};handle.setPointerCapture(e.pointerId);handle.classList.add('is-resizing');document.documentElement.classList.add('wordbox-resizing');handle.focus({preventScroll:true})});
+ handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();drag={id:e.pointerId,y:e.clientY,height:box.getBoundingClientRect().height};handle.setPointerCapture(e.pointerId);handle.classList.add('is-resizing');document.documentElement.classList.add('wordbox-resizing')});
  handle.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;pendingHeight=drag.height+e.clientY-drag.y;if(!resizeFrame)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;setHeight(pendingHeight)})});
  function end(){if(resizeFrame){cancelAnimationFrame(resizeFrame);resizeFrame=0;setHeight(pendingHeight)}drag=null;handle.classList.remove('is-resizing');document.documentElement.classList.remove('wordbox-resizing')}
  handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);handle.addEventListener('lostpointercapture',end);
