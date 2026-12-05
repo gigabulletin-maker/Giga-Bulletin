@@ -1,0 +1,407 @@
+*{ box-sizing: border-box; }
+
+  :root{
+    --bg: #ecdcae;
+    --sheet: #fffaec;
+    --ink: #2b2014;
+    --red: #b3341f;
+    --brown: #3a2a16;
+    --rule: rgba(70,110,160,0.22);
+  }
+
+  /* ===== AGED DESK: warm paper table, grain only (no shine) ===== */
+  body{
+    margin: 0;
+    font-family: 'Noto Serif Bengali', 'Noto Serif', serif;
+    color: var(--ink);
+    line-height: 1.9;
+    background-color: var(--bg);
+  }
+
+  body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(110,80,30,0.04) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(110,80,30,0.03) 0 1px, transparent 1px 4px),
+      radial-gradient(circle at 8% 12%, rgba(120,90,40,0.22), transparent 40%),
+      radial-gradient(circle at 95% 55%, rgba(120,90,40,0.18), transparent 42%),
+      radial-gradient(circle at 10% 95%, rgba(120,90,40,0.2), transparent 45%);
+    transform: translateZ(0);
+  }
+
+  .page{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 34px 16px 50px;
+  }
+
+  /* ===== HEADER: left-aligned editorial masthead ===== */
+  .title-block{
+    position: relative;
+    margin: 0 0 50px;
+    padding-right: 90px;
+  }
+  .eye{
+    position: absolute;
+    right: 0; top: 4px;
+    width: 84px; height: 56px;
+  }
+  h1.poet-name{
+    font-family: 'Tiro Bangla', 'Noto Serif Bengali', serif;
+    font-weight: 400;
+    font-size: clamp(38px, 11vw, 66px);
+    line-height: 1.25;
+    margin: 0;
+    color: var(--ink);
+  }
+  .scribble{
+    display: block;
+    width: min(320px, 80%);
+    height: 18px;
+    margin: 2px 0 16px;
+  }
+  .translator{
+    display: inline-block;
+    font-size: clamp(19px, 5vw, 24px);
+    font-weight: 700;
+    color: var(--red);
+    border: 3px double var(--red);
+    border-radius: 8px;
+    padding: 4px 20px;
+    transform: rotate(-2deg);
+  }
+
+  /* ===== POEM = A NOTEBOOK PAGE ===== */
+  .poem{
+    --accent: #b3341f;
+    --tilt: 0deg;
+    position: relative;
+    margin: 0 0 54px;
+    padding: 30px 22px 28px 68px;
+    background:
+      radial-gradient(circle 9px at 24px 18%, var(--bg) 96%, transparent),
+      radial-gradient(circle 9px at 24px 50%, var(--bg) 96%, transparent),
+      radial-gradient(circle 9px at 24px 82%, var(--bg) 96%, transparent),
+      var(--sheet);
+    border-radius: 3px 3px 14px 3px;
+    box-shadow: 0 1px 0 #d8c690, 0 6px 0 -2px #f3e7c4, 0 7px 0 -2px #d8c690, 0 14px 26px rgba(70,45,10,0.22);
+    opacity: 0;
+    transform: translateY(30px) rotate(var(--tilt));
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .poem.in-view{ opacity: 1; transform: translateY(0) rotate(var(--tilt)); }
+
+  article.poem:nth-of-type(5n+1){ --accent:#b3341f; --tilt:-0.5deg; }
+  article.poem:nth-of-type(5n+2){ --accent:#1f6b73; --tilt:0.5deg; }
+  article.poem:nth-of-type(5n+3){ --accent:#6d3f8c; --tilt:-0.4deg; }
+  article.poem:nth-of-type(5n+4){ --accent:#a56a12; --tilt:0.5deg; }
+  article.poem:nth-of-type(5n+5){ --accent:#2c4f8f; --tilt:-0.4deg; }
+
+  /* red margin line */
+  .poem .margin-line{
+    position: absolute;
+    left: 52px; top: 0; bottom: 0;
+    width: 2px;
+    background: rgba(179,52,31,0.45);
+  }
+  /* tape on the corner */
+  .poem::before{
+    content: "";
+    position: absolute;
+    top: -12px; right: 26px;
+    width: 84px; height: 24px;
+    background: var(--accent);
+    opacity: .38;
+    transform: rotate(4deg);
+  }
+
+  .poem-title{
+    position: relative;
+    z-index: 1;
+    font-family: 'Tiro Bangla', 'Noto Serif Bengali', serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.45;
+    margin: 0 0 22px;
+    color: var(--ink);
+  }
+  .poem-title .num{
+    display: inline-block;
+    min-width: 32px; height: 32px;
+    margin-right: 10px;
+    padding: 0 6px;
+    line-height: 30px;
+    text-align: center;
+    vertical-align: 3px;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 50% 50% 50% 4px;
+    transform: rotate(-8deg);
+  }
+  .poem-title .t{
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 28%, transparent) 62% 90%, transparent 90%);
+  }
+
+  /* ruled writing area: all text strictly left aligned */
+  .poem-body{
+    position: relative;
+    z-index: 1;
+    background-image: repeating-linear-gradient(180deg, transparent 0 33px, var(--rule) 33px 34px);
+  }
+  .stanza{
+    position: relative;
+    margin: 0 0 34px;
+  }
+  .stanza:last-child{ margin-bottom: 0; }
+  .stanza::before{
+    content: "";
+    position: absolute;
+    left: -30px; top: 12px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .75;
+  }
+  .poem p{
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 34px;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  /* ===== PHOTO: pinned with a red pin ===== */
+  .poem-image-wrap{
+    position: relative;
+    max-width: 470px;
+    margin: 0 0 58px 34px;
+    padding: 12px 12px 36px;
+    background: var(--sheet);
+    border: 1px solid #d8c690;
+    box-shadow: 0 12px 24px rgba(70,45,10,0.28);
+    transform: translateY(30px) rotate(var(--r, -2deg));
+    opacity: 0;
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .poem-image-wrap.in-view{ opacity: 1; transform: translateY(0) rotate(var(--r, -2deg)); }
+  .poem-image-wrap:nth-of-type(even){ --r: 2deg; margin-left: auto; margin-right: 34px; }
+  .poem-image-wrap::before{
+    content: "";
+    position: absolute;
+    top: -12px; left: 50%;
+    width: 20px; height: 20px;
+    margin-left: -10px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 3px 4px 4px rgba(0,0,0,0.35);
+    z-index: 2;
+  }
+  .img-frame{ overflow: hidden; border: 1px solid #cdb97c; }
+  .poem-image-wrap img{
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(0.3);
+    animation: slowZoom 16s ease-in-out infinite alternate;
+    animation-play-state: paused;
+    will-change: transform;
+  }
+  .poem-image-wrap.on-screen img{ animation-play-state: running; }
+  @keyframes slowZoom{
+    0%{ transform: scale(1); }
+    100%{ transform: scale(1.14); }
+  }
+
+  /* ===== BIO: library index card ===== */
+  .bio{
+    position: relative;
+    margin: 10px 0 0;
+    padding: 56px 22px 24px 68px;
+    background:
+      linear-gradient(90deg, transparent 52px, rgba(179,52,31,0.4) 52px 54px, transparent 54px),
+      linear-gradient(transparent 0 46px, rgba(179,52,31,0.5) 46px 48px, transparent 48px),
+      repeating-linear-gradient(180deg, transparent 0 33px, var(--rule) 33px 34px),
+      #f4e6bd;
+    background-position: 0 0, 0 0, 0 48px, 0 0;
+    border-radius: 4px;
+    box-shadow: 0 14px 26px rgba(70,45,10,0.25);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1);
+  }
+  .bio.in-view{ opacity: 1; transform: translateY(0); }
+  .bio-heading{
+    position: absolute;
+    top: 10px; left: 68px;
+    font-family: 'Tiro Bangla', serif;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--red);
+  }
+  .bio p{
+    margin: 0;
+    font-size: 16px;
+    line-height: 34px;
+    color: #33261a;
+    text-align: left;
+  }
+
+  /* ===== READING PROGRESS: red ink line ===== */
+  .progress-bar{
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--red);
+    z-index: 1000;
+  }
+
+  /* ===== FOOTER: dark leather with luggage-tag links ===== */
+  footer.site-footer{
+    margin-top: 20px;
+    background: var(--brown);
+    border-top: 4px dashed #b79a5a;
+    padding: 24px 0;
+    width: 100%;
+  }
+  .ticker-wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .ticker-wrapper.dragging{ cursor: grabbing; }
+  .ticker{
+    display: flex;
+    width: max-content;
+    gap: 14px;
+    padding: 6px 10px;
+    will-change: transform;
+  }
+  .btn{
+    flex: 0 0 auto;
+    min-width: 150px;
+    height: 48px;
+    padding: 0 20px 0 34px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    background: #ead9a8;
+    border-radius: 6px 24px 24px 6px;
+    transition: transform .2s, background .2s;
+    -webkit-user-drag: none;
+  }
+  .btn::before{
+    content: "";
+    position: absolute;
+    left: 12px; top: 50%;
+    width: 10px; height: 10px;
+    margin-top: -5px;
+    border-radius: 50%;
+    background: var(--brown);
+  }
+  .btn:hover{ transform: translateY(-3px); background: #f6e9c0; }
+
+  @media (max-width: 768px){
+    .btn{ min-width: 120px; height: 44px; font-size: 12.5px; }
+  }
+  @media (max-width: 480px){
+    .title-block{ padding-right: 0; }
+    .eye{ display: none; }
+    .poem{ padding: 26px 14px 24px 50px; }
+    .poem .margin-line{ left: 36px; }
+    .poem::before{ right: 14px; }
+    .stanza::before{ left: -22px; }
+    .poem-title{ font-size: 22px; }
+    .poem p{ font-size: 16px; }
+    .bio{ padding: 56px 14px 22px 50px; background-position: 0 0, 0 0, 0 48px, 0 0; }
+    .bio-heading{ left: 50px; }
+    .poem-image-wrap{ margin-left: 8px; }
+  }
+
+  /* ===== POPUP ===== */
+  .popup-overlay{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(30,20,8,0.6);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .popup-box{
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    background: var(--sheet);
+    border: 2px solid var(--ink);
+    border-radius: 4px 20px 4px 20px;
+    padding: 34px 26px 26px;
+    box-shadow: 8px 8px 0 rgba(43,32,20,0.85);
+    text-align: left;
+    transform-origin: center;
+    transition: transform .25s ease;
+  }
+  .popup-close{
+    position: absolute;
+    top: -14px; right: -10px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+    border: 2px solid var(--sheet);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    z-index: 5;
+  }
+  .popup-title{
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: clamp(0.95rem, 2.6vw, 1.08rem);
+    color: var(--ink);
+    line-height: 1.9;
+    margin-bottom: 22px;
+  }
+  .popup-btn{
+    display: inline-block;
+    padding: 10px 28px;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    background: var(--ink);
+    border-radius: 16px 4px 16px 4px;
+    transition: background .25s;
+  }
+  .popup-btn:hover{ background: var(--red); }
+
+/* Shared GIGA navigation compatibility. */
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+.popup-overlay{z-index:2147483647}
+.progress-bar{top:62px;z-index:10001}
