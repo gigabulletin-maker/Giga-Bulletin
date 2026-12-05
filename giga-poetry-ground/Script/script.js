@@ -236,7 +236,7 @@ function setupWordboxResize(box,shell,label){
  handle.className='wordbox-resize';handle.tabIndex=0;
  handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','horizontal');
  handle.setAttribute('aria-label',label);
- handle.title='Drag up or down to resize · Arrow keys adjust · Double-click to reset';
+ handle.setAttribute('aria-description','Drag up or down to resize · Arrow keys adjust · Double-click to reset');
  handle.innerHTML='<span class="resize-grip" aria-hidden="true"><svg class="resize-arrow resize-arrow-up" viewBox="0 0 24 24"><path d="M5 14l7-7 7 7M8 19l4-4 4 4"/></svg><span class="resize-roller"></span><svg class="resize-arrow resize-arrow-down" viewBox="0 0 24 24"><path d="M5 10l7 7 7-7M8 5l4 4 4-4"/></svg></span>';
  shell.append(handle);
  const min=180,max=1200;let drag=null,resizeFrame=0,pendingHeight=0;
