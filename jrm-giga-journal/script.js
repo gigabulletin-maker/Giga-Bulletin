@@ -58,7 +58,7 @@ const grid = document.getElementById('grid');
     f.style.cssText = `--c1:${pal[0]};--c2:${pal[1]};--c3:${pal[2]};--sp:${6 + (i % 5) * 1.4}s`;
     const credits = ['', '2', '3'].map(k => [p['creditLabel' + k] || '', p['creditName' + k] || '']).filter(c => c[1]);
     const a = document.createElement('a');
-    a.className = 'poster-link'; a.href = p.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.className = 'poster-link'; a.href = p.link; a.target = '_self'; a.rel = 'noopener noreferrer';
     a.setAttribute('aria-label', `${p.title}, ${credits.map(c => c.join(' ')).join(', ')}, সম্পূর্ণ দেখুন`);
     a.innerHTML = `<div class="pz-img" data-id="${p.driveId}" style="--d:${-(i % 6) * 4.5}s"></div><div class="scrim"></div><div class="content"><div class="text-block"><p class="series-line"></p><p class="credit-line"></p></div></div>`;
     const sl = a.querySelector('.series-line'), cl = a.querySelector('.credit-line');
