@@ -120,32 +120,10 @@ carousel.addEventListener('wheel',e=>{
 
 /* ---------------- clock-glass dial: 10-at-a-time poet ring, ticks like a clock every 2s ---------------- */
 (function(){
-const POETS=[
-  ["জাঁ আর্তুর র‍্যাঁবো","1fw_xJT307O2N4k1uF8X6RuIqMRf2n5JB","https://www.gigabulletin.in/poetry-of-arthur-rimbaud"],
-  ["পল সেলিন","1Un79mMLf3IWSzgtlxk7eKbpmeqFmKakA","https://www.gigabulletin.in/poetry-of-paul-celan"],
-  ["রাইনার মারিয়া রিলকে","1TLH3dRGP3vo3jrUy472PDdx1xFhh9W-l","https://www.gigabulletin.in/poetry-of-rainer-maria-rilke"],
-  ["হারবার্তো প্যাদিয়া","1SZB4GFdDlhMkCs1mRXK_aVeYp3aAPPAD","https://www.gigabulletin.in/poetry-of-heberto-padilla"],
-  ["লিওনার্ড কোহেন","1yYwpTFyenXk--t2MPorC2meh6vluRCE3","https://www.gigabulletin.in/poetry-of-leonard-cohen"],
-  ["হানশান","1Mg4lpmlQF9q4whnbhMLA8a1Y_lH7UqUz","https://www.gigabulletin.in/poetry-of-hanshan"],
-  ["গগন গিল","1O-wPC9dk4IPTpk1DoBFEBLPm7FlLzCXa","https://www.gigabulletin.in/poetry-of-gagan-gill"],
-  ["চার্লস বুকাওস্কি","1DzT5kdubsDAtPbPsa_WcEcDKtD-m0XAT","https://www.gigabulletin.in/poetry-of-charles-bukowski"],
-  ["সাদাত হাসান মান্টো","1P2fqBrLCXhebteDC3n9exD_7yWZvND84","https://www.gigabulletin.in/story-of-sadat-hasan-manto"],
-  ["ভ্লাদিমির মায়াকোভস্কি","1H29Y21C0WEmkhWpFqO50GoA8CgPlhrt7","https://www.gigabulletin.in/poetry-of-vladimir-mayakovsky"],
-  ["স্টিভেন সেডেনবার্গ","1OKPSD868et0y00Ag7LGucrspyJku5i23","https://www.gigabulletin.in/poetry-of-steven-seidenberg"],
-  ["চাক পালানিউক","1kgALs7cD6B6fv0Rkz6jxOgq-w_cI-eGt","https://www.gigabulletin.in/story-of-chuck-palahniuk"],
-  ["ফ্রেডরিখ নীৎসে","1zIyd7AlVQYWZfSxPAcNpPsS0fX4Lcp9D","https://www.gigabulletin.in/poetry-of-friedrich-nietzsche"],
-  ["ওকতায় রিফাত","102Y1e7TMH09eggyMauMkCdHeIYr6zRb3","https://www.gigabulletin.in/poetry-of-oktay-rifat"],
-  ["ওর্হান ভেলি","1HuZFrffLEEO6fmhOqkiuc3_30hUPbrzy","https://www.gigabulletin.in/poetry-of-orhan-veli"],
-  ["ওনো নো কোমাচি","1OeyVE7NganqvEZCYJ56wsKhdMuznr19D","https://www.gigabulletin.in/poetry-of-ono-no-komachi"],
-  ["রবার্ট দেসনস","1uAYp-gFYkkh1-_edm8aS9YDTb5lC7W3z","https://www.gigabulletin.in/poetry-of-robert-desnos"],
-  ["মেলিহ জেভদেত আন্দায়","1ApxtNmk1zN2T9euZcHWBktZ1boy_PBmU","https://www.gigabulletin.in/poetry-of-melih-cevdet-anday"],
-  ["ওয়েন্দে গেরে","1ge3Fvb-w_cKv7sdWQQiN1S08izPfmhZg","https://www.gigabulletin.in/poetry-of-wendy-guerra"],
-  ["বব কফম্যান","1PQgbyMm3U36qgTkr0RJbnFCzLAgwQicf","https://www.gigabulletin.in/poetry-of-bob-kaufman"],
-["শিমোন আদাফ","1I0sUI8zkOfBkrOFIxCT72_U6pph-9dXt","https://www.gigabulletin.in/poetry-of-shimon-adaf"],
-["লরেন্স ফের্লিনহেটি","11ehfnB5AfnHjjwE8wDMMtKqFdhE-5unM","https://www.gigabulletin.in/poetry-of-lawrence-ferlinghetti"]
-];
-const SLOTS=10;                 /* only 10 images live in the DOM at once — keeps load light */
-const STEP=360/SLOTS;           /* 36deg per clock tick */
+const POETS=(window.GIGA_TRANSLATION_POETS||[]).filter(p=>p.driveId&&p.poetName&&p.link);
+if(!POETS.length) return;
+const SLOTS=10;
+let STEP=360/SLOTS;
 const TICK_MS=(window.innerWidth||1200)<=768?2600:2000; /* same clock behavior, lighter on phones */
 
 const dial=document.getElementById('clockDial');
@@ -154,14 +132,13 @@ const ticksBox=document.getElementById('dialTicks');
 const poetText=document.getElementById('dialPoetText');
 if(!dial||!ring) return;
 
-/* draw 10 tick marks like a watch face */
-const ticksFrag=document.createDocumentFragment();
+/* Tick marks follow the number of actual entries in the active batch. */
+const ticks=[];
 for(let i=0;i<SLOTS;i++){
   const t=document.createElement('i');
-  t.style.transform='rotate('+(i*STEP)+'deg)';
-  ticksFrag.appendChild(t);
+  ticksBox.appendChild(t);
+  ticks.push(t);
 }
-ticksBox.appendChild(ticksFrag);
 
 /* build exactly 10 slot elements once — reused forever, only their img/href/text get swapped */
 const items=[];
@@ -171,7 +148,7 @@ for(let i=0;i<SLOTS;i++){
   a.className='dial-item';
   a.draggable=false;
   a.style.setProperty('--i',i);
-  a.target='_blank';
+  a.target='_self';
   a.rel='noopener';
   const inner=document.createElement('span');
   inner.className='dial-item-inner';
@@ -192,49 +169,47 @@ function shuffled(arr){
   return a;
 }
 
-/* two halves of the full 20-poet list; showing both halves in turn means every poet
-   eventually gets its moment as the big focused image in the red circle */
-let shuffledFull=shuffled(POETS);
-let half=0;
-let currentBatch=shuffledFull.slice(0,SLOTS);
-let batchLoaded=false;
+/* One shuffled pass contains every translation exactly once, with no
+   duplicates or filler entries. 26 authors = 10 + 10 + 6. */
+const shuffledFull=shuffled(POETS);
+const batches=[];
+for(let i=0;i<shuffledFull.length;i+=SLOTS) batches.push(shuffledFull.slice(i,i+SLOTS));
+let currentBatch=[],batchIndex=-1,focusIndex=0;
+let rotDeg=0,stepCount=0,dragStartRot=0;
+let dialInView=false,poetSet=false,dragging=false;
+const wrap=(n,m)=>((n%m)+m)%m;
 
-function loadBatch(batch){
+function loadBatch(index){
+  batchIndex=index;
+  currentBatch=batches[index];
+  STEP=360/currentBatch.length;
   const vw=window.innerWidth||1200;
   const width=vw<=600?180:(vw<=1000?240:300);
   items.forEach((it,i)=>{
-    const p=batch[i];
-    it.a.href=p[2];
-    it.img.alt=p[0];
-    it.img.src='https://lh3.googleusercontent.com/d/'+p[1]+'=w'+width;
+    const p=currentBatch[i];
+    const angle=i*STEP;
+    ticks[i].style.display=p?'':'none';
+    ticks[i].style.transform='rotate('+angle+'deg)';
+    it.a.style.display=p?'':'none';
+    it.a.style.setProperty('--dial-angle',angle+'deg');
+    if(!p){
+      it.a.removeAttribute('href');
+      it.img.removeAttribute('src');
+      it.img.alt='';
+      return;
+    }
+    it.a.href=p.link;
+    it.a.setAttribute('aria-label',p.poetName);
+    it.img.alt=p.poetName;
+    it.img.src='https://lh3.googleusercontent.com/d/'+p.driveId+'=w'+width;
   });
 }
-/* Load the initial portraits at page startup. */
-function ensureLoaded(){
-  if(batchLoaded) return;
-  batchLoaded=true;
-  loadBatch(currentBatch);
-}
-
-// Request every portrait at page startup, including later batches.
-const portraitPreloads=POETS.map(p=>{
-  const img=new Image();
-  const vw=window.innerWidth||1200;
-  img.src='https://lh3.googleusercontent.com/d/'+p[1]+'=w'+(vw<=600?180:(vw<=1000?240:300));
-  return img;
-});
-ensureLoaded();
-let rotDeg=0;          /* current live rotation of the ring, in degrees */
-let stepCount=0;       /* nearest notch, as an integer — can go + or - while dragging */
-let lastRev=0;          /* which "revolution" (batch of 10) we're on, for swap detection */
-let dialInView=false,poetSet=false,dragging=false;
-
+function ensureLoaded(){if(batchIndex<0) loadBatch(0);}
 function render(){
   ring.style.transform='rotate('+rotDeg+'deg)';
-  ring.style.setProperty('--counter-rot',(-rotDeg)+'deg'); /* keeps every image upright, never tilted */
-  const focusIndex=(((Math.round(-rotDeg/STEP))%SLOTS)+SLOTS)%SLOTS;
+  ring.style.setProperty('--counter-rot',(-rotDeg)+'deg');
   items.forEach((it,i)=>it.a.classList.toggle('focused',i===focusIndex));
-  const name=currentBatch[focusIndex][0];
+  const name=currentBatch[focusIndex].poetName;
   if(!poetSet||poetText.textContent!==name){
     poetSet=true;
     poetText.style.opacity='.15';
@@ -242,22 +217,18 @@ function render(){
     requestAnimationFrame(()=>{poetText.style.opacity='1';});
   }
 }
-function maybeSwapBatch(){
-  const rev=Math.floor(stepCount/SLOTS);
-  if(rev!==lastRev){
-    lastRev=rev;
-    half=(half+1)%Math.ceil(POETS.length/SLOTS);
-    if(half===0) shuffledFull=shuffled(POETS);
-    currentBatch=Array.from({length:SLOTS},(_,i)=>shuffledFull[(half*SLOTS+i)%shuffledFull.length]);
-    loadBatch(currentBatch);
-  }
-}
 function snapTo(step){
   stepCount=step;
-  rotDeg=-STEP*step;
-  maybeSwapBatch();
+  const pos=wrap(step,shuffledFull.length);
+  const nextBatch=Math.floor(pos/SLOTS);
+  if(nextBatch!==batchIndex) loadBatch(nextBatch);
+  focusIndex=pos-nextBatch*SLOTS;
+  const cycle=Math.floor(step/shuffledFull.length);
+  rotDeg=-360*(cycle*batches.length+nextBatch)-STEP*focusIndex;
   render();
 }
+ensureLoaded();
+render();
 
 let autoTimer=null;
 function autoTick(){
@@ -301,7 +272,7 @@ dial.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.button!==0) return;
   const r=dial.getBoundingClientRect();
   dialCenter={x:r.left+r.width/2,y:r.top+r.height/2};
-  ensureLoaded();dragging=true;dragMoved=false;velocity=0;totalDrag=0;activePointer=e.pointerId;
+  ensureLoaded();dragStartRot=rotDeg;dragging=true;dragMoved=false;velocity=0;totalDrag=0;activePointer=e.pointerId;
   lastAngle=angleFromCenter(e.clientX,e.clientY);
   dial.classList.add('dragging');ring.classList.add('dragging');clearInterval(autoTimer);
 });
@@ -320,7 +291,7 @@ function finishDialPointer(e){
   dial.classList.remove('dragging');ring.classList.remove('dragging');
   if(dial.hasPointerCapture(e.pointerId)) dial.releasePointerCapture(e.pointerId);
   if(e.type!=='pointercancel'&&Math.abs(velocity)>6) rotDeg+=(velocity>0?STEP:-STEP);
-  snapTo(Math.round(-rotDeg/STEP));
+  snapTo(stepCount+Math.round((dragStartRot-rotDeg)/STEP));
   if(dialInView&&!document.hidden) startAuto();
 }
 window.addEventListener('pointerup',finishDialPointer);

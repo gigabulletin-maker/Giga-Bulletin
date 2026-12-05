@@ -583,7 +583,7 @@ section{position:relative}
 .dial-item{
   position:absolute;top:50%;left:50%;width:19%;aspect-ratio:1;
   margin:-9.5% 0 0 -9.5%;
-  transform:rotate(calc(var(--i) * 36deg)) translate(0,-215%) rotate(calc(var(--i) * -36deg));
+  transform:rotate(var(--dial-angle,0deg)) translate(0,-215%) rotate(calc(-1 * var(--dial-angle,0deg)));
   display:block;
 }
 .dial-item-inner{
@@ -696,7 +696,7 @@ section{position:relative}
 }
 @keyframes ledFlicker{0%,38%,42%,100%{opacity:1}40%{opacity:.72}}
 @media(max-width:520px){
-  .dial-item{width:21%;margin:-10.5% 0 0 -10.5%;transform:rotate(calc(var(--i) * 36deg)) translate(0,-198%) rotate(calc(var(--i) * -36deg))}
+  .dial-item{width:21%;margin:-10.5% 0 0 -10.5%;transform:rotate(var(--dial-angle,0deg)) translate(0,-198%) rotate(calc(-1 * var(--dial-angle,0deg)))}
   .dial-poet span{font-size:clamp(.58rem,3.6vw,.78rem)}
 }
 
