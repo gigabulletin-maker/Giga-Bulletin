@@ -1,0 +1,322 @@
+:root{
+  --cream:#fbf5e6;
+  --cream-2:#f4ead2;
+  --paper:#fffcf3;
+  --brown:#6b4226;
+  --brown-d:#3b2414;
+  --tan:#a9773f;
+  --ink:#3a2a1e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Serif Bengali','Noto Serif',serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #fffdf6 0%, transparent 70%),
+    var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============================================================
+   PAGE COLUMN
+   ============================================================ */
+.page{
+  width:100%;
+  max-width:760px;
+  margin:0 auto;
+  padding:48px 16px 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+/* ============================================================
+   TITLE RECTANGLE (broken / floating title)
+   ============================================================ */
+.title-box{
+  position:relative;
+  width:100%;
+  padding:44px 20px 30px;
+  background:var(--paper);
+  border:2px solid var(--brown);
+  border-radius:4px;
+  box-shadow:0 0 0 6px var(--paper), 0 0 0 7px rgba(107,66,38,.45), 0 12px 28px rgba(59,36,20,.12);
+  text-align:center;
+  z-index:2;
+}
+.title-broken{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(6px, 2vw, 16px);          /* space between the two lines */
+  color:var(--brown-d);
+  font-weight:800;
+  font-size:clamp(2.1rem, 8vw, 3.9rem);
+  line-height:1.2;
+}
+.title-broken .row{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:clamp(8px, 2.6vw, 22px);        /* space between the broken pieces */
+}
+/* first line — মেঠোরৌদ্রের — smaller */
+.title-broken .row.one{
+  font-size:clamp(1.5rem, 5.6vw, 2.7rem);
+}
+/* second line — কবিতাগুচ্ছ — a bit bigger than the first line */
+.title-broken .row.two{
+  font-size:clamp(2.3rem, 8.8vw, 4.3rem);
+}
+.ch{
+  display:inline-block;
+  transform:translateY(var(--dy,0)) rotate(var(--r,0deg));
+  animation:floaty 5.5s ease-in-out infinite;
+  animation-delay:var(--d,0s);
+  will-change:transform;
+}
+@keyframes floaty{
+  0%,100%{transform:translateY(var(--dy,0)) rotate(var(--r,0deg))}
+  50%{transform:translateY(calc(var(--dy,0px) - 6px)) rotate(calc(var(--r,0deg) * -.5))}
+}
+.title-author{
+  margin-top:22px;
+  padding-top:14px;
+  border-top:1px solid rgba(107,66,38,.4);
+  display:inline-block;
+  min-width:150px;
+  font-size:clamp(1.05rem,3.2vw,1.3rem);
+  font-weight:600;
+  color:var(--brown);
+  letter-spacing:.04em;
+}
+
+/* ============================================================
+   TREE BRANCH CONNECTORS
+   ============================================================ */
+.branch{
+  width:100%;
+  height:110px;
+  margin:-2px 0;           /* touches bottom of block above and top of block below */
+  position:relative;
+  z-index:3;               /* knots sit on top of the block borders */
+  line-height:0;
+  pointer-events:none;
+}
+.branch svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* ============================================================
+   POEM BLOCKS
+   ============================================================ */
+.poem-block{
+  position:relative;
+  width:100%;
+  background:var(--paper);
+  border:1.5px solid var(--brown);
+  border-radius:6px;
+  padding:34px clamp(18px,5vw,44px) 36px;
+  box-shadow:0 10px 24px rgba(59,36,20,.10);
+  z-index:2;
+}
+
+.poem-title{
+  margin:0 0 22px;
+  text-align:center;
+  font-size:clamp(1.3rem,4.2vw,1.65rem);
+  font-weight:700;
+  color:var(--brown);
+  line-height:1.5;
+}
+.poem-title::after{
+  content:"";
+  display:block;
+  width:54px;height:2px;
+  margin:10px auto 0;
+  background:var(--tan);
+  border-radius:2px;
+}
+.poem{
+  width:fit-content;
+  max-width:100%;
+  margin:0 auto;
+  font-size:clamp(1rem,2.9vw,1.14rem);
+  line-height:2.05;
+  font-weight:500;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+
+/* image block */
+.image-block{
+  position:relative;
+  width:100%;
+  padding:12px;
+  background:var(--paper);
+  border:1.5px solid var(--brown);
+  border-radius:6px;
+  box-shadow:0 10px 24px rgba(59,36,20,.10);
+  z-index:2;
+}
+.image-block img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:3px;
+  background:var(--cream-2);
+  min-height:180px;
+}
+
+/* gentle reveal */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease, transform .8s ease;will-change:opacity,transform}
+.js .reveal.in{opacity:1;transform:none}
+.js .branch.reveal{transform:scaleY(.7);transform-origin:top center}
+.js .branch.reveal.in{transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  .ch{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ============================================================
+   FOOTER — deep brown, cream draggable ticker
+   ============================================================ */
+footer.site-footer{
+  background:var(--brown-d);
+  border-top:4px solid var(--brown);
+  padding:22px 0;
+  width:100%;
+  margin-top:8px;
+}
+.ticker-wrapper{
+  width:100%;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:transparent;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+}
+.ticker-wrapper.dragging{cursor:grabbing}
+.ticker{
+  display:flex;
+  width:max-content;
+  gap:14px;
+  padding:6px 10px;
+  will-change:transform;
+}
+.btn{
+  flex:0 0 auto;
+  min-width:150px;
+  padding:0 18px;
+  height:50px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Noto Serif Bengali',serif;
+  font-size:14px;
+  font-weight:700;
+  color:var(--brown-d);
+  text-decoration:none;
+  white-space:nowrap;
+  background:linear-gradient(135deg,#fffaf0,#f1e5c8,#e3d1a8,#f6ecd4);
+  border:1px solid #a37a4c;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(255,240,200,.12),0 2px 4px rgba(0,0,0,.4);
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
+  -webkit-user-drag:none;
+}
+.btn::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+  animation:shine 3s infinite;
+  transform:translateX(-240%);
+}
+.btn.offscreen::before{animation-play-state:paused}
+@keyframes shine{0%{transform:translateX(-240%)}100%{transform:translateX(280%)}}
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 16px rgba(255,235,190,.35),0 2px 6px rgba(0,0,0,.5);
+}
+.btn:focus-visible{outline:2px solid #fff3d2;outline-offset:2px}
+@media (max-width:768px){
+  .btn{min-width:120px;height:46px;font-size:12.5px}
+}
+
+/* ============================================================
+   POPUP — cream / brown, first after 70s, repeats 50s after close
+   ============================================================ */
+.popup-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(59,36,20,.55);
+  z-index:999;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.popup-box{
+  position:relative;
+  max-width:420px;
+  width:100%;
+  background:linear-gradient(160deg,#fffaf0,#efe1c4 75%);
+  border:1px solid #a37a4c;
+  border-radius:14px;
+  padding:32px 26px 26px;
+  box-shadow:0 0 0 5px rgba(255,250,240,.6),0 10px 34px rgba(0,0,0,.45);
+  text-align:center;
+}
+.popup-close{
+  position:absolute;
+  top:-12px;right:-8px;
+  background:linear-gradient(135deg,#8a5a34,#5a3720);
+  color:#fff6e0;
+  border:1px solid #3b2414;
+  border-radius:50%;
+  width:28px;height:28px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  line-height:1;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);
+  z-index:5;
+}
+.popup-close:hover{background:linear-gradient(135deg,#a06a3e,#6b4226)}
+.popup-title{
+  font-family:'Noto Serif Bengali',serif;
+  font-size:clamp(.95rem,2.6vw,1.08rem);
+  color:var(--brown-d);
+  line-height:1.8;
+  margin-bottom:22px;
+}
+.popup-btn{
+  display:inline-block;
+  padding:10px 28px;
+  font-family:'Noto Serif Bengali',serif;
+  font-size:.95rem;
+  font-weight:700;
+  color:#fff6e0;
+  text-decoration:none;
+  background:linear-gradient(135deg,#8a5a34,#5a3720);
+  border:1px solid #3b2414;
+  border-radius:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);
+  transition:.25s;
+}
+.popup-btn:hover{
+  background:linear-gradient(135deg,#a06a3e,#6b4226);
+  transform:scale(1.05);
+}
+
+/* Shared-navigation compatibility: keep the sticky bar and modal unobstructed. */
+html,body{max-width:100%;overflow-x:clip}
+.popup-overlay{z-index:2147483647}
