@@ -35,9 +35,9 @@ const POETS_RAW = `
 1zy8CrtKU0UMS-wbQIIbmwWjjTI3n4WdE | /giga-translation/milan-kundera-the-book-of-laughter-and-forgetting-bengali-translation/ | মিলান কুন্দেরা | সব্যসাচী রায় | লেখক
 
 
- | /giga-translation/poetry-of-wanda-coleman/ | ওয়ান্ডা কোলম্যান |  | কবি
- | /giga-translation/poetry-of-alejandra-pizarnik/ | আলেহান্দ্রা পিজার্নিক |  | কবি
- | /giga-translation/poetry-of-willie-perdomo/ | উইলি পারডোমো |  | কবি
+1Fu17f6i-e0-hURTMJQYeV1LmxAP7VsE3 | /giga-translation/poetry-of-wanda-coleman/ | ওয়ান্ডা কোলম্যান |  | কবি
+13fnZjAxxa0IG8uYm-TJiOR5JvzUT1s-j | /giga-translation/poetry-of-alejandra-pizarnik/ | আলেহান্দ্রা পিজার্নিক |  | কবি
+1P9PcOHR0cGAIvWfyhZu4R4BpbaPeRCDZ | /giga-translation/poetry-of-willie-perdomo/ | উইলি পারডোমো |  | কবি
 `;
 
 function parsePoets(raw){
