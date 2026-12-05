@@ -1,0 +1,43 @@
+:root{--ink:#1c1417;--coral:#e8685c;--rose:#b23a48;--blush:#f7d6d1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;-webkit-tap-highlight-color:transparent;font-family:'Noto Serif Bengali',serif;color:var(--ink);background:#fff;overflow-x:hidden}
+.hero{position:relative;min-height:38vh;display:flex;align-items:center;justify-content:center;padding:34px 18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff 30%,#fdf1ef)}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.tube{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.6s ease-out forwards}
+.t2{animation-delay:.5s}.t3{animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.breath{transform-box:fill-box;transform-origin:center;animation:br 5s ease-in-out infinite alternate}
+.breath.b2{animation-delay:-2.5s}
+@keyframes br{to{transform:scale(1.07)}}
+.panel{position:relative;text-align:center;padding:24px clamp(22px,6vw,56px);background:rgba(255,255,255,.84);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border-radius:28px;box-shadow:0 18px 50px rgba(178,58,72,.18);max-width:560px}
+.au{margin:0;font-weight:800;letter-spacing:.04em;color:var(--rose);font-size:clamp(1.1rem,3.6vw,1.4rem)}
+h1{margin:6px 0 0;font-weight:800;line-height:1.25;font-size:clamp(1.7rem,8vw,3.6rem);white-space:nowrap;color:var(--ink)}
+.by{display:inline-block;margin-top:14px;padding:9px 28px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:clamp(1.12rem,3.8vw,1.4rem)}
+.story{max-width:680px;margin:0 auto;padding:56px 20px 0}
+.st{display:table;margin:0 auto 30px;text-align:center;padding-bottom:6px;font-weight:800;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.35;border-bottom:4px solid var(--coral)}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(1.02rem,2.6vw,1.12rem);line-height:1.95}
+@media (prefers-reduced-motion:reduce){.tube{animation:none;stroke-dashoffset:0}.breath{animation:none}}
+footer{position:relative;margin-top:60px;background:linear-gradient(#2a1a1f,#1c1417 30%,#0d0809);padding:30px 6vw calc(22px + env(safe-area-inset-bottom,0px));text-align:center}
+.give{display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;color:#fff}
+.give:focus-visible{outline:2px solid #fff;outline-offset:10px;border-radius:12px}
+.badge{position:relative;width:clamp(70px,10vw,92px);aspect-ratio:1;display:grid;place-items:center}
+.orbit{position:absolute;inset:0;width:100%;height:100%}
+.orbit text{font:400 13px 'Bebas Neue',sans-serif;letter-spacing:.1em;fill:#f7d6d1}
+.core{width:46%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#1c1417;font-size:clamp(20px,4vw,32px);background:linear-gradient(135deg,#e8685c,#f7b0a8 60%,#fff1ef);transition:transform .3s}
+.give:hover .core,.give:focus-visible .core{transform:scale(1.15)}
+.give-t{font:400 clamp(24px,4vw,34px) 'Bebas Neue',sans-serif;letter-spacing:.16em;color:#f39a90}
+.ov{display:none;position:fixed;inset:0;background:rgba(28,20,23,.62);backdrop-filter:blur(3px);z-index:99;align-items:center;justify-content:center;padding:16px}
+.box{position:relative;max-width:420px;background:#fff;border-radius:26px;padding:38px 28px 28px;text-align:center;line-height:1.8;color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:6px solid var(--coral)}
+.box .xb{position:absolute;top:-24px;right:-14px;width:56px;height:56px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 5px 8px rgba(178,58,72,.4));transition:transform .3s}
+.xb svg{width:100%;height:100%;display:block}
+.xb:hover{transform:rotate(90deg) scale(1.06)}
+.xb:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:50%}
+.box a{display:inline-block;margin-top:14px;padding:10px 28px;background:var(--ink);color:#fff;border-radius:999px;text-decoration:none;font-weight:700}
+.box a:active{opacity:.85}
+@media (max-width:700px){.ov{padding:34px 30px}.box{max-width:310px;padding:34px 20px 22px}.box .xb{top:-22px;right:-12px;width:50px;height:50px}}
+
+/* Shared GIGA navigation compatibility. */
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+.ov{z-index:2147483647}
