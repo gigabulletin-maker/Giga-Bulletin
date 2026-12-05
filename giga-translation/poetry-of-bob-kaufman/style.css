@@ -1,0 +1,585 @@
+*{ box-sizing: border-box; }
+
+  :root{
+    --metal-1:#f1f2f4;
+    --metal-2:#c7cbd1;
+    --metal-3:#8b9099;
+    --metal-4:#4a4d54;
+    --metal-5:#1b1c1f;
+    --ink:#e9eaec;
+    --ink-soft:#aab0b8;
+    --frame:rgba(230,233,238,0.22);
+    --glass:rgba(230,233,238,0.07);
+  }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: #000;
+    font-family: 'Noto Serif Bengali', 'Noto Serif', serif;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+
+  .bg-image{
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: url('https://lh3.googleusercontent.com/d/1TRAjGCN6dbAT_dyFzKh5uomdUVChvn9b=w1200') center top / cover no-repeat;
+    opacity: 0;
+    filter: blur(26px);
+    transform: scale(1.06);
+    transition: opacity 1.1s ease, filter 1.1s ease, transform 1.1s ease;
+  }
+
+  .bg-image.is-loaded{
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  :root{
+  --overlay-color: 255,255,255;   /* RGB triplet: 255,255,255 = white | 0,0,0 = black | e.g. 20,20,25 = near-black navy */
+  --overlay-top: 0.75;             /* strength at top, 0 = none, 1 = solid */
+  --overlay-bottom: 0.62;          /* strength at bottom */
+}
+
+.bg-overlay{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(var(--overlay-color), var(--overlay-top)),
+    rgba(var(--overlay-color), var(--overlay-bottom))
+  );
+}
+
+  .page{
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 14px 10px 6px;
+  }
+
+  /* ============================================================
+     READING PROGRESS
+     ============================================================ */
+  .progress-bar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--metal-2), var(--metal-1), var(--metal-3));
+    z-index: 1000;
+    transition: width .1s linear;
+  }
+
+  /* ============================================================
+     TITLE BLOCK
+     ============================================================ */
+  .title-block{
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin: 10px 0 30px;
+    border-radius: 18px;
+    border: 1px solid var(--frame);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1);
+  }
+
+  .title-block.in-view{ opacity: 1; transform: translateY(0); }
+
+  .title-bg{
+    position: absolute;
+    inset: 0;
+    background: url('https://lh3.googleusercontent.com/d/1vRlW3qHlPnGbyPSa-8l5q8P262U4D0ut=w1200') center 22%/cover no-repeat;
+    filter: grayscale(0.15) contrast(1.05);
+    transform-origin: center 30%;
+    animation: heroZoom 16s ease-in-out infinite alternate;
+  }
+
+  .title-overlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10,11,13,0.30) 0%, rgba(10,11,13,0.80) 100%);
+  }
+
+  @keyframes heroZoom{
+    0%   { transform: scale(1); }
+    100% { transform: scale(1.15); }
+  }
+
+  .title-content{
+    position: relative;
+    z-index: 1;
+    padding: 64px 20px 42px;
+  }
+
+  h1.poet-name{
+    position: relative;
+    display: inline-block;
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    letter-spacing: 0.5px;
+    color: var(--metal-2);
+  }
+
+  h1.poet-name::before{
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.95) 45%, transparent 62%);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: shimmerTitle 5s ease-in-out infinite;
+  }
+
+  h1.poet-name::after{
+    content: "";
+    display: block;
+    width: 70px;
+    height: 3px;
+    margin: 8px auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--metal-1), var(--metal-4));
+  }
+
+  @keyframes shimmerTitle{
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .translator{
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+
+  /* ============================================================
+     CONSTELLATION — vertical zigzag "stepping stones" path.
+     Pattern repeats every 5 poems (5n+1 .. 5n+4, 5n) so any
+     number of future poems keeps the same zigzag rhythm.
+     ============================================================ */
+  .constellation{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 30px;
+    padding: 10px 4px 16px;
+  }
+
+  .poem-node{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .badge-float{
+    display: inline-flex;
+    animation: idleFloat 6s ease-in-out infinite;
+    transition: margin-left .45s cubic-bezier(.2,.7,.3,1);
+  }
+
+  .poem-node:nth-child(5n+1) .badge-float{ margin-left: 30%; animation-delay: 0s;   }
+  .poem-node:nth-child(5n+2) .badge-float{ margin-left: 45%; animation-delay: .6s;  }
+  .poem-node:nth-child(5n+3) .badge-float{ margin-left: 58%; animation-delay: 1.2s; }
+  .poem-node:nth-child(5n+4) .badge-float{ margin-left: 40%; animation-delay: 1.8s; }
+  .poem-node:nth-child(5n)   .badge-float{ margin-left: 20%; animation-delay: 2.4s; }
+
+  @keyframes idleFloat{
+    0%, 100% { transform: translateY(0) rotate(var(--stone-rot, 0deg)); }
+    50%      { transform: translateY(-6px) rotate(var(--stone-rot, 0deg)); }
+  }
+
+  .poem-node.is-open .badge-float,
+  .bio-node.is-open .badge-float{
+    animation: none;
+  }
+
+  /* ============================================================
+     STONES
+     ============================================================ */
+  .badge{
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: var(--metal-5);
+    font-family: inherit;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.55), 0 -1px 0 rgba(0,0,0,0.25);
+    transition: transform .3s cubic-bezier(.2,.7,.3,1), box-shadow .3s ease, filter .25s ease;
+  }
+
+  .badge.stone{
+    background:
+      radial-gradient(circle at 24% 20%, rgba(255,255,255,0.7), transparent 42%),
+      radial-gradient(circle at 78% 28%, rgba(0,0,0,0.20), transparent 48%),
+      radial-gradient(circle at 62% 78%, rgba(0,0,0,0.16), transparent 46%),
+      radial-gradient(circle at 18% 66%, rgba(0,0,0,0.20) 2px, transparent 3px),
+      radial-gradient(circle at 55% 30%, rgba(0,0,0,0.16) 1.5px, transparent 2.5px),
+      radial-gradient(circle at 70% 62%, rgba(0,0,0,0.18) 1.5px, transparent 2.5px),
+      radial-gradient(circle at 38% 45%, rgba(0,0,0,0.14) 1px, transparent 2px),
+      linear-gradient(135deg, var(--metal-1), var(--metal-2) 38%, var(--metal-3) 68%, var(--metal-4));
+    box-shadow:
+     0 16px 26px rgba(0,0,0,0.65),   /* was 10px 16px / 0.5 */
+    0 4px 8px rgba(0,0,0,0.5),      /* was 2px 4px / 0.35 */
+    inset 0 2px 2px rgba(255,255,255,0.55),
+    inset 0 -3px 5px rgba(0,0,0,0.3);
+  }
+
+  .badge:hover{
+    filter: brightness(1.1);
+  }
+
+  .badge .num{
+    font-size: 20px;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  .stone-1{
+    --stone-rot: -7deg;
+    width: 82px; height: 76px;
+    border-radius: 58% 42% 63% 37% / 41% 55% 45% 59%;
+    transform: rotate(var(--stone-rot));
+  }
+  .stone-1 .num{ transform: rotate(7deg); }
+
+  .stone-2{
+    --stone-rot: 9deg;
+    width: 72px; height: 80px;
+    border-radius: 41% 59% 38% 62% / 63% 40% 60% 37%;
+    transform: rotate(var(--stone-rot));
+  }
+  .stone-2 .num{ transform: rotate(-9deg); }
+
+  .stone-3{
+    --stone-rot: -5deg;
+    width: 92px; height: 70px;
+    border-radius: 64% 36% 55% 45% / 47% 61% 39% 53%;
+    transform: rotate(var(--stone-rot));
+  }
+  .stone-3 .num{ transform: rotate(5deg); }
+
+  .stone-4{
+    --stone-rot: 11deg;
+    width: 78px; height: 86px;
+    border-radius: 46% 54% 61% 39% / 55% 44% 63% 37%;
+    transform: rotate(var(--stone-rot));
+  }
+  .stone-4 .num{ transform: rotate(-11deg); }
+
+  .stone-5{
+    --stone-rot: -10deg;
+    width: 80px; height: 74px;
+    border-radius: 55% 45% 47% 53% / 43% 58% 41% 57%;
+    transform: rotate(var(--stone-rot));
+  }
+  .stone-5 .num{ transform: rotate(10deg); }
+
+  .poem-node.is-open .stone,
+  .bio-node.is-open .stone{
+    transform: rotate(0deg) scale(1.08);
+    box-shadow:
+      0 14px 22px rgba(0,0,0,0.55),
+      0 3px 6px rgba(0,0,0,0.4),
+      inset 0 2px 2px rgba(255,255,255,0.6),
+      inset 0 -3px 5px rgba(0,0,0,0.32);
+  }
+  .poem-node.is-open .stone .num,
+  .bio-node.is-open .stone .num,
+  .bio-node.is-open .stone .label{ transform: rotate(0deg); }
+
+  /* ============================================================
+     PANEL — flat glass card, normal border (glow removed for
+     readability), tilted slide-in reveal on open.
+     ============================================================ */
+  .panel-wrap{
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    transition: grid-template-rows .55s cubic-bezier(.2,.7,.3,1);
+    margin-top: 0;
+  }
+
+  .poem-node.is-open .panel-wrap,
+  .bio-node.is-open .panel-wrap{
+    grid-template-rows: 1fr;
+    margin-top: 16px;
+  }
+
+  .panel-inner{ overflow: hidden; padding: 18px 16px; margin: -18px -16px; }
+
+  .panel-card{
+    background: linear-gradient(155deg, rgba(255,255,255,0.98) 0%, rgba(248,249,250,0.96) 55%, rgba(255,255,255,0.98) 100%);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1.5px solid rgba(180,186,196,0.65);
+    border-radius: 18px;
+    padding: 22px 24px 18px;
+    position: relative;
+    transform: translate(5px, 5px) rotate(-3deg) scale(0.94);
+    opacity: 0;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    transition:
+      transform .55s cubic-bezier(.22,1.4,.4,1),
+      opacity .4s ease .05s,
+      box-shadow .4s ease;
+  }
+
+  .poem-node.is-open .panel-card,
+  .bio-node.is-open .panel-card{
+    transform: translate(5px, 5px) rotate(0deg) scale(1);
+    opacity: 1;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+  }
+
+  .panel-title{
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(0,0,0,0.15);
+    color: #000000;
+  }
+
+  .panel-card p{
+    font-size: 14px;
+    margin: 0 0 4px;
+    color: #000000;
+    text-align: left;
+  }
+
+  .panel-card p.para{
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+
+  @media (max-width: 420px){
+    .page{ padding: 10px 6px; }
+    .constellation{ gap: 26px; }
+    .poem-node:nth-child(5n+1) .badge-float{ margin-left: 22%; }
+    .poem-node:nth-child(5n+2) .badge-float{ margin-left: 33%; }
+    .poem-node:nth-child(5n+3) .badge-float{ margin-left: 44%; }
+    .poem-node:nth-child(5n+4) .badge-float{ margin-left: 26%; }
+    .poem-node:nth-child(5n)   .badge-float{ margin-left: 12%; }
+  }
+
+  /* ============================================================
+     BIO STONE — separate, right-aligned, below the poem series
+     ============================================================ */
+  .bio-section{
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 4px 46px;
+    border-top: 1px dashed rgba(230,233,238,0.18);
+    margin-top: 0;
+  }
+
+  .bio-node{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .stone-bio{
+    --stone-rot: -4deg;
+    width: 140px;
+    height: 108px;
+    border-radius: 55% 45% 47% 53% / 43% 58% 41% 57%;
+    transform: rotate(var(--stone-rot));
+    padding: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+  .stone-bio .label{
+    font-size: 15px;
+    line-height: 1.25;
+    transform: rotate(4deg);
+    display: inline-block;
+  }
+
+  .bio-node .panel-title{ text-align: right; }
+  .bio-node .panel-card p.para{ text-align: justify; }
+
+  /* ============================================================
+     FOOTER — solid black, silver draggable ticker
+     ============================================================ */
+  footer.site-footer{
+    background: #000000;
+    padding: 22px 0;
+    width: 100%;
+  }
+
+  .ticker-wrapper{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: transparent;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .ticker-wrapper.dragging{ cursor: grabbing; }
+
+  .ticker{
+    display: flex;
+    width: max-content;
+    gap: 14px;
+    padding: 6px 10px;
+    will-change: transform;
+  }
+
+  .btn{
+    flex: 0 0 auto;
+    min-width: 150px;
+    padding: 0 18px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2b2b2b;
+    text-decoration: none;
+    white-space: nowrap;
+    background: linear-gradient(135deg, #f4f4f4, #d8d8d8, #bdbdbd, #e8e8e8);
+    border: 1px solid #999999;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255,255,255,0.15), 0 2px 4px rgba(0,0,0,0.35);
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+    -webkit-user-drag: none;
+  }
+
+  .btn::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent);
+    animation: shine 3s infinite;
+  }
+
+  @keyframes shine{
+    0%{ left: -120%; }
+    100%{ left: 140%; }
+  }
+
+  .btn:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 16px rgba(255,255,255,0.4), 0 2px 6px rgba(0,0,0,0.45);
+  }
+
+  @media (max-width: 768px){
+    .btn{ min-width: 120px; height: 46px; font-size: 12.5px; }
+  }
+
+  /* ============================================================
+     POPUP — silver / dark grey, appears after 70s, grows on reopen
+     ============================================================ */
+  .popup-overlay{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .popup-box{
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    background: linear-gradient(160deg, #4a4a4a, #2b2b2b 70%);
+    border: 1px solid #8c8c8c;
+    border-radius: 14px;
+    padding: 32px 26px 26px;
+    box-shadow: 0 0 24px rgba(255,255,255,0.12), 0 8px 30px rgba(0,0,0,0.5);
+    text-align: center;
+    transform-origin: center;
+    transition: transform .25s ease;
+  }
+
+  .popup-close{
+    position: absolute;
+    top: -12px;
+    right: -8px;
+    background: linear-gradient(135deg, #f2f2f2, #b8b8b8);
+    color: #2b2b2b;
+    border: 1px solid #999999;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    z-index: 5;
+  }
+
+  .popup-close:hover{ background: linear-gradient(135deg, #ffffff, #cccccc); }
+
+  .popup-title{
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: clamp(0.95rem, 2.6vw, 1.08rem);
+    color: #e6e6e6;
+    line-height: 1.8;
+    margin-bottom: 22px;
+  }
+
+  .popup-btn{
+    display: inline-block;
+    padding: 10px 28px;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2b2b2b;
+    text-decoration: none;
+    background: linear-gradient(135deg, #f4f4f4, #cfcfcf);
+    border: 1px solid #999999;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    transition: .25s;
+  }
+
+  .popup-btn:hover{
+    background: linear-gradient(135deg, #ffffff, #dcdcdc);
+    transform: scale(1.05);
+  }
+
+/* Shared GIGA navigation compatibility. */
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+.popup-overlay{z-index:2147483647}
+.progress-bar{top:62px;z-index:10001}
