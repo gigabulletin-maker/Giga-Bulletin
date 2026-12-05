@@ -854,7 +854,7 @@ g.style.gridTemplateRows=hs.map(h=>h+'px').join(' ')}
 function lay(){place();E.forEach(e=>{if(e._f)fit(e)})}
 let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(lay,150)});
 merge(items).forEach((it,n)=>{let e;const x=it.x;it.c=cat(it);
-if(typeof x==='string'&&(x.startsWith('http')||x.startsWith('/ppn-giga/'))){e=document.createElement('a');e.href=x;e.target='_blank';e.rel='noopener'}
+if(typeof x==='string'&&(x.startsWith('http')||x.startsWith('/ppn-giga/'))){e=document.createElement('a');e.href=x;e.target=x.startsWith('/ppn-giga/')?'_self':'_blank';e.rel='noopener'}
 else{e=document.createElement('button');e.onclick=Array.isArray(x)?()=>openLb(x,it.a):()=>pop(it)}
 e.className='b';if(it.t==='চিঠি'&&it.a==='দেবোলীন দাস')e.classList.add('chithi-debolin');if(typeof x==='string'&&(x.startsWith('http')||x.startsWith('/ppn-giga/'))&&(it.c==='পেইন্টিং'||it.c==='ফটোগ্রাফি'))e.classList.add('pic');if(it.a==='দীপ ব্যানার্জি')e.classList.add('star');if(it.g){e.classList.add('bgi');e._bg='url('+D+it.g+'=w'+(innerWidth<760?640:900)+')';if(it.t==='অ্যানাটমি অফ ল্যাভ')e.classList.add('zm','ana');if(it.t==='ফাইলিং')e.classList.add('pic','xl')}
 if(Array.isArray(x)){e.classList.add('im');e._bg='url('+D+x[0]+'=w'+(innerWidth<760?640:800)+')'}else{const pr=sh_[n%sh_.length],ang=[135,160,115,200,150,125][n%6];e.style.background='radial-gradient(circle at 18% 12%,rgba(255,255,255,.45),transparent 55%),repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 7px),linear-gradient('+ang+'deg,'+pr[0]+','+pr[1]+')';e.style.setProperty('--a',['#e5262a','#ffd400','#111','#8c3b2a'][n%4])}

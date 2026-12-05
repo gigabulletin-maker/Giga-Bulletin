@@ -586,7 +586,7 @@ function lay(){place();E.forEach(e=>{if(e._f)queueFit(e)})}
 let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(lay,150)});
 const cardFragment=document.createDocumentFragment();
 merge(items).forEach((it,n)=>{let e;const x=it.x,L=typeof x==='string'&&(x.startsWith('http')||x.startsWith('/pab-giga/')),A=Array.isArray(x);
-if(L){e=document.createElement('a');e.href=x;e.target='_blank';e.rel='noopener'}
+if(L){e=document.createElement('a');e.href=x;e.target=x.startsWith('/pab-giga/')?'_self':'_blank';e.rel='noopener'}
 else{e=document.createElement('button');e.onclick=A?()=>openLb(x,it.a):()=>pop(it)}
 e.className='b';if(it.a==='জয়ন্ত দাস'||it.a==='অনিরুদ্ধ সাঁপুই')e.classList.add('jd');
 if(A){e.classList.add('im');e._bg='url('+D+x[0]+'=w'+(innerWidth<760?640:900)+')'}
