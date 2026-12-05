@@ -1,0 +1,182 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bn:"Noto Serif Bengali",serif;--grey-deep:#454545;--gold:#c9b77c;--gold-deep:#a88b42}
+html,body{min-height:100%;background:#e9e9e9}
+body{font-family:var(--bn);color:#242424}
+
+/* Compact abstract title */
+.cover{position:relative;isolation:isolate;overflow:hidden;width:100%;height:300px;background:
+radial-gradient(ellipse 60% 34% at 22% 18%,rgba(26,133,177,.55),transparent 72%),
+radial-gradient(ellipse 58% 46% at 62% 37%,rgba(103,194,218,.48),transparent 75%),
+radial-gradient(ellipse 70% 45% at 32% 75%,rgba(31,116,158,.48),transparent 75%),
+linear-gradient(150deg,#70c4e5 0%,#55afd3 30%,#4d9fbe 66%,#3985a8 100%)}
+.paint{position:absolute;inset:-12%;z-index:-1;filter:blur(20px);background:
+radial-gradient(ellipse 24% 34% at 24% 9%,rgba(40,119,153,.78),transparent 78%),
+radial-gradient(ellipse 30% 31% at 38% 27%,rgba(28,105,142,.56),transparent 80%),
+radial-gradient(ellipse 20% 40% at 54% 12%,rgba(105,194,222,.62),transparent 78%),
+radial-gradient(ellipse 30% 24% at 58% 47%,rgba(105,193,218,.45),transparent 80%),
+radial-gradient(ellipse 25% 35% at 22% 62%,rgba(116,205,226,.62),transparent 78%),
+radial-gradient(ellipse 34% 27% at 50% 78%,rgba(44,126,163,.52),transparent 80%)}
+.streaks{position:absolute;inset:0;z-index:-1;opacity:.7;background:
+linear-gradient(180deg,transparent 0 2%,rgba(105,105,148,.32) 9%,transparent 33%) 84% 0/7% 100% no-repeat,
+linear-gradient(180deg,rgba(128,99,147,.35),rgba(85,118,153,.18),rgba(130,91,143,.38),transparent) 91% 0/9% 100% no-repeat,
+linear-gradient(180deg,transparent,rgba(126,93,145,.42) 20%,rgba(100,102,151,.25) 55%,rgba(127,83,137,.4) 82%,transparent) 97% 0/5% 100% no-repeat,
+linear-gradient(180deg,rgba(45,124,161,.25),transparent 50%,rgba(49,122,159,.3)) 76% 0/5% 100% no-repeat;filter:blur(7px)}
+.grain{position:absolute;inset:0;z-index:-1;opacity:.16;pointer-events:none;background:
+repeating-linear-gradient(112deg,transparent 0 9px,rgba(255,255,255,.16) 10px,transparent 12px 22px),
+repeating-linear-gradient(78deg,transparent 0 17px,rgba(15,72,104,.12) 18px,transparent 20px 31px);mix-blend-mode:soft-light}
+.title-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:35px 7%}
+.title{color:#fff;font-size:clamp(19px,3.5vw,29px);font-weight:500;line-height:1.7;text-align:center;text-shadow:0 1px 2px rgba(18,49,65,.15)}
+.author{
+  position:absolute;
+  left:50%;
+  bottom:51px;
+  transform:translateX(-50%);
+  color:#101820;
+  font-size:21px;
+  font-weight:600;
+  line-height:1.5;
+  text-align:center;
+  white-space:nowrap;
+}
+.copyright{position:absolute;right:6%;bottom:18px;color:#07101a;font-size:15px;font-weight:600;white-space:nowrap}
+
+/* Poetry */
+.poetry-section{background:#ededed;padding:65px 20px 8px;min-height:0}
+.poetry-container{max-width:760px;margin:auto}
+.poem{position:relative;margin-bottom:75px}
+.poem:last-child{margin-bottom:0}
+.poem-number{
+  position:relative;
+  display:block;
+  width:fit-content;
+  margin-bottom:24px;
+  padding-bottom:8px;
+  font-size:21px;
+  font-weight:600;
+  color:#777;
+  line-height:1.5;
+  user-select:none;
+}
+.poem-number::after{
+  content:"";
+  position:absolute;
+  left:1px;
+  bottom:1px;
+  width:23px;
+  height:2px;
+  background:#777;
+  border-radius:50%;
+  transform:rotate(-5deg);
+  opacity:.78;
+}
+.poem:nth-child(3n) .poem-number::after{
+  width:18px;
+  transform:rotate(4deg);
+}
+.poem:nth-child(3n + 2) .poem-number::after{
+  width:26px;
+  transform:rotate(-2deg);
+}
+.poem-text{font-size:17px;font-weight:400;line-height:2.15;color:#292929;overflow-wrap:break-word}
+.poem-text p{margin-bottom:22px}
+.poem-text p:last-child{margin-bottom:0}
+
+
+/* Publication note: each complete line fills the poetry section width */
+.collection-note{
+  width:calc(100% - 28px);
+  max-width:760px;
+  box-sizing:border-box;
+  margin:28px auto 0;
+  padding:16px 0 18px;
+  border-top:1px solid #d0d0d0;
+  text-align:center;
+  color:#333;
+  font-family:var(--bn);
+  font-weight:700;
+  line-height:1.85;
+  overflow:visible;
+}
+.collection-note strong{
+  display:block;
+  width:100%;
+  white-space:nowrap;
+  font-weight:700;
+  text-align:center;
+  line-height:1.85;
+}
+/* Footer navigation slider — restrained editorial style */
+.ticker-wrapper{
+  width:100%;
+  height:78px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#ededed;
+  border-top:1px solid #d8d8d8;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.ticker-wrapper.dragging{cursor:grabbing}
+.ticker{
+  display:flex;
+  width:max-content;
+  gap:12px;
+  padding:10px 18px;
+  will-change:transform;
+}
+.ticker .btn{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:132px;
+  height:42px;
+  padding:0 17px;
+  white-space:nowrap;
+  text-decoration:none;
+  font-family:var(--bn);
+  font-size:13px;
+  font-weight:500;
+  color:#444;
+  background:rgba(255,255,255,.48);
+  border:1px solid #d1d1d1;
+  border-radius:3px;
+  box-shadow:none;
+  overflow:hidden;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+  -webkit-user-drag:none;
+}
+.ticker .btn::before{content:none}
+.ticker .btn:hover{
+  color:#111;
+  background:#f8f8f8;
+  border-color:#888;
+}
+@media(max-width:768px){
+.cover{height:240px}
+.title-content{padding:25px 6%}
+.title{font-size:clamp(17px,4.2vw,23px);line-height:1.75}
+.author{left:50%;right:auto;bottom:48px;transform:translateX(-50%);font-size:18px}
+.copyright{right:5%;bottom:17px;font-size:13px}
+.poetry-section{padding:42px 24px 6px}
+.poem{margin-bottom:55px}
+.poem:last-child{margin-bottom:0}
+.poem-number{font-size:19px;margin-bottom:15px}
+.poem-text{font-size:15px;line-height:2.05}
+.ticker-wrapper{height:74px}
+.ticker{gap:12px;padding:10px 12px}
+.ticker .btn{min-width:128px;height:46px;padding:0 14px;font-size:12.5px}
+}
+@media(max-width:380px){
+.cover{height:215px}
+.poetry-section{padding-left:19px;padding-right:19px}
+.poem-text{font-size:14px}
+}
+
+/* Shared GIGA navigation compatibility. */
+html,body{max-width:100%;overflow-x:clip}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+
