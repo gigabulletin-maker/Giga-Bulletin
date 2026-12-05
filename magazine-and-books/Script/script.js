@@ -190,17 +190,17 @@ setTimeout(showPopup, 360000); // first popup appears 6 min after load
 
 /* ---------- TICKER ---------- */
 (function(){
-  const B = 'https://www.gigabulletin.in/';
-  /* [label, path, opens in new tab] — two sets for a seamless loop */
+  const B = '/';
+  /* [label, path, legacy flag (all internal links open in same tab)] — two sets for a seamless loop */
   const set1 = [
     ['গিগা বুলেটিন','giga-bulletin',1], ['গিগা জার্নাল','giga-journal',1], ['গিগা অনুবাদ','giga-translation',1],
-    ['কবিতা গ্রাউন্ড','giga-poetry-ground',1], ['গিগা ক্যানভাস','giga-canvas',1], ['অন্যান্য বই','other-magazines-and-books',1],
+    ['কবিতা গ্রাউন্ড','giga-poetry-ground',1], ['গিগা ক্যানভাস','giga-canvas',1], ['অন্যান্য বই','magazine-and-books',1],
     ['মতামত ও অনুদান','contribute-to-giga',0], ['Contact Us','contact-us',1], ['Privacy Policy','privacy-policy',1],
     ['জিজ্ঞাসাবাদ','faq',1], ['গিগা ফ্লো','giga-flow',1]
   ];
   const set2 = [
     ['গিগা বুলেটিন','giga-bulletin',1], ['গিগা জার্নাল','giga-journal',1], ['গিগা অনুবাদ','giga-translation',1],
-    ['কবিতা গ্রাউন্ড','giga-poetry-ground',1], ['গিগা ক্যানভাস','giga-canvas',1], ['অন্যান্য','other-magazines-and-books',1],
+    ['কবিতা গ্রাউন্ড','giga-poetry-ground',1], ['গিগা ক্যানভাস','giga-canvas',1], ['অন্যান্য','magazine-and-books',1],
     ['মতামত','contribute-to-giga',1], ['Contact','contact-us',1], ['Policy','privacy-policy',1],
     ['জিজ্ঞাসাবাদ','faq',1], ['গিগা ফ্লো','giga-flow',1]
   ];
@@ -209,8 +209,8 @@ setTimeout(showPopup, 360000); // first popup appears 6 min after load
   [set1, set2].forEach(set => set.forEach((it, i) => {
     const a = document.createElement('a');
     a.className = 'btn';
-    a.href = B + it[1];
-    if (it[2]) a.target = '_blank';
+    a.href = B + it[1] + '/';
+    a.target = '_self';
     a.textContent = it[0];
     ticker.appendChild(a);
   }));

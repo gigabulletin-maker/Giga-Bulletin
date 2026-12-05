@@ -49,7 +49,7 @@
   puzzle.appendChild(board);
   JOURNALS.forEach(j => {
     const a = document.createElement('a');
-    a.href = j.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.href = j.link; a.target = '_self'; a.rel = 'noopener noreferrer';
     a.dataset.id = j.driveId;
     a.setAttribute('aria-label', j.words.map(w => w.text).join(' '));
     a.className = j.layout === 'gl' ? 'card c-gl' : `pz pz-${slot[j.layout]}`;

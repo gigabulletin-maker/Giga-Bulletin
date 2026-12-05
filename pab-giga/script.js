@@ -454,7 +454,7 @@ new MutationObserver(()=>{if(gq)return;gq=requestAnimationFrame(()=>{gq=0;Array.
 function lit(){H.classList.remove('lit');void H.offsetWidth;H.classList.add('lit')}
 H.addEventListener('pointerdown',lit);H.addEventListener('pointerenter',lit);
 /* same author + same category, text only -> one block whose titles alternate */
-function merge(a){const o=[],m={};a.forEach(it=>{const x=it.x;if(typeof x!=='string'||(x.startsWith('http')||x.startsWith('/pab-giga/'))){o.push(it);return}
+function merge(a){const o=[],m={};a.forEach(it=>{const x=it.x;if(typeof x!=='string'||(x.startsWith('http')||(x.startsWith('/')&&!x.startsWith('//')))){o.push(it);return}
 const k=it.a+'|'+it.c;if(m[k]){m[k].p.push([it.t,x]);return}m[k]={t:it.t,a:it.a,c:it.c,x:x,p:[[it.t,x]]};o.push(m[k])});
 o.forEach(i=>{if(i.p&&i.p.length>1)i.t=i.p.map(q=>q[0]).join(' · ')});return o}
 const typeJobs=new Set();let typeFrame=0;
@@ -584,8 +584,8 @@ g.style.gridTemplateRows=hs.map(h=>h+'px').join(' ')}
 function lay(){place();E.forEach(e=>{if(e._f)queueFit(e)})}
 let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(lay,150)});
 const cardFragment=document.createDocumentFragment();
-merge(items).forEach((it,n)=>{let e;const x=it.x,L=typeof x==='string'&&(x.startsWith('http')||x.startsWith('/pab-giga/')),A=Array.isArray(x);
-if(L){e=document.createElement('a');e.href=x;e.target=x.startsWith('/pab-giga/')?'_self':'_blank';e.rel='noopener'}
+merge(items).forEach((it,n)=>{let e;const x=it.x,L=typeof x==='string'&&(x.startsWith('http')||(x.startsWith('/')&&!x.startsWith('//'))),A=Array.isArray(x);
+if(L){e=document.createElement('a');e.href=x;e.target=(x.startsWith('/')&&!x.startsWith('//'))?'_self':'_blank';e.rel='noopener'}
 else{e=document.createElement('button');e.onclick=A?()=>openLb(x,it.a):()=>pop(it)}
 e.className='b';if(it.a==='জয়ন্ত দাস'||it.a==='অনিরুদ্ধ সাঁপুই')e.classList.add('jd');
 if(A){e.classList.add('im');e._bg='url('+D+x[0]+'=w'+(innerWidth<760?640:900)+')'}

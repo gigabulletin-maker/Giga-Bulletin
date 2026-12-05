@@ -7,7 +7,7 @@
       title: [
         { text: "জড় রঙিন মুক্তি", cls: "iw-1" }
       ],
-      link: "https://www.gigabulletin.in/jrm-giga-journal"
+      link: "/jrm-giga-journal/"
     },
     {
       kind: "prev",
@@ -15,7 +15,7 @@
       title: [
         { text: "পোস্ট পিক্সেল নীরবতা", cls: "iw-2" }
       ],
-      link: "https://www.gigabulletin.in/ppn-giga"
+      link: "/ppn-giga/"
     },
     {
       kind: "first",
@@ -23,7 +23,7 @@
       title: [
         { text: "পুনরায় আলোর বৃশ্চিক", cls: "iw-3" }
       ],
-      link: "/giga-journal/pab-giga/"
+      link: "/pab-giga/"
     }
   ];
 
@@ -31,7 +31,7 @@
   const JOURNALS = [
     {
       driveId: "1BANYYXh1iwh7CGYMyvppz46-bXInblu2",
-      link: "https://www.gigabulletin.in/jrm-giga-journal",
+      link: "/jrm-giga-journal/",
       words: [
         { text: "জড়",   cls: "w-silver" },
         { text: "রঙিন",  cls: "w-darkblue" },
@@ -41,7 +41,7 @@
     },
     {
       driveId: "1l4tw4V8UO-kZ1SaBC5A0ZGcdubUBW5am",
-      link: "https://www.gigabulletin.in/ppn-giga",
+      link: "/ppn-giga/",
       words: [
         { text: "পোস্ট",   cls: "w-white" },
         { text: "পিক্সেল", cls: "w-yellow" },
@@ -51,7 +51,7 @@
     },
     {
       driveId: "1we5M1uThIBZpriWc5n3mY6H5YGmFRBB7",
-      link: "/giga-journal/pab-giga/",
+      link: "/pab-giga/",
       words: [
         { text: "পুনরায়",  cls: "w-silverred" },
         { text: "আলোর",    cls: "w-red" },
@@ -94,7 +94,7 @@
     const f = document.createElement('div');
     f.className = 'poster-frame';
     f.innerHTML =
-      `<a class="poster-link" href="${j.link}" target="_blank" rel="noopener noreferrer" aria-label="${j.words.map(w=>w.text).join(' ')}">` +
+      `<a class="poster-link" href="${j.link}" target="_self" rel="noopener noreferrer" aria-label="${j.words.map(w=>w.text).join(' ')}">` +
         `<div class="p-bg" data-id="${j.driveId}"></div>` +
         `<div class="p-scrim"></div>` +
         `<div class="p-content"><div class="p-col">` +
