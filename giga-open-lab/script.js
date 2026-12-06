@@ -7,7 +7,7 @@ function moveGhost(dock,phase='idle'){
  if(!dock)return;
  const old=ghost.getBoundingClientRect();
  flight?.cancel();clearTimeout(chewTimer);document.querySelectorAll('#lab .devoured').forEach(n=>n.classList.remove('devoured'));
- ghost.classList.remove('eating','thinking','vanishing');
+ ghost.classList.remove('eating','thinking','vanishing','tongue-out','act-spin','act-blast','act-pee');
  dock.append(ghost);
  const next=ghost.getBoundingClientRect(),dx=old.left-next.left,dy=old.top-next.top;
  if(!reduced()&&old.width&&next.width&&Math.abs(dy)<innerHeight*1.5&&typeof ghost.animate==='function'){
@@ -55,22 +55,23 @@ function render(){
  if(!history.length)last=appendMessage({role:'model',text:'কী জানতে চাস বল শালা!',mood:'happy'},true);
  moveGhost(last?.dock||$('composer-dock'));mood(history.at(-1)?.mood||'pleasant');
 }
-const haunt=true;let hauntTimer,lastHaunt=0,hauntCount=0;
-function surprise(force=false){
- if(reduced()||document.hidden||$('room').hidden||Date.now()-lastHaunt<22000||(!force&&Math.random()>.38))return;
+let playful=true,actionTimer;const haunt=true;let hauntTimer,lastHaunt=0,hauntCount=0;
+function surprise(force=false,action='none') {
+ if(!playful||reduced()||document.hidden||$('room').hidden||Date.now()-lastHaunt<22000||(!force&&Math.random()>.38))return;
  lastHaunt=Date.now();ghost.classList.add('vanishing');
  hauntTimer=setTimeout(()=>{
- if(document.hidden||$('room').hidden||reduced()){ghost.classList.remove('vanishing');return;}
+ if(!playful||document.hidden||$('room').hidden||reduced()){ghost.classList.remove('vanishing');return;}
  const overlay=document.createElement('div');overlay.className='lab-haunt';overlay.setAttribute('aria-hidden','true');
- const positions=['left','right','top','composer','giant'];const position=positions[hauntCount++%positions.length];overlay.dataset.position=position;
- const clone=ghost.cloneNode(true);clone.classList.remove('vanishing','eating','thinking');
+ const positions=['left','right','top','composer','giant'];const position=action==='pee'?'giant':positions[hauntCount++%positions.length];overlay.dataset.position=position;
+ const clone=ghost.cloneNode(true);clone.classList.remove('vanishing','eating','thinking','tongue-out','act-spin','act-blast','act-pee');if(action==='pee')clone.classList.add('act-pee');
  clone.querySelectorAll('[id]').forEach(n=>{const old=n.id;n.id='haunt-'+old;clone.querySelectorAll('[fill]').forEach(p=>{if(p.getAttribute('fill')==='url(#'+old+')')p.setAttribute('fill','url(#haunt-'+old+')');});});
  overlay.append(clone);document.body.append(overlay);
  setTimeout(()=>{overlay.remove();ghost.classList.remove('vanishing');},position==='giant'?1900:1400);
  },380);
 }
 setInterval(()=>{if(!busy&&!$('room').hidden&&document.activeElement!==$('message'))surprise(true);},34000);
-function enter(){ $('entry-area').hidden=true;$('room').hidden=false;$('identity').textContent=name;render();}
+function perform(action){if(!playful||reduced()||document.hidden)return;clearTimeout(actionTimer);ghost.classList.remove('tongue-out','act-spin','act-blast','act-pee','eating');const cls={lick:'tongue-out',spin:'act-spin',blast:'act-blast',pee:'act-pee',bite:'eating'}[action];if(action==='haunt'){surprise(true);return;}if(!cls)return;void ghost.offsetWidth;ghost.classList.add(cls);if(action==='pee'&&Math.random()<.35)surprise(true,'pee');actionTimer=setTimeout(()=>ghost.classList.remove(cls),1800);}
+function enter(){playful=true; $('entry-area').hidden=true;$('room').hidden=false;$('identity').textContent=name;render();}
 function setBusy(v){busy=v;$('composer').querySelector('button').disabled=v;$('clear').disabled=v;$('leave').disabled=v;$('message').readOnly=v;document.querySelectorAll('#lab [data-prompt]').forEach(b=>b.disabled=v);}
 function translateError(code,message){
  const m=String(message||'');
@@ -86,9 +87,9 @@ $('clear').onclick=()=>{if(busy||!confirm('এই ব্রাউজারে �
 $('leave').onclick=()=>{if(busy)return;$('room').hidden=true;$('entry-area').hidden=false;moveGhost($('entry-dock'));$('username').focus();status('');};
 $('composer').addEventListener('submit',async e=>{
  e.preventDefault();const text=$('message').value.trim();if(!text||busy||text.length>8000)return;
- expireActive();setBusy(true);status('');mood('thoughtful');
+ expireActive();playful=false;clearTimeout(hauntTimer);clearTimeout(actionTimer);document.querySelectorAll('body>.lab-haunt').forEach(n=>n.remove());ghost.classList.remove('tongue-out','act-spin','act-blast','act-pee');setBusy(true);status('');mood('thoughtful');
  const context=history.slice(-10).map(m=>({role:m.role,text:m.text.slice(0,4000)}));
- const sent=appendMessage({role:'user',text});moveGhost(sent.dock,'eat');$('message').value='';reveal(sent.row);
+ const sent=appendMessage({role:'user',text});moveGhost(sent.dock);$('message').value='';reveal(sent.row);
  waitTimer=setTimeout(()=>{if(!busy)return;$('waiting').hidden=false;moveGhost($('waiting-dock'),'think');if(visible(sent.row))reveal($('waiting'));},850);
  try{
   const r=await fetch('/api/lab-solo/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context}),signal:AbortSignal.timeout(45000)});
@@ -102,7 +103,7 @@ $('composer').addEventListener('submit',async e=>{
   moveGhost(received.dock);$('waiting').hidden=true;
   while($('messages').children.length>101)$('messages').firstElementChild.remove();
   status(save()?'':'উত্তর এসেছে, কিন্তু ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');
-  if(follow)reveal(received.row);if(['happy','pleasant','excited'].includes(data.mood)&&!reduced()&&Math.random()<.45){ghost.classList.remove('tongue-out');void ghost.offsetWidth;ghost.classList.add('tongue-out');setTimeout(()=>ghost.classList.remove('tongue-out'),1500);}surprise();
+  if(follow)reveal(received.row);playful=data.mode==='chat';if(playful){const action=data.action&&data.action!=='none'?data.action:data.mood==='angry'?'blast':Math.random()<.3?'spin':Math.random()<.35?'lick':'none';perform(action);if(action==='none')surprise();}
  }catch(err){
   clearTimeout(waitTimer);mood('sad');moveGhost($('composer-dock'));$('waiting').hidden=true;sent.row.remove();$('message').value=text;
   status(err.name==='TimeoutError'?'উত্তর আসতে দেরি হচ্ছে। আবার পাঠাও।':/[\u0980-\u09ff]/.test(err.message)?err.message:'সংযোগে সমস্যা হচ্ছে। বার্তাটি আবার পাঠাও।');
