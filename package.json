@@ -1,7 +1,0 @@
-{
-  "name": "giga-bulletin",
-  "private": true,
-  "dependencies": {
-    "firebase-admin": "13.4.0"
-  }
-}
