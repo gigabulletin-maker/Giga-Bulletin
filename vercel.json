@@ -158,8 +158,38 @@
       "permanent": true
     },
     {
-      "source": "/giga-journal/pab-giga/:path*",
-      "destination": "/pab-giga/:path*",
+      "source": "/giga-journal/pab-giga/binayak-dutta-pab/",
+      "destination": "/pab-giga/binayak-dutta-pab/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/comics-1/",
+      "destination": "/pab-giga/comics-1/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/comics-2/",
+      "destination": "/pab-giga/comics-2/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/rounik-ray-pab/",
+      "destination": "/pab-giga/rounik-ray-pab/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/sayak-ray-pab/",
+      "destination": "/pab-giga/sayak-ray-pab/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/soumalya-chatterjee-pab/",
+      "destination": "/pab-giga/soumalya-chatterjee-pab/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/surjabha-biswas-pab/",
+      "destination": "/pab-giga/surjabha-biswas-pab/",
       "permanent": true
     }
   ],
