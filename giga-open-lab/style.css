@@ -139,3 +139,32 @@ body>footer.contribute{flex-shrink:0}
 #lab .lab-haunt .ghost-traveler{width:min(220px,45vw);height:auto;aspect-ratio:112/188;animation:haunt-appear 1.05s ease both}
 @keyframes haunt-appear{0%{opacity:0;transform:scale(.4) translateY(25px)}22%{opacity:1;transform:scale(1.08)}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8) translateY(-25px)}}
 @media(prefers-reduced-motion:reduce){#lab .lab-haunt{display:none}}
+
+#lab .lab-heading-copy h1{font-size:clamp(23px,3.5vw,34px);letter-spacing:0;color:#e2d1f5}
+#lab .lab-heading-copy p{font-size:clamp(13px,2vw,18px);color:#9bd7d0;margin-top:5px}
+#lab .lab-emblem{width:65px;height:65px;flex:none;filter:drop-shadow(0 0 7px #a58bdc55)}
+#lab .vut-antlers,#lab .vut-balloons{transform-origin:56px 20px;transition:transform .4s,opacity .4s}
+#lab .vut-danger,#lab .vut-fangs{opacity:0;transition:opacity .3s}
+#lab .ghost-traveler:is([data-mood=happy],[data-mood=pleasant]) .vut-balloons{animation:balloon-bob 3s ease-in-out infinite}
+#lab .ghost-traveler[data-mood=angry] .vut-balloons{opacity:0;transform:scale(.3)}
+#lab .ghost-traveler[data-mood=angry] .vut-antlers{transform:scale(1.28,1.35) skewX(-8deg)}
+#lab .ghost-traveler[data-mood=angry] .vut-head{d:path("M25 15 L45 -3 L66 9 L89 2 L97 31 L108 49 L77 68 L58 85 L41 72 L13 76 L15 49 L5 31 Z");fill:#8b294d}
+#lab .ghost-traveler[data-mood=angry] .plane-a{fill:#db4569}
+#lab .ghost-traveler[data-mood=angry] .plane-b{fill:#6b315f}
+#lab .ghost-traveler[data-mood=angry] .vut-danger,#lab .ghost-traveler[data-mood=angry] .vut-fangs{opacity:1}
+#lab .ghost-traveler[data-mood=angry] .vut-danger{animation:red-current 1.8s ease-in-out infinite}
+#lab .ghost-traveler[data-mood=angry] .vut-eye{fill:#54142d}
+#lab .ghost-traveler[data-mood=sad] .vut-balloons{transform:translateY(12px) scale(.7);opacity:.45}
+#lab .ghost-traveler:is([data-mood=excited],[data-mood=surprised]) .vut-balloons{transform:scale(1.22)}
+#lab .ghost-traveler.eating .vut-mouth{animation:vut-chew .25s ease-in-out 3}
+#lab .chat-card.devoured{animation:chat-devour .8s ease-in-out}
+@keyframes chat-devour{0%,100%{transform:none;opacity:1}45%{transform:scale(.96) translateX(7px);opacity:.55}70%{transform:scale(.99);opacity:.8}}
+@keyframes balloon-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes red-current{0%,100%{opacity:.65;filter:drop-shadow(0 0 2px #ff4268)}50%{opacity:1;filter:drop-shadow(0 0 7px #ff4268)}}
+#lab #composer button{position:relative;background:linear-gradient(130deg,#c6a5ed,#8ed7cd);color:#241734;border:1px solid #e3b5ef;border-radius:18px 5px 18px 5px;box-shadow:0 0 13px #a678d344;padding:7px 11px;min-height:48px}
+#lab #composer button svg{width:32px;height:32px;transition:transform .25s}
+#lab #composer button:hover{background:linear-gradient(130deg,#e4b7ed,#b1eee0)}
+#lab #composer button:hover svg{transform:translate(3px,-3px) rotate(-5deg)}
+#lab #composer button:active svg{transform:translate(5px,-5px) scale(.8)}
+#lab .lab-privacy-note{margin-top:8px;color:#b3a9bf;font-size:11px}
+@media(max-width:600px){#lab .lab-emblem{width:53px;height:53px}#lab #composer button{padding:6px;min-width:44px}#lab #composer button svg{width:30px;height:30px}}
