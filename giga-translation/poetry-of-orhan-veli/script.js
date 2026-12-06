@@ -40,10 +40,12 @@
     if (IMAGES[p.n]){
       var f = document.createElement('figure'); f.className='shot';
       var artImg = document.createElement('img');
-      var imageBase = IMG + IMAGES[p.n];
+      var id = IMAGES[p.n];
+      var localImages = ['1r3a61Z6ZAqW46mxXktzatY6e-ZS7NOO3', '1tURVDCaMsPteWRgOQImSxI0awiT8YBOn', '1KyonQ560Fatny7jFskjzdLxEq9SpjjvD', '1H8fzo3O-BCLQCsp9DFO6DdJOZe23E0sJ'];
+      var imageUrl = function(width){ return localImages.indexOf(id) !== -1 ? "/assets/restored/"+id+".webp" : IMG+id+"=w"+width; };
       artImg.alt=''; artImg.loading='lazy'; artImg.decoding='async'; artImg.fetchPriority='low';
       artImg.sizes='(max-width: 600px) 88vw, 760px';
-      artImg.src=imageBase+'=w200';
+      artImg.src=imageUrl(200);
       artImg.style.filter='blur(8px) sepia(.25) saturate(.85) contrast(1.02)';
       artImg.style.transition='filter .32s ease-out,transform .32s ease-out';
       f.appendChild(artImg);
@@ -60,7 +62,7 @@
           if(done) done();
         };
         next.onerror=function(){if(done) done()};
-        next.src=imageBase+'=w'+width;
+        next.src=imageUrl(width);
       }
       artImg.addEventListener('load',function(){
         f.classList.add('loaded');

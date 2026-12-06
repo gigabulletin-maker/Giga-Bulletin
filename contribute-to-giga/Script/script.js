@@ -76,7 +76,7 @@
       .catch(function(){ return fetchBlob('https://lh3.googleusercontent.com/d/'+FILE_ID+'=s0'); })
       .catch(viaCanvas)
       .then(save)
-      .catch(function(){ try{ viaDrive(); }catch(e){ window.open(src,'_blank'); } })
+      .catch(function(){ try{ viaDrive(); }catch(e){ window.open(src,'_blank','noopener'); } })
       .then(function(){ setTimeout(function(){ busy=false; },1500); });
   });
 })();

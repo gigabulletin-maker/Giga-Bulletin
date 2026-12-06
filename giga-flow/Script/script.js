@@ -63,7 +63,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "/jrm-giga-journal/ashis-saha-poetry-series-jrm/",
+          "url": "/jrm-giga-journal/rana-roychowdhury-poetries-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -83,7 +83,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "/jrm-giga-journal/ashis-saha-poetry-series-jrm/",
+          "url": "/jrm-giga-journal/rana-roychowdhury-poetries-jrm/",
           "banner": false,
           "feedOnly": false
         }
@@ -104,7 +104,7 @@ const GIGA_INPUT = {
         {
           "label": "জড় রঙিন মুক্তি",
           "detail": "সংখ্যায় প্রকাশিত",
-          "url": "/jrm-giga-journal/rana-roychowdhury-poetries-jrm/",
+          "url": "/jrm-giga-journal/ashis-saha-poetry-series-jrm/",
           "banner": false,
           "feedOnly": false
         }

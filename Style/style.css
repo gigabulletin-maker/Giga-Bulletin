@@ -1082,8 +1082,6 @@ section{position:relative}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 
-/* hidden keyword block for crawlers */
-.seo-terms{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Shared lightweight abstract background. Original content animation is retained. */
 .middle-continuous{position:relative;isolation:isolate;background:#200d10;overflow:hidden}

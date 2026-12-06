@@ -5,137 +5,179 @@
     {
       "source": "/poetry-of-rainer-maria-rilke/",
       "destination": "/giga-translation/poetry-of-rainer-maria-rilke/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-wanda-coleman/",
       "destination": "/giga-translation/poetry-of-wanda-coleman/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-robert-desnos/",
       "destination": "/giga-translation/poetry-of-robert-desnos/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-bob-kaufman/",
       "destination": "/giga-translation/poetry-of-bob-kaufman/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-wendy-guerra/",
       "destination": "/giga-translation/poetry-of-wendy-guerra/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-melih-cevdet-anday/",
       "destination": "/giga-translation/poetry-of-melih-cevdet-anday/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-paul-celan/",
       "destination": "/giga-translation/poetry-of-paul-celan/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-hanshan/",
       "destination": "/giga-translation/poetry-of-hanshan/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-shimon-adaf/",
       "destination": "/giga-translation/poetry-of-shimon-adaf/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-lawrence-ferlinghetti/",
       "destination": "/giga-translation/poetry-of-lawrence-ferlinghetti/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/milan-kundera-the-book-of-laughter-and-forgetting-benngali-translation/",
       "destination": "/giga-translation/milan-kundera-the-book-of-laughter-and-forgetting-bengali-translation/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-gagan-gill/",
       "destination": "/giga-translation/poetry-of-gagan-gill/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-alejandra-pizarnik/",
       "destination": "/giga-translation/poetry-of-alejandra-pizarnik/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-charles-bukowski/",
       "destination": "/giga-translation/poetry-of-charles-bukowski/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/story-of-chuck-palahniuk/",
       "destination": "/giga-translation/story-of-chuck-palahniuk/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-arthur-rimbaud/",
       "destination": "/giga-translation/poetry-of-arthur-rimbaud/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-heberto-padilla/",
       "destination": "/giga-translation/poetry-of-heberto-padilla/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-orhan-veli/",
       "destination": "/giga-translation/poetry-of-orhan-veli/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-leonard-cohen/",
       "destination": "/giga-translation/poetry-of-leonard-cohen/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-oktay-rifat/",
       "destination": "/giga-translation/poetry-of-oktay-rifat/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-vladimir-mayakovsky/",
       "destination": "/giga-translation/poetry-of-vladimir-mayakovsky/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-friedrich-nietzsche/",
       "destination": "/giga-translation/poetry-of-friedrich-nietzsche/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-willie-perdomo/",
       "destination": "/giga-translation/poetry-of-willie-perdomo/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-steven-seidenberg/",
       "destination": "/giga-translation/poetry-of-steven-seidenberg/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/poetry-of-ono-no-komachi/",
       "destination": "/giga-translation/poetry-of-ono-no-komachi/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/story-of-sadat-hasan-manto/",
       "destination": "/giga-translation/story-of-sadat-hasan-manto/",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/milan-kundera-the-book-of-laughter-and-forgetting-bengali-translation/",
       "destination": "/giga-translation/milan-kundera-the-book-of-laughter-and-forgetting-bengali-translation/",
-      "permanent": false
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gpg-flow/",
+      "destination": "/giga-flow/",
+      "permanent": true
+    },
+    {
+      "source": "/other-magazines-and-books/",
+      "destination": "/magazine-and-books/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/",
+      "destination": "/pab-giga/",
+      "permanent": true
+    },
+    {
+      "source": "/giga-journal/pab-giga/:path*",
+      "destination": "/pab-giga/:path*",
+      "permanent": true
+    }
+  ],
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
     }
   ]
 }
