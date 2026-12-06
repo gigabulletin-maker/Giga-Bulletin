@@ -901,3 +901,10 @@ cp.addEventListener('click',e=>{if(e.target===cp)hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cp.style.display==='flex')hide()})})();
 
 function syncPpnNav(){const n=document.getElementById('gigaNavigation');document.documentElement.style.setProperty('--ppn-nav',Math.max(0,n.getBoundingClientRect().bottom)+'px')}addEventListener('resize',syncPpnNav);syncPpnNav();
+
+// Search deep links reuse the existing popup and its original animation.
+(function(){
+ function key(a,t){let h=2166136261;const s=JSON.stringify([a,t]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16);}
+ function openWork(){const m=location.hash.match(/^#giga-work=([a-f0-9]+)$/);if(!m)return;const item=items.find(it=>typeof it.x==='string'&&!/^(?:https?:|\/(?!\/))/.test(it.x)&&key(it.a,it.t)===m[1]);if(!item)return;pop({...item,c:cat(item)});}
+ addEventListener('hashchange',openWork);openWork();
+})();
