@@ -15,11 +15,12 @@ function retrieve(index,question,previous=''){
   const title=String(p.title||''),body=String(p.text||''),lead=body.slice(0,320);
   const meta=new Set(tokens([title,p.headings,p.description,p.author].join(' ')));
   const leadTokens=new Set(tokens(lead));
-  const detail=p.url.split('/').filter(Boolean).length>=2||p.url==='/giga-flow/'&&!!p.author;
+  const detail=p.kind==='popup'||p.url.split('/').filter(Boolean).length>=2||p.url==='/giga-flow/'&&!!p.author;
   const strong=names.filter(w=>match(meta,w)||detail&&match(leadTokens,w));
   const metaScore=words.reduce((n,w)=>n+(match(meta,w)?12:0)+(detail&&match(leadTokens,w)?5:0),0);
-  const bodyScore=siteAsk?words.reduce((n,w)=>n+(norm(body).includes(w)?1:0),0):0;
-  return {p,title,body,strong,detail,score:metaScore+bodyScore};
+  const exactBody=p.kind==='popup'&&names.length>=2&&norm(body).includes(norm(question.trim()));
+  const bodyScore=(siteAsk||exactBody)?words.reduce((n,w)=>n+(norm(body).includes(w)?1:0),0):0;
+  return {p,title,body,strong,detail,exactBody,score:metaScore+bodyScore+(exactBody?30:0)};
  });
  const short=words.length>0&&words.length<=2&&q.length<=5&&names.length===words.length;
  const listIntent=/সব|সমস্ত|সকল|তালিকা|কী কী|কি কি|all|list|works|pages/i.test(question);
@@ -27,7 +28,7 @@ function retrieve(index,question,previous=''){
  const catalog=direct.length>0&&(short||listIntent);
  // Only attach references for explicit site requests, named works or people, not generic creative tasks.
  const named=rows.filter(r=>r.detail&&r.strong.length&&r.score>=5);
- const eligible=siteAsk||catalog||named.some(r=>r.strong.length>=2)||browse&&named.length>0||names.length===1&&named.length>0&&q.length<=5;
+ const eligible=siteAsk||rows.some(r=>r.exactBody)||catalog||named.some(r=>r.strong.length>=2)||browse&&named.length>0||names.length===1&&named.length>0&&q.length<=5;
  if(!eligible)return {sources:'',catalog:[]};
  const sorted=(catalog?direct:rows.filter(r=>r.score>0)).sort((a,b)=>b.score-a.score);
  const unique=new Map();for(const r of sorted){const k=r.p.url+'\0'+r.title;if(!unique.has(k))unique.set(k,r);}
