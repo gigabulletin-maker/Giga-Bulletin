@@ -146,6 +146,7 @@ if (process.argv.includes('--sitemap-only')) {
     }
   }
   await writeFile(join(out, 'search-index.json'), JSON.stringify(searchIndex));
+  await writeFile(join(out, 'search-quick-index.json'), JSON.stringify(searchIndex.map(({url,title,description,headings})=>({url,title,description,headings}))));
   await writeFile(join(out, 'robots.txt'), robots);
   await writeFile(join(out, 'sitemap.xml'), xml);
 }
