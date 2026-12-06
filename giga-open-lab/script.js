@@ -6,7 +6,7 @@ const status=s=>$('status').textContent=s;
 function moveGhost(dock,phase='idle'){
  if(!dock)return;
  const old=ghost.getBoundingClientRect();
- flight?.cancel();clearTimeout(chewTimer);
+ flight?.cancel();clearTimeout(chewTimer);document.querySelectorAll('#lab .devoured').forEach(n=>n.classList.remove('devoured'));
  ghost.classList.remove('eating','thinking','vanishing');
  dock.append(ghost);
  const next=ghost.getBoundingClientRect(),dx=old.left-next.left,dy=old.top-next.top;
@@ -26,7 +26,7 @@ function expireActive(){purge();if(!busy&&expires&&expires<=Date.now()){history=
 setInterval(expireActive,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)expireActive();});
 const faces={pleasant:['M33 25 Q40 18 47 25','M60 24 Q67 17 75 24','M46 49 Q56 64 67 48 Q57 55 46 49 Z'],angry:['M33 20 L47 29','M60 29 L75 19','M47 58 Q56 44 66 57 L58 53 Z'],sad:['M33 28 L47 20','M60 20 L75 28','M47 58 Q56 44 66 58 Q56 52 47 58 Z'],thoughtful:['M33 25 Q40 22 47 24','M60 21 Q68 17 75 25','M48 52 Q57 48 64 53 L57 56 Z'],surprised:['M33 20 Q40 13 47 20','M60 20 Q68 13 75 20','M56 45 C69 45 69 63 56 63 C43 63 43 45 56 45 Z']};
 faces.excited=faces.surprised;faces.normal=faces.thoughtful;faces.happy=faces.pleasant;
-function mood(value){const m=Object.hasOwn(faces,value)?value:'thoughtful';$('lab').dataset.mood=m;ghost.dataset.mood=m;const b=ghost.querySelectorAll('.vut-brow');const eyes=ghost.querySelectorAll('.vut-eye');const angry=m==='angry';eyes[0].setAttribute('d',angry?'M23 29 L46 39 L35 48 L24 42Z':'M24 34 Q35 22 46 33 Q47 48 35 48 Q23 46 24 34Z');eyes[1].setAttribute('d',angry?'M61 39 L85 28 L82 43 L73 48Z':'M61 33 Q73 21 84 33 Q85 48 73 48 Q61 46 61 33Z');b[0].setAttribute('d',faces[m][0]);b[1].setAttribute('d',faces[m][1]);ghost.querySelector('.vut-mouth').setAttribute('d',faces[m][2]);}
+function mood(value){const m=Object.hasOwn(faces,value)?value:'thoughtful';$('lab').dataset.mood=m;ghost.dataset.mood=m;const b=ghost.querySelectorAll('.vut-brow');const eyes=ghost.querySelectorAll('.vut-eye');const angry=m==='angry';const cheerful=['happy','pleasant'].includes(m);eyes[0].setAttribute('d',angry?'M20 24 L46 38 L29 45 L22 37Z':cheerful?'M23 37 Q33 24 44 34 L40 38 Q32 30 23 37Z':'M23 32 L44 27 L40 39 L29 43 Z');eyes[1].setAttribute('d',angry?'M61 38 L91 24 L82 43 L70 46Z':cheerful?'M61 34 Q73 23 86 38 L80 39 Q71 30 61 34Z':'M61 28 L86 35 L74 44 L64 39 Z');b[0].setAttribute('d',faces[m][0]);b[1].setAttribute('d',faces[m][1]);ghost.querySelector('.vut-mouth').setAttribute('d',faces[m][2]);}
 function link(el,label,url){try{const u=new URL(url,location.origin);if(u.protocol==='https:'&&['www.gigabulletin.in','gigabulletin.in'].includes(u.hostname)&&!u.username&&!u.password){const a=document.createElement('a');a.href=u.href;a.textContent=label;a.className='lab-source';el.append(a);return;}}catch{}el.append(document.createTextNode(label));}
 function inline(el,text){const re=/(\[[^\]\n]+\]\(https:\/\/[^\s)]+\)|https:\/\/[^\s<>]+|\*\*[^*\n]+\*\*|`[^`\n]+`)/g;let last=0;for(const m of text.matchAll(re)){el.append(document.createTextNode(text.slice(last,m.index)));const md=m[0].match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);if(md||m[0].startsWith('https://')){const url=md?md[2]:m[0].replace(/[.,;।!?]+$/,'');link(el,md?md[1]:url,url);if(!md)el.append(document.createTextNode(m[0].slice(url.length)));last=m.index+m[0].length;continue;}const node=document.createElement(m[0].startsWith('**')?'b':'code');node.textContent=m[0].startsWith('**')?m[0].slice(2,-2):m[0].slice(1,-1);el.append(node);last=m.index+m[0].length;}el.append(document.createTextNode(text.slice(last)));}
 function renderText(el,text,ai){
@@ -55,9 +55,21 @@ function render(){
  if(!history.length)last=appendMessage({role:'model',text:'কী জানতে চাস বল শালা!',mood:'happy'},true);
  moveGhost(last?.dock||$('composer-dock'));mood(history.at(-1)?.mood||'pleasant');
 }
-let haunt=true,hauntTimer,lastHaunt=0;
-$('haunt-toggle').onclick=()=>{haunt=!haunt;$('haunt-toggle').setAttribute('aria-pressed',String(haunt));$('haunt-toggle').textContent='ভূতের চমক: '+(haunt?'চালু':'বন্ধ');if(!haunt){clearTimeout(hauntTimer);ghost.classList.remove('vanishing');document.querySelector('.lab-haunt')?.remove();}};
-function surprise(){if(!haunt||reduced()||document.hidden||Date.now()-lastHaunt<45000||Math.random()>.23)return;lastHaunt=Date.now();ghost.classList.add('vanishing');hauntTimer=setTimeout(()=>{ghost.classList.remove('vanishing');if(!haunt||document.hidden||$('room').hidden)return;const overlay=document.createElement('div');overlay.className='lab-haunt';overlay.setAttribute('aria-hidden','true');const clone=ghost.cloneNode(true);clone.querySelectorAll('[id]').forEach(n=>{const old=n.id;n.id='haunt-'+old;clone.querySelectorAll('[fill]').forEach(p=>{if(p.getAttribute('fill')==='url(#'+old+')')p.setAttribute('fill','url(#haunt-'+old+')');});});overlay.append(clone);$('lab').append(overlay);setTimeout(()=>overlay.remove(),1050);},500);}
+const haunt=true;let hauntTimer,lastHaunt=0,hauntCount=0;
+function surprise(force=false){
+ if(reduced()||document.hidden||$('room').hidden||Date.now()-lastHaunt<22000||(!force&&Math.random()>.38))return;
+ lastHaunt=Date.now();ghost.classList.add('vanishing');
+ hauntTimer=setTimeout(()=>{
+ if(document.hidden||$('room').hidden||reduced()){ghost.classList.remove('vanishing');return;}
+ const overlay=document.createElement('div');overlay.className='lab-haunt';overlay.setAttribute('aria-hidden','true');
+ const positions=['left','right','top','composer','giant'];const position=positions[hauntCount++%positions.length];overlay.dataset.position=position;
+ const clone=ghost.cloneNode(true);clone.classList.remove('vanishing','eating','thinking');
+ clone.querySelectorAll('[id]').forEach(n=>{const old=n.id;n.id='haunt-'+old;clone.querySelectorAll('[fill]').forEach(p=>{if(p.getAttribute('fill')==='url(#'+old+')')p.setAttribute('fill','url(#haunt-'+old+')');});});
+ overlay.append(clone);document.body.append(overlay);
+ setTimeout(()=>{overlay.remove();ghost.classList.remove('vanishing');},position==='giant'?1900:1400);
+ },380);
+}
+setInterval(()=>{if(!busy&&!$('room').hidden&&document.activeElement!==$('message'))surprise(true);},34000);
 function enter(){ $('entry-area').hidden=true;$('room').hidden=false;$('identity').textContent=name;render();}
 function setBusy(v){busy=v;$('composer').querySelector('button').disabled=v;$('clear').disabled=v;$('leave').disabled=v;$('message').readOnly=v;document.querySelectorAll('#lab [data-prompt]').forEach(b=>b.disabled=v);}
 function translateError(code,message){
