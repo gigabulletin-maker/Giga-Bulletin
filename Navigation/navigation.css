@@ -271,3 +271,27 @@
  #gigaNavigation .nav-links{grid-row:1;min-width:0;overflow-x:auto}
 }
 @media(prefers-reduced-motion:reduce){#gigaNavigation{transition:none!important}}
+
+
+/* Mobile search results live in the drawer flow, above the software keyboard. */
+@media(max-width:760px){
+ body>#gigaNavLinks.giga-search-drawer-active{
+   top:var(--giga-search-vv-top,0px);
+   bottom:auto;
+   height:var(--giga-search-vv-height,100dvh);
+   box-sizing:border-box;
+   overflow-y:auto;
+   overflow-anchor:none;
+ }
+ body>#gigaNavLinks.giga-search-drawer-active .nav-drawer-head{
+   position:sticky;top:0;flex-shrink:0;z-index:20;
+ }
+ body>#gigaNavLinks.giga-search-drawer-active>.giga-search-results{
+   position:relative;inset:auto;width:100%;flex:0 1 auto;min-height:0;
+   max-height:min(420px,var(--giga-search-result-height,45dvh));
+   overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+   z-index:19;box-sizing:border-box;touch-action:pan-y;
+ }
+ body>#gigaNavLinks.giga-search-drawer-active>.giga-search-results:not([hidden])~a{display:none!important}
+ body>#gigaNavLinks .giga-search-field input,body>#gigaNavLinks .giga-search-ghost{font-size:16px!important}
+}
