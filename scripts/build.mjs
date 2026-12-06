@@ -141,7 +141,14 @@ if (process.argv.includes('--sitemap-only')) {
     const dest = join(out, f);
     await mkdir(dirname(dest), { recursive: true });
     if (f.endsWith('.html')) {
-      const html = await readFile(join(root, f), 'utf8');
+      const html = (await readFile(join(root, f), 'utf8')).replace(/<nav\b[^>]*\bid=["']gigaNavigation["'][^>]*>[\s\S]*?<\/nav>/gi, nav => {
+        const anchor = slug => new RegExp('<a\\b[^>]*\\bhref=["\']/' + slug + '/["\'][^>]*>[\\s\\S]*?<\\/a>', 'i');
+        const translation = nav.match(anchor('giga-translation'))?.[0];
+        const flow = nav.match(anchor('giga-flow'))?.[0];
+        if (!translation || !flow) return nav;
+        const lab = nav.match(anchor('giga-open-lab'))?.[0] || '<a href="/giga-open-lab/">Giga Open Lab</a>';
+        return nav.replace(anchor('giga-flow'), '').replace(anchor('giga-open-lab'), '').replace(translation, translation + '\n' + lab + '\n' + flow);
+      });
       const alreadyTagged = html.includes(measurementId);
       await writeFile(dest, alreadyTagged ? html : html.replace(/<\/head\s*>/i, end => analyticsTag + '\n' + end));
     } else {
