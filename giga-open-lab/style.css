@@ -46,7 +46,7 @@ body>footer.contribute{flex-shrink:0}
 #lab .chat-text pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d0b12;border:1px solid #4e4057;padding:12px;border-radius:8px;margin:8px 0;color:#e1d8eb}
 #lab .chat-text pre code{padding:0;background:none}
 #lab .chat-text .chat-heading{display:block;font-weight:700;color:#e1c9f3;font-size:1.12em;margin:10px 0 4px}
-#lab .copy-message{display:block;margin:10px 0 0 auto;background:transparent;border:0;color:#c9b6d3;font-size:11px;padding:3px 0}
+#lab .copy-message{display:block;margin:10px 0 0 auto;background:transparent;border:1px solid currentColor;border-radius:5px;color:#c9b6d3;font-size:11px;line-height:1.35;padding:3px 8px;min-height:0;min-width:0;width:auto;box-shadow:none}
 #lab .copy-message:hover{color:#fff}
 #lab .ghost-dock{position:relative;min-height:126px;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;overflow:visible}
 #lab .ghost-traveler{position:relative;width:86px;height:146px;flex:none;pointer-events:none;z-index:1;will-change:transform}
