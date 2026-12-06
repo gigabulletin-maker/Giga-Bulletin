@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),key='giga-open-lab-solo-v1',reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-let name='',history=[],busy=false,flight,chewTimer,waitTimer;
+let name='',history=[],busy=false,flight,chewTimer,waitTimer,expires=0;const ttl=7*86400000,storeKey='giga-open-lab-names-v2';let records=Object.create(null);
 const ghost=$('ghost-template').content.firstElementChild.cloneNode(true);
 const status=s=>$('status').textContent=s;
 function moveGhost(dock,phase='idle'){
@@ -18,8 +18,14 @@ function moveGhost(dock,phase='idle'){
 }
 function reveal(el){if(el)el.scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'});}
 function visible(el){const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
-function load(){try{const v=JSON.parse(localStorage.getItem(key)||'null');if(v&&typeof v.name==='string'&&Array.isArray(v.history)){name=v.name.slice(0,32);history=v.history.filter(m=>m&&['user','model'].includes(m.role)&&typeof m.text==='string').slice(-100).map(m=>({role:m.role,text:m.text.slice(0,12000)}));$('username').value=name;}}catch{}}
-function save(){try{localStorage.setItem(key,JSON.stringify({name,history:history.slice(-100)}));return true;}catch{return false;}}
+function purge(){const now=Date.now();for(const k of Object.keys(records))if(!records[k]||records[k].expires<=now)delete records[k];try{localStorage.setItem(storeKey,JSON.stringify(records));}catch{}}
+function load(){try{const old=JSON.parse(localStorage.getItem(key)||'null');const data=JSON.parse(localStorage.getItem(storeKey)||'{}');for(const [k,v] of Object.entries(data))if(v&&Number.isFinite(v.expires)&&Array.isArray(v.history))records[k]=v;if(old&&typeof old.name==='string'&&Array.isArray(old.history)){const k=old.name.normalize('NFC');if(!records[k])records[k]={expires:Date.now()+ttl,history:old.history.slice(-100)};localStorage.removeItem(key);localStorage.setItem(storeKey,JSON.stringify(records));}name=localStorage.getItem(storeKey+'-name')||old?.name||'';$('username').value=name;purge();}catch{}}
+function restore(next){purge();name=next.normalize('NFC');const v=records[name];expires=v?.expires||Date.now()+ttl;history=(v?.history||[]).filter(m=>m&&['user','model'].includes(m.role)&&typeof m.text==='string').slice(-100);}
+function save(){try{purge();if(expires<=Date.now()){history=[];expires=Date.now()+ttl;}records[name]={expires,history:history.slice(-100)};localStorage.setItem(storeKey,JSON.stringify(records));localStorage.setItem(storeKey+'-name',name);return true;}catch{return false;}}
+function expireActive(){purge();if(!busy&&expires&&expires<=Date.now()){history=[];expires=Date.now()+ttl;if(!$('room').hidden)render();}}
+setInterval(expireActive,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)expireActive();});
+const faces={pleasant:['M33 25 Q40 18 47 25','M60 24 Q67 17 75 24','M46 49 Q56 64 67 48 Q57 55 46 49 Z'],angry:['M33 20 L47 29','M60 29 L75 19','M47 58 Q56 44 66 57 L58 53 Z'],sad:['M33 28 L47 20','M60 20 L75 28','M47 58 Q56 44 66 58 Q56 52 47 58 Z'],thoughtful:['M33 25 Q40 22 47 24','M60 21 Q68 17 75 25','M48 52 Q57 48 64 53 L57 56 Z'],surprised:['M33 20 Q40 13 47 20','M60 20 Q68 13 75 20','M56 45 C69 45 69 63 56 63 C43 63 43 45 56 45 Z']};
+function mood(value){const m=Object.hasOwn(faces,value)?value:'thoughtful';$('lab').dataset.mood=m;const b=ghost.querySelectorAll('.vut-brow');b[0].setAttribute('d',faces[m][0]);b[1].setAttribute('d',faces[m][1]);ghost.querySelector('.vut-mouth').setAttribute('d',faces[m][2]);}
 function inline(el,text){const re=/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g;let last=0;for(const m of text.matchAll(re)){el.append(document.createTextNode(text.slice(last,m.index)));const node=document.createElement(m[0].startsWith('**')?'b':'code');node.textContent=m[0].startsWith('**')?m[0].slice(2,-2):m[0].slice(1,-1);el.append(node);last=m.index+m[0].length;}el.append(document.createTextNode(text.slice(last)));}
 function renderText(el,text,ai){
  if(!ai){el.textContent=text;return;}
@@ -42,27 +48,27 @@ function appendMessage(m,greeting=false){
 }
 function render(){
  ghost.remove();$('messages').replaceChildren();
- let last;if(!history.length)last=appendMessage({role:'model',text:'এসো, '+name+'। আমি গিগা ভূত। আজ কী নিয়ে কথা বলব?'},true);
+ let last;if(!history.length)last=appendMessage({role:'model',text:'আমি ভূত। অদ্ভুত **কিম্ভূত। গিগা ভূত।**'},true);
  else for(const m of history)last=appendMessage(m);
- moveGhost(last?.dock||$('composer-dock'));
+ moveGhost(last?.dock||$('composer-dock'));mood(history.at(-1)?.mood||'pleasant');
 }
 function enter(){ $('entry-area').hidden=true;$('room').hidden=false;$('identity').textContent=name;render();}
 function setBusy(v){busy=v;$('composer').querySelector('button').disabled=v;$('clear').disabled=v;$('leave').disabled=v;$('message').readOnly=v;document.querySelectorAll('#lab [data-prompt]').forEach(b=>b.disabled=v);}
 function translateError(code,message){
  const m=String(message||'');
- if(code===429)return 'জেমিনির ব্যবহারের সীমা পূর্ণ হয়েছে। একটু পরে আবার চেষ্টা করো।';
- if(/key|project access|configured|model.*available|configuration/i.test(m))return 'জেমিনির সংযোগ বা অনুমতিতে সমস্যা হচ্ছে। সাইটের প্রশাসককে জানাও।';
+ if(code===429)return 'গিগা ভূতের ব্যবহারের সীমা পূর্ণ হয়েছে। একটু পরে আবার চেষ্টা করো।';
+ if(/key|project access|configured|model.*available|configuration/i.test(m))return 'গিগা ভূতের সংযোগ বা অনুমতিতে সমস্যা হচ্ছে। সাইটের প্রশাসককে জানাও।';
  if(code===422)return 'এই কথার উত্তর তৈরি করা গেল না। একটু অন্যভাবে বলো।';
  if(code===400||code===413)return 'বার্তাটি ছোট করে আবার পাঠাও।';
  return 'গিগা ভূতের সঙ্গে সংযোগে সমস্যা হচ্ছে। তোমার বার্তাটি রাখা হয়েছে, আবার পাঠাও।';
 }
-load();moveGhost($('entry-dock'));
-$('entry').addEventListener('submit',e=>{e.preventDefault();const next=$('username').value.trim();if(next.length<2||next.length>32){status('নাম ২ থেকে ৩২ অক্ষরের মধ্যে রাখো।');return;}if(name&&name!==next&&history.length&&!confirm('নাম বদলালে আগের সংরক্ষিত কথোপকথন মুছে যাবে। এগোবে?'))return;if(name!==next)history=[];name=next;enter();status(save()?'':'ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');});
+load();moveGhost($('entry-dock'));mood('pleasant');
+$('entry').addEventListener('submit',e=>{e.preventDefault();const next=$('username').value.trim();if(next.length<2||next.length>32){status('নাম ২ থেকে ৩২ অক্ষরের মধ্যে রাখো।');return;}restore(next);enter();status(save()?'':'ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');});
 $('clear').onclick=()=>{if(busy||!confirm('এই ব্রাউজারে সংরক্ষিত কথোপকথন মুছে নতুন করে শুরু করবে?'))return;history=[];render();status(save()?'':'কথোপকথন মুছে সংরক্ষণ করা যায়নি।');};
 $('leave').onclick=()=>{if(busy)return;$('room').hidden=true;$('entry-area').hidden=false;moveGhost($('entry-dock'));$('username').focus();status('');};
 $('composer').addEventListener('submit',async e=>{
  e.preventDefault();const text=$('message').value.trim();if(!text||busy||text.length>8000)return;
- setBusy(true);status('');
+ expireActive();setBusy(true);status('');mood('thoughtful');
  const context=history.slice(-10).map(m=>({role:m.role,text:m.text.slice(0,4000)}));
  const sent=appendMessage({role:'user',text});moveGhost(sent.dock,'eat');$('message').value='';reveal(sent.row);
  waitTimer=setTimeout(()=>{if(!busy)return;$('waiting').hidden=false;moveGhost($('waiting-dock'),'think');if(visible(sent.row))reveal($('waiting'));},850);
@@ -73,14 +79,14 @@ $('composer').addEventListener('submit',async e=>{
   clearTimeout(waitTimer);
   const follow=visible(sent.row)||(!$('waiting').hidden&&visible($('waiting')))||visible($('composer-area'));
   const reply=data.reply.slice(0,12000);
-  history.push({role:'user',text},{role:'model',text:reply});history=history.slice(-100);
+  if(expires<=Date.now()){history=[];expires=Date.now()+ttl;}mood(data.mood);history.push({role:'user',text},{role:'model',text:reply,mood:$('lab').dataset.mood});history=history.slice(-100);
   const received=appendMessage({role:'model',text:reply});
   moveGhost(received.dock);$('waiting').hidden=true;
   while($('messages').children.length>101)$('messages').firstElementChild.remove();
   status(save()?'':'উত্তর এসেছে, কিন্তু ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');
   if(follow)reveal(received.row);
  }catch(err){
-  clearTimeout(waitTimer);moveGhost($('composer-dock'));$('waiting').hidden=true;sent.row.remove();$('message').value=text;
+  clearTimeout(waitTimer);mood('sad');moveGhost($('composer-dock'));$('waiting').hidden=true;sent.row.remove();$('message').value=text;
   status(err.name==='TimeoutError'?'উত্তর আসতে দেরি হচ্ছে। আবার পাঠাও।':/[\u0980-\u09ff]/.test(err.message)?err.message:'সংযোগে সমস্যা হচ্ছে। বার্তাটি আবার পাঠাও।');
   reveal($('composer-area'));
  }finally{setBusy(false);}
