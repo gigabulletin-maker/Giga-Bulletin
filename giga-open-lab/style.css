@@ -93,3 +93,9 @@ body>footer.contribute{flex-shrink:0}
 #lab #status:empty{display:none}
 @media(max-width:600px){#lab{--rail:52px;padding:18px 10px 24px;font-size:15px}#lab .lab-heading{margin-bottom:18px}#lab .chat-row,#lab #composer-area{gap:7px}#lab #messages{gap:16px}#lab .chat-card{padding:12px 13px}#lab .ghost-dock{min-height:92px}#lab .ghost-traveler{width:53px;height:91px;--crumb-x:30px}#lab .user-row .ghost-traveler{--crumb-x:-30px}#lab .entry-encounter .ghost-dock{width:90px;flex-basis:90px;min-height:135px}#lab .entry-encounter .ghost-traveler{width:78px;height:132px}#lab .entry-speech{padding:16px}#lab #composer{padding:8px;gap:4px}#lab #composer button{padding:10px;min-width:42px;justify-content:center}#lab #composer button span{display:none}#lab .lab-tools button{font-size:11px;padding:5px 8px}#lab #composer-area{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){#lab *,#lab *:before,#lab *:after{animation:none!important;transition:none!important}}
+
+/* Keep each chat rail stable when the ghost moves away. */
+@media(min-width:601px){#lab .ghost-dock{min-height:146px}}
+#lab .chat-row:not(:has(.ghost-traveler)) .ghost-dock{min-height:0}
+#lab .chat-row:has(.ghost-traveler){min-height:146px}
+@media(max-width:600px){#lab .chat-row:has(.ghost-traveler){min-height:92px}}
