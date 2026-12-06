@@ -6,6 +6,36 @@ import { spawnSync } from 'node:child_process';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const domain = 'https://www.gigabulletin.in';
 const out = join(root, 'dist');
+
+// Analytics is generated into production HTML without changing page source or design.
+const measurementId = 'G-5HRVK1V6F3';
+const analyticsTag = `
+<!-- GIGA Bulletin GA4 -->
+<script data-giga-analytics>
+(function () {
+  if (location.hostname !== 'www.gigabulletin.in' || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  gtag('config', '${measurementId}', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    page_location: location.origin + location.pathname
+  });
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=${measurementId}';
+  document.head.appendChild(tag);
+})();
+</script>`;
+
 const skip = new Set(['dist', 'scripts', 'node_modules', 'vercel.json', 'README.md', 'sitemap.xml', 'robots.txt']);
 const files = [];
 async function walk(dir) {
@@ -73,7 +103,13 @@ if (process.argv.includes('--sitemap-only')) {
   for (const f of files) {
     const dest = join(out, f);
     await mkdir(dirname(dest), { recursive: true });
-    await copyFile(join(root, f), dest);
+    if (f.endsWith('.html')) {
+      const html = await readFile(join(root, f), 'utf8');
+      const alreadyTagged = html.includes(measurementId);
+      await writeFile(dest, alreadyTagged ? html : html.replace(/<\/head\s*>/i, end => analyticsTag + '\n' + end));
+    } else {
+      await copyFile(join(root, f), dest);
+    }
   }
   await writeFile(join(out, 'robots.txt'), robots);
   await writeFile(join(out, 'sitemap.xml'), xml);
