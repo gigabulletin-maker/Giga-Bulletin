@@ -79,7 +79,7 @@ $('composer').addEventListener('submit',async e=>{
   clearTimeout(waitTimer);
   const follow=visible(sent.row)||(!$('waiting').hidden&&visible($('waiting')))||visible($('composer-area'));
   const reply=data.reply.slice(0,12000);
-  if(expires<=Date.now()){history=[];expires=Date.now()+ttl;}mood(data.mood);history.push({role:'user',text},{role:'model',text:reply,mood:$('lab').dataset.mood});history=history.slice(-100);
+  if(expires<=Date.now()){history=[];expires=Date.now()+ttl;render();}mood(data.mood);history.push({role:'user',text},{role:'model',text:reply,mood:$('lab').dataset.mood});history=history.slice(-100);
   const received=appendMessage({role:'model',text:reply});
   moveGhost(received.dock);$('waiting').hidden=true;
   while($('messages').children.length>101)$('messages').firstElementChild.remove();
