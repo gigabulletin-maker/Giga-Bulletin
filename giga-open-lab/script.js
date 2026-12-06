@@ -102,7 +102,7 @@ $('composer').addEventListener('submit',async e=>{
   moveGhost(received.dock);$('waiting').hidden=true;
   while($('messages').children.length>101)$('messages').firstElementChild.remove();
   status(save()?'':'উত্তর এসেছে, কিন্তু ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');
-  if(follow)reveal(received.row);surprise();
+  if(follow)reveal(received.row);if(['happy','pleasant','excited'].includes(data.mood)&&!reduced()&&Math.random()<.45){ghost.classList.remove('tongue-out');void ghost.offsetWidth;ghost.classList.add('tongue-out');setTimeout(()=>ghost.classList.remove('tongue-out'),1500);}surprise();
  }catch(err){
   clearTimeout(waitTimer);mood('sad');moveGhost($('composer-dock'));$('waiting').hidden=true;sent.row.remove();$('message').value=text;
   status(err.name==='TimeoutError'?'উত্তর আসতে দেরি হচ্ছে। আবার পাঠাও।':/[\u0980-\u09ff]/.test(err.message)?err.message:'সংযোগে সমস্যা হচ্ছে। বার্তাটি আবার পাঠাও।');
