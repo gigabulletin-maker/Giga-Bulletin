@@ -86,7 +86,7 @@ function hasTarget(path) {
   return fileSet.has(clean) || fileSet.has(clean.replace(/\/$/, '') + '/index.html') ||
     (!clean && fileSet.has('index.html')) || routes.has(path) || redirects.has(path) || redirects.has(path.replace(/\/$/, '') + '/');
 }
-const errors = [], warnings = [];
+const errors = [], warnings = [], searchIndex = [];
 for (const [from, to] of redirects) {
   if (!hasTarget(to) || redirects.has(to)) errors.push('Invalid redirect: ' + from + ' -> ' + to);
   if (routes.has(from)) errors.push('Redirect shadows a page: ' + from);
@@ -95,6 +95,13 @@ for (const p of pagePaths) {
   const source = await readFile(join(root, p), 'utf8');
   const url = domain + route(p);
   const head = source.match(/<head\b[^>]*>([\s\S]*?)<\/head\s*>/i)?.[1] ?? '';
+  const plain = value => value.replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|#160|#xA0);/gi,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+  const title = plain(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || route(p));
+  const descriptionTag = [...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).find(t=>/\bname=["']description["']/i.test(t)) || '';
+  const description = plain(descriptionTag.match(/\bcontent=(["'])(.*?)\1/i)?.[2] || '');
+  const body = source.replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi,'').replace(/<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
+  const headings = [...body.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)].map(m=>plain(m[1])).join(' ');
+  searchIndex.push({url:route(p),title,description,headings,text:plain(body).slice(0,16000)});
   if (!head) errors.push(p + ': missing head');
   if (!/<title\b[^>]*>[^<]+<\/title>/i.test(head)) warnings.push(p + ': missing title');
   if (!/<meta\b[^>]*\bname=["']description["']/i.test(head)) warnings.push(p + ': missing description');
@@ -138,6 +145,7 @@ if (process.argv.includes('--sitemap-only')) {
       await copyFile(join(root, f), dest);
     }
   }
+  await writeFile(join(out, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFile(join(out, 'robots.txt'), robots);
   await writeFile(join(out, 'sitemap.xml'), xml);
 }
