@@ -190,3 +190,5 @@ body>.lab-haunt[data-position=composer] .ghost-traveler{--entry-y:180px}
 body>.lab-haunt[data-position=giant] .ghost-traveler{width:min(65vw,420px,48dvh);animation-duration:1.9s}
 @keyframes roaming-vut{0%{opacity:0;transform:translate(var(--entry-x),var(--entry-y)) scale(.35) rotate(-12deg)}25%{opacity:.96;transform:translate(0,0) scale(1.05) rotate(4deg)}65%{opacity:.92;transform:translate(0,-8px) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(0,-40px) scale(.75)}}
 @media(prefers-reduced-motion:reduce){body>.lab-haunt{display:none!important}}
+
+#lab .lab-heading{align-items:flex-start}#lab .lab-emblem{width:52px;height:52px;margin-left:auto;filter:none} .vut-tongue{opacity:0;transform:scaleY(0);transform-origin:56px 59px} .ghost-traveler.tongue-out .vut-tongue{animation:vut-tongue 1.5s ease-in-out both}@keyframes vut-tongue{0%,100%{opacity:0;transform:scaleY(0)}20%,65%{opacity:1;transform:scaleY(1)}45%{opacity:1;transform:scaleY(1.12) rotate(8deg)}}@media(prefers-reduced-motion:reduce){.ghost-traveler.tongue-out .vut-tongue{animation:none}}
