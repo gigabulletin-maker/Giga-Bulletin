@@ -86,7 +86,7 @@ function hasTarget(path) {
   return fileSet.has(clean) || fileSet.has(clean.replace(/\/$/, '') + '/index.html') ||
     (!clean && fileSet.has('index.html')) || routes.has(path) || redirects.has(path) || redirects.has(path.replace(/\/$/, '') + '/');
 }
-const errors = [], warnings = [], searchIndex = [];
+const errors = [], warnings = [], searchIndex = [], labIndex = [];
 for (const [from, to] of redirects) {
   if (!hasTarget(to) || redirects.has(to)) errors.push('Invalid redirect: ' + from + ' -> ' + to);
   if (routes.has(from)) errors.push('Redirect shadows a page: ' + from);
@@ -102,6 +102,8 @@ for (const p of pagePaths) {
   const body = source.replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi,'').replace(/<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi,'');
   const headings = [...body.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)].map(m=>plain(m[1])).join(' ');
   searchIndex.push({url:route(p),title,description,headings,text:plain(body).slice(0,16000)});
+  const rawText = [...source.matchAll(/<script\b[^>]*\b(?:type=["']text\/plain["']|id=["']raw["'])[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).join('\n');
+  labIndex.push({url:route(p),title,description,headings,text:plain(body)+'\n'+rawText});
   if (!head) errors.push(p + ': missing head');
   if (!/<title\b[^>]*>[^<]+<\/title>/i.test(head)) warnings.push(p + ': missing title');
   if (!/<meta\b[^>]*\bname=["']description["']/i.test(head)) warnings.push(p + ': missing description');
@@ -145,6 +147,13 @@ if (process.argv.includes('--sitemap-only')) {
       await copyFile(join(root, f), dest);
     }
   }
+  try {
+    const flow = await readFile(join(root,'giga-flow/Script/script.js'),'utf8');
+    const start=flow.indexOf('const GIGA_INPUT = '), from=flow.indexOf('{',start);
+    if(start>=0&&from>=0){let depth=0,quoted=false,escape=false,end=from;for(;end<flow.length;end++){const c=flow[end];if(quoted){if(escape)escape=false;else if(c==='\\')escape=true;else if(c==='"')quoted=false;}else if(c==='"')quoted=true;else if(c==='{')depth++;else if(c==='}'&&--depth===0){end++;break;}}
+      const data=JSON.parse(flow.slice(from,end));for(const e of data.entries||[]){const title=[e.title,e.author].filter(Boolean).join(' — ');labIndex.push({url:'/giga-flow/',title,description:e.category,headings:e.author||'',text:[e.content,e.beforeImage,e.afterImage].filter(v=>typeof v==='string').join('\n')});}}
+  } catch(e){console.warn('Lab Flow extraction unavailable:',e.message);}
+  await writeFile(join(out,'lab-content-index.json'),JSON.stringify(labIndex));
   await writeFile(join(out, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFile(join(out, 'search-quick-index.json'), JSON.stringify(searchIndex.map(({url,title,description,headings})=>({url,title,description,headings}))));
   await writeFile(join(out, 'robots.txt'), robots);
