@@ -12,9 +12,33 @@ if(!allowed(ip))return res.status(429).json({error:'Too many requests. Wait a mi
 let body=req.body;try{if(typeof body==='string')body=JSON.parse(body);}catch{return res.status(400).json({error:'Invalid JSON.'});}
 if(!body||typeof body.text!=='string'||!body.text.trim()||body.text.length>8000||!Array.isArray(body.context)||body.context.length>10||JSON.stringify(body).length>55000)return res.status(400).json({error:'Invalid message or context.'});
 if(body.context.some(m=>!m||!['user','model'].includes(m.role)||typeof m.text!=='string'||m.text.length>4000))return res.status(400).json({error:'Invalid context.'});
-const key=process.env.GEMINI_API_KEY;if(!key)return res.status(503).json({error:'AI service is not configured in this environment.'});
-const model=process.env.GEMINI_MODEL||'gemini-2.5-flash';
+const key=process.env.GEMINI_API_KEY?.trim();if(!key)return res.status(503).json({error:'Gemini is not configured. The site administrator must set the API key.'});
+const models=[...new Set([process.env.GEMINI_MODEL?.trim(),'gemini-3.5-flash-lite','gemini-3.8-flash'].filter(Boolean))];
 const contents=[];for(const m of [...body.context,{role:'user',text:body.text.trim()}]){if(!m.text.trim())continue;const last=contents.at(-1);if(last?.role===m.role)last.parts.push({text:m.text});else contents.push({role:m.role,parts:[{text:m.text}]});}
 while(contents[0]?.role==='model')contents.shift();
-try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({systemInstruction:{parts:[{text:'You are Giga Vut (গিগা ভূত), a mysterious but friendly creative collaborator for Giga Open Lab, a Bengali literary and arts space. Respond in the language of the user, including Bengali. Help with poetry, scripts, experimental prose and creative exploration. Be imaginative, concise when appropriate, and preserve the writer’s voice. Do not claim to access other users or external private data.'}]},contents,generationConfig:{maxOutputTokens:2048,temperature:0.9}}),signal:AbortSignal.timeout(35000)});if(!r.ok)return res.status(r.status===429?429:502).json({error:r.status===429?'AI quota reached. Try later.':'Gemini service unavailable. Try again.'});const data=await r.json();const reply=data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('\n').trim();if(!reply)return res.status(502).json({error:'No AI reply returned. Try rephrasing.'});return res.status(200).json({reply:reply.slice(0,12000)});}catch{return res.status(502).json({error:'Unable to reach Gemini. Try again.'});}
+const payload={systemInstruction:{parts:[{text:'You are Giga Vut (গিগা ভূত), a mysterious, witty, warm creative companion in Giga Open Lab, a Bengali literary and arts space. Reply naturally in the language of the user, including Bengali. Help with poetry, scripts, experimental prose and creative exploration. Preserve the writer’s voice. Never pretend to be a real ghost or claim to access other users or external private data.'}]},contents,generationConfig:{maxOutputTokens:3072,temperature:0.9}};
+const deadline=Date.now()+32000;
+let failure='model';
+for(const model of models){
+const remaining=deadline-Date.now();if(remaining<1000)break;
+try{
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(payload),signal:AbortSignal.timeout(Math.min(remaining,16000))});
+const data=await r.json().catch(()=>null);
+if(!r.ok){
+const reason=String(data?.error?.message||'');
+const invalidKey=/api.key.*(invalid|expired|blocked|leaked|not valid)|API_KEY_INVALID|API_KEY_SERVICE_BLOCKED/i.test(reason);
+console.warn('Giga Vut upstream failure',{model,http:r.status,status:String(data?.error?.status||'').replace(/[^A-Z_]/g,'').slice(0,50),invalidKey});
+if(invalidKey||r.status===401||r.status===403)return res.status(503).json({error:'Gemini API key or project access is invalid. The site administrator needs to check Google AI Studio.'});
+if(r.status===429)return res.status(429).json({error:'Gemini quota reached. Please wait and try again later.'});
+if(r.status===404||r.status===503||r.status===502||r.status===500){failure=r.status===404?'model':'temporary';continue;}
+if(r.status===400)return res.status(502).json({error:'Gemini rejected the request. Please try a shorter message; if it persists, check API configuration.'});
+return res.status(502).json({error:'Gemini request failed. Please try again later.'});
+}
+const reply=data?.candidates?.[0]?.content?.parts?.filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('\n').trim();
+if(!reply)return res.status(422).json({error:'Giga Vut could not produce a reply. Try rephrasing or shortening the message.'});
+console.info('Giga Vut generation succeeded',{model});
+return res.status(200).json({reply:reply.slice(0,12000)});
+}catch(e){failure='temporary';console.warn('Giga Vut upstream connection failed',{model,type:e?.name==='TimeoutError'?'timeout':'network'});}
+}
+return res.status(503).json({error:failure==='model'?'No configured Gemini model is available for this project. Check model access in Google AI Studio.':'Gemini is temporarily unavailable. Your message is preserved; please retry.'});
 };
