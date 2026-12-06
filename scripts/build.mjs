@@ -10,29 +10,56 @@ const out = join(root, 'dist');
 // Analytics is generated into production HTML without changing page source or design.
 const measurementId = 'G-5HRVK1V6F3';
 const analyticsTag = `
-<!-- GIGA Bulletin GA4 -->
 <script data-giga-analytics>
-(function () {
-  if (location.hostname !== 'www.gigabulletin.in' || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied'
-  });
-  gtag('set', 'ads_data_redaction', true);
-  gtag('js', new Date());
-  gtag('config', '${measurementId}', {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-    page_location: location.origin + location.pathname
-  });
-  const tag = document.createElement('script');
-  tag.async = true;
-  tag.src = 'https://www.googletagmanager.com/gtag/js?id=${measurementId}';
-  document.head.appendChild(tag);
+(function(){
+  if(location.hostname !== 'www.gigabulletin.in') return;
+  const key='giga-analytics-consent', id='${measurementId}';
+  const blocked=navigator.globalPrivacyControl===true || navigator.doNotTrack==='1';
+  let choice=null, loaded=false;
+  try { choice=localStorage.getItem(key); } catch(e){}
+  function start(){
+    if(loaded || blocked || choice!=='granted') return;
+    loaded=true;
+    window['ga-disable-'+id]=false;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});
+    const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+  }
+  function clearCookies(){
+    document.cookie.split(';').forEach(function(c){
+      const name=c.split('=')[0].trim();
+      if(name==='_ga'||name.indexOf('_ga_')===0){
+        ['', ';domain='+location.hostname, ';domain=.gigabulletin.in'].forEach(function(d){document.cookie=name+'=;Max-Age=0;path=/'+d+';Secure';});
+      }
+    });
+  }
+  function render(){
+    const status=document.getElementById('giga-consent-status');
+    if(status) status.textContent=blocked?'Analytics disabled by your browser privacy setting.':choice==='granted'?'Analytics accepted.':choice==='denied'?'Analytics rejected.':'Analytics disabled until you accept.';
+    document.querySelectorAll('[data-giga-consent]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.gigaConsent===choice));if(blocked&&btn.dataset.gigaConsent==='granted')btn.disabled=true;});
+    const banner=document.getElementById('giga-cookie-notice');if(banner && (choice||blocked))banner.remove();
+  }
+  function choose(value){
+    choice=value;try{localStorage.setItem(key,value);}catch(e){}
+    if(value==='granted'&&!blocked){if(loaded){window['ga-disable-'+id]=false;gtag('consent','update',{analytics_storage:'granted'});}else start();}
+    else {window['ga-disable-'+id]=true;if(loaded)gtag('consent','update',{analytics_storage:'denied'});clearCookies();}
+    render();
+  }
+  if(blocked||choice!=='granted'){window['ga-disable-'+id]=true;clearCookies();}else start();
+  function init(){
+    if(!choice&&!blocked&&!document.getElementById('giga-consent-status')){
+      const box=document.createElement('aside');box.id='giga-cookie-notice';box.setAttribute('aria-label','Cookie preferences');
+      box.style.cssText='position:fixed;bottom:72px;left:12px;right:12px;max-width:440px;z-index:2147483000;background:#171717;color:#fff;border:1px solid #777;border-radius:10px;padding:14px;font:14px/1.5 system-ui,sans-serif;box-shadow:0 4px 18px #0004';
+      box.innerHTML='<p style="margin:0 0 10px">Optional analytics help us understand readership. <a href="/cookie-policy/" style="color:#fff;text-decoration:underline">Cookie Policy</a></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-giga-consent="granted" style="padding:8px 12px;background:#fff;color:#111;border:1px solid #aaa;border-radius:5px;cursor:pointer">Accept Analytics</button><button type="button" data-giga-consent="denied" style="padding:8px 12px;background:#fff;color:#111;border:1px solid #aaa;border-radius:5px;cursor:pointer">Reject Analytics</button></div>';
+      document.body.appendChild(box);
+    }
+    document.addEventListener('click',function(e){const btn=e.target.closest('[data-giga-consent]');if(btn)choose(btn.dataset.gigaConsent);});
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>`;
 
