@@ -3,7 +3,7 @@ const buckets=new Map();
 let cachedIndex, cachedAt=0;
 async function siteContext(question){
  try{
- if(!cachedIndex||Date.now()-cachedAt>300000){const r=await fetch('https://www.gigabulletin.in/search-index.json',{signal:AbortSignal.timeout(4000),redirect:'error'});if(!r.ok)return '';cachedIndex=await r.json();cachedAt=Date.now();}
+ if(!cachedIndex||Date.now()-cachedAt>300000){const r=await fetch('https://www.gigabulletin.in/lab-content-index.json',{signal:AbortSignal.timeout(4000),redirect:'error'});if(!r.ok)return '';cachedIndex=await r.json();cachedAt=Date.now();}
  const norm=s=>String(s||'').normalize('NFC').toLowerCase();
  const words=[...new Set(norm(question).split(/[^\p{L}\p{M}\p{N}]+/u).filter(w=>w.length>=3))].slice(0,40);
  const ranked=cachedIndex.filter(p=>typeof p.url==='string'&&/^\/(?!\/)/.test(p.url)&&!p.url.startsWith('/giga-open-lab')).map(p=>{const title=norm(p.title+' '+p.headings+' '+p.url),body=norm(p.text);return {p,score:words.reduce((n,w)=>n+(title.includes(w)?8:0)+(body.includes(w)?2:0),0)};}).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);
