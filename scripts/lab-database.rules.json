@@ -1,0 +1,55 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['username'])",
+        "username": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 32"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "solo": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "messages": {
+          ".indexOn": [
+            "createdAt"
+          ]
+        }
+      }
+    },
+    "commonRoom": {
+      "messages": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "createdAt"
+        ]
+      }
+    },
+    "presence": {
+      ".read": "auth != null",
+      "$uid": {
+        "$connectionId": {
+          ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (!data.exists() && root.child('users').child(auth.uid).exists()))",
+          ".validate": "newData.hasChildren(['username','connectedAt'])",
+          "username": {
+            ".validate": "newData.isString() && newData.val() === root.child('users').child(auth.uid).child('username').val()"
+          },
+          "connectedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}
