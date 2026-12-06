@@ -212,3 +212,9 @@ body>.lab-haunt[data-position=giant] .ghost-traveler{width:min(65vw,420px,48dvh)
 @keyframes ghost-spray{0%,100%{opacity:0;stroke-dashoffset:30}25%,70%{opacity:.9;stroke-dashoffset:0}}
 body>.lab-haunt .ghost-traveler{height:auto}
 @media(prefers-reduced-motion:reduce){.ghost-traveler .vut-burst,.ghost-traveler .vut-pee,.ghost-traveler .vut-tongue{animation:none!important;opacity:0!important}}
+
+#lab .ghost-traveler.act-dance .ghost-float{animation:vut-dance 1.8s ease-in-out both}
+@keyframes vut-dance{0%,100%{transform:none}15%,55%{transform:translate(-9px,-12px) rotate(-18deg)}35%,75%{transform:translate(9px,-6px) rotate(18deg)}90%{transform:translateY(-8px) scale(1.1)}}
+#lab #composer.vut-bitten{animation:vut-box-bite 1.8s ease-in-out both}
+@keyframes vut-box-bite{0%,100%{transform:none}25%,55%{transform:scale(.985, .96) rotate(-.5deg)}40%,70%{transform:scale(1.005,1.015) rotate(.5deg)}}
+@media(prefers-reduced-motion:reduce){#lab .ghost-traveler.act-dance .ghost-float,#lab #composer.vut-bitten{animation:none!important}}
