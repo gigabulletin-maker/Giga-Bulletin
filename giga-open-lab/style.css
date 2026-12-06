@@ -168,3 +168,25 @@ body>footer.contribute{flex-shrink:0}
 #lab #composer button:active svg{transform:translate(5px,-5px) scale(.8)}
 #lab .lab-privacy-note{margin-top:8px;color:#b3a9bf;font-size:11px}
 @media(max-width:600px){#lab .lab-emblem{width:53px;height:53px}#lab #composer button{padding:6px;min-width:44px}#lab #composer button svg{width:30px;height:30px}}
+
+#lab .vut-balloons{opacity:0}
+#lab .ghost-traveler:is([data-mood=happy],[data-mood=pleasant],[data-mood=excited]) .vut-balloons{opacity:.8}
+#lab .ghost-traveler[data-mood=angry] .vut-head{d:path("M29 5 L58 -2 L84 9 L108 22 L88 52 L93 65 L72 65 L54 92 L35 64 L8 55 L20 23 Z")}
+body>.lab-haunt{position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+body>.lab-haunt .ghost-traveler{width:min(190px,38vw);aspect-ratio:136/226;position:relative;animation:roaming-vut 1.4s ease-in-out both;--entry-x:0px;--entry-y:0px}
+body>.lab-haunt svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 20px #986cce99)}
+body>.lab-haunt .ghost-crumbs,body>.lab-haunt .ghost-shadow{display:none}
+body>.lab-haunt .vut-danger,body>.lab-haunt .vut-fangs,body>.lab-haunt .vut-balloons{opacity:0}
+body>.lab-haunt [data-mood=angry] :is(.vut-danger,.vut-fangs){opacity:1}
+body>.lab-haunt [data-mood=angry] .plane-a{fill:#d74565}
+body>.lab-haunt[data-position=left]{justify-items:start;padding-left:8vw}
+body>.lab-haunt[data-position=left] .ghost-traveler{--entry-x:-220px}
+body>.lab-haunt[data-position=right]{justify-items:end;padding-right:8vw}
+body>.lab-haunt[data-position=right] .ghost-traveler{--entry-x:220px}
+body>.lab-haunt[data-position=top]{align-items:start;padding-top:12vh}
+body>.lab-haunt[data-position=top] .ghost-traveler{--entry-y:-200px}
+body>.lab-haunt[data-position=composer]{align-items:end;padding-bottom:8vh}
+body>.lab-haunt[data-position=composer] .ghost-traveler{--entry-y:180px}
+body>.lab-haunt[data-position=giant] .ghost-traveler{width:min(65vw,420px,48dvh);animation-duration:1.9s}
+@keyframes roaming-vut{0%{opacity:0;transform:translate(var(--entry-x),var(--entry-y)) scale(.35) rotate(-12deg)}25%{opacity:.96;transform:translate(0,0) scale(1.05) rotate(4deg)}65%{opacity:.92;transform:translate(0,-8px) scale(1) rotate(-3deg)}100%{opacity:0;transform:translate(0,-40px) scale(.75)}}
+@media(prefers-reduced-motion:reduce){body>.lab-haunt{display:none!important}}
