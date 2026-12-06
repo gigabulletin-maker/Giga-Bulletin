@@ -876,6 +876,8 @@ function build(k){var S=sets[k],h=$('poems'),f=document.createDocumentFragment()
 function openPop(k,btn){lastOpener=btn;if(cur!==k)build(k);ov.classList.add('show');fitEnd();root.classList.add('lock');svgRun(false);sc.scrollTop=0;closer.classList.remove('scrolled');closer.focus({preventScroll:true})}
 function closePop(){ov.classList.remove('show');root.classList.remove('lock');closer.classList.remove('scrolled');svgRun(true);if(lastOpener)lastOpener.focus({preventScroll:true})}
 Array.prototype.forEach.call(document.querySelectorAll('[data-pop]'),function(b){b.addEventListener('click',function(){openPop(b.getAttribute('data-pop'),b)})});
+function openSearchPoem(){var m=location.hash.match(/^#giga-poem=(street|rehab|chew)-(\d+)$/);if(!m)return;var i=Number(m[2])-1;if(i<0||i>=sets[m[1]].p.length)return;var btn=document.querySelector('[data-pop="'+m[1]+'"]');openPop(m[1],btn);requestAnimationFrame(function(){var p=$('poems').querySelectorAll('.pm')[i];if(p)sc.scrollTop=p.offsetTop-sc.offsetTop;});}
+addEventListener('hashchange',openSearchPoem);openSearchPoem();
 sc.addEventListener('scroll',function(){closer.classList.toggle('scrolled',sc.scrollTop>2)},{passive:true});
 closer.addEventListener('click',closePop);
 ov.addEventListener('click',function(e){if(e.target===ov)closePop()});
