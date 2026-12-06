@@ -7,13 +7,13 @@ function moveGhost(dock,phase='idle'){
  if(!dock)return;
  const old=ghost.getBoundingClientRect();
  flight?.cancel();clearTimeout(chewTimer);
- ghost.classList.remove('eating','thinking');
+ ghost.classList.remove('eating','thinking','vanishing');
  dock.append(ghost);
  const next=ghost.getBoundingClientRect(),dx=old.left-next.left,dy=old.top-next.top;
  if(!reduced()&&old.width&&next.width&&Math.abs(dy)<innerHeight*1.5&&typeof ghost.animate==='function'){
   flight=ghost.animate([{transform:'translate('+dx+'px,'+dy+'px) rotate(-7deg)'},{transform:'translate(0,0) rotate(0)'}],{duration:480,easing:'cubic-bezier(.2,.75,.25,1)'});
  }
- if(phase==='eat'){ghost.classList.add('eating');chewTimer=setTimeout(()=>ghost.classList.remove('eating'),850);}
+ if(phase==='eat'){ghost.classList.add('eating');const card=dock.parentElement.querySelector('.chat-card');card?.classList.add('devoured');const letters=Array.from(card?.querySelector('.chat-text')?.textContent||'অক').filter(c=>/\p{L}/u.test(c));ghost.querySelectorAll('.ghost-crumbs i').forEach((n,i)=>n.textContent=letters[i%Math.max(1,letters.length)]||'◈');chewTimer=setTimeout(()=>{ghost.classList.remove('eating');card?.classList.remove('devoured');if(haunt&&!reduced()&&busy)ghost.classList.add('vanishing');},700);}
  if(phase==='think')ghost.classList.add('thinking');
 }
 function reveal(el){if(el)el.scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'});}
@@ -26,7 +26,7 @@ function expireActive(){purge();if(!busy&&expires&&expires<=Date.now()){history=
 setInterval(expireActive,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)expireActive();});
 const faces={pleasant:['M33 25 Q40 18 47 25','M60 24 Q67 17 75 24','M46 49 Q56 64 67 48 Q57 55 46 49 Z'],angry:['M33 20 L47 29','M60 29 L75 19','M47 58 Q56 44 66 57 L58 53 Z'],sad:['M33 28 L47 20','M60 20 L75 28','M47 58 Q56 44 66 58 Q56 52 47 58 Z'],thoughtful:['M33 25 Q40 22 47 24','M60 21 Q68 17 75 25','M48 52 Q57 48 64 53 L57 56 Z'],surprised:['M33 20 Q40 13 47 20','M60 20 Q68 13 75 20','M56 45 C69 45 69 63 56 63 C43 63 43 45 56 45 Z']};
 faces.excited=faces.surprised;faces.normal=faces.thoughtful;faces.happy=faces.pleasant;
-function mood(value){const m=Object.hasOwn(faces,value)?value:'thoughtful';$('lab').dataset.mood=m;ghost.dataset.mood=m;const b=ghost.querySelectorAll('.vut-brow');b[0].setAttribute('d',faces[m][0]);b[1].setAttribute('d',faces[m][1]);ghost.querySelector('.vut-mouth').setAttribute('d',faces[m][2]);}
+function mood(value){const m=Object.hasOwn(faces,value)?value:'thoughtful';$('lab').dataset.mood=m;ghost.dataset.mood=m;const b=ghost.querySelectorAll('.vut-brow');const eyes=ghost.querySelectorAll('.vut-eye');const angry=m==='angry';eyes[0].setAttribute('d',angry?'M23 29 L46 39 L35 48 L24 42Z':'M24 34 Q35 22 46 33 Q47 48 35 48 Q23 46 24 34Z');eyes[1].setAttribute('d',angry?'M61 39 L85 28 L82 43 L73 48Z':'M61 33 Q73 21 84 33 Q85 48 73 48 Q61 46 61 33Z');b[0].setAttribute('d',faces[m][0]);b[1].setAttribute('d',faces[m][1]);ghost.querySelector('.vut-mouth').setAttribute('d',faces[m][2]);}
 function link(el,label,url){try{const u=new URL(url,location.origin);if(u.protocol==='https:'&&['www.gigabulletin.in','gigabulletin.in'].includes(u.hostname)&&!u.username&&!u.password){const a=document.createElement('a');a.href=u.href;a.textContent=label;a.className='lab-source';el.append(a);return;}}catch{}el.append(document.createTextNode(label));}
 function inline(el,text){const re=/(\[[^\]\n]+\]\(https:\/\/[^\s)]+\)|https:\/\/[^\s<>]+|\*\*[^*\n]+\*\*|`[^`\n]+`)/g;let last=0;for(const m of text.matchAll(re)){el.append(document.createTextNode(text.slice(last,m.index)));const md=m[0].match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);if(md||m[0].startsWith('https://')){const url=md?md[2]:m[0].replace(/[.,;।!?]+$/,'');link(el,md?md[1]:url,url);if(!md)el.append(document.createTextNode(m[0].slice(url.length)));last=m.index+m[0].length;continue;}const node=document.createElement(m[0].startsWith('**')?'b':'code');node.textContent=m[0].startsWith('**')?m[0].slice(2,-2):m[0].slice(1,-1);el.append(node);last=m.index+m[0].length;}el.append(document.createTextNode(text.slice(last)));}
 function renderText(el,text,ai){
@@ -45,7 +45,7 @@ function appendMessage(m,greeting=false){
  const ai=m.role==='model',row=document.createElement('article'),dock=document.createElement('div'),card=document.createElement('div'),label=document.createElement('strong'),body=document.createElement('div');
  row.className='chat-row '+(ai?'ai-row':'user-row');if(greeting)row.dataset.greeting='true';row.dataset.mood=m.mood||$('lab').dataset.mood||'normal';row.dataset.tone=$('messages').children.length%4<2?'dark':'light';
  dock.className='ghost-dock';card.className='chat-card';label.textContent=ai?'গিগা ভূত':name;body.className='chat-text';renderText(body,m.text,ai);card.append(label,body);
- if(ai&&!greeting){const copy=document.createElement('button');copy.type='button';copy.className='copy-message';copy.textContent='অনুলিপি';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m.text);copy.textContent='অনুলিপি হয়েছে';setTimeout(()=>copy.textContent='অনুলিপি',1600);}catch{status('অনুলিপি করা যায়নি। লেখাটি নির্বাচন করে অনুলিপি করো।');}});card.append(copy);}
+ if(ai&&!greeting){const copy=document.createElement('button');copy.type='button';copy.className='copy-message';copy.textContent='কপি';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m.text);copy.textContent='কপি হয়েছে';setTimeout(()=>copy.textContent='কপি',1600);}catch{status('কপি করা যায়নি। লেখাটি নির্বাচন করে কপি করো।');}});card.append(copy);}
  if(ai)row.append(dock,card);else row.append(card,dock);$('messages').append(row);return {row,dock};
 }
 function render(){
