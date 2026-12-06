@@ -227,8 +227,8 @@
 #gigaNavigation .giga-search-desktop{grid-column:5;grid-row:1;justify-self:end}
 #gigaNavigation{grid-template-columns:46px 34px minmax(0,1fr) 34px 34px}
 #gigaNavigation .nav-next{transition:transform .35s}
-#gigaNavigation.giga-search-open .nav-next{transform:translateX(calc(-1 * min(340px,38vw)))}
-#gigaNavigation.giga-search-open .nav-links{padding-right:min(340px,38vw)}
+#gigaNavigation.giga-search-open .nav-next{transform:none}
+#gigaNavigation.giga-search-open .nav-links{padding-right:0}
 #gigaNavigation.giga-search-open .giga-search-desktop{opacity:0;pointer-events:none}
 .giga-search-panel{box-sizing:border-box;color:#fff;font:14px/1.4 'Noto Serif Bengali',Arial,sans-serif;visibility:hidden;pointer-events:none;opacity:0;width:0;transition:width .35s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility .35s;z-index:4}
 #gigaNavigation>.giga-search-panel{position:absolute;right:clamp(12px,2vw,26px);top:50%;transform:translateY(-50%)}
@@ -259,3 +259,15 @@
  body>#gigaNavLinks .nav-drawer-head.giga-search-open{z-index:10}
 }
 @media(prefers-reduced-motion:reduce){.giga-search-panel,#gigaNavigation .nav-next,.giga-search-trigger{transition:none!important}}
+
+/* Reserve real grid space for desktop search; arrows always bound the menu track. */
+@media(min-width:761px){
+ #gigaNavigation{grid-template-columns:46px 34px minmax(0,1fr) 34px 34px;transition:grid-template-columns .35s cubic-bezier(.2,.8,.2,1),background-color .28s,box-shadow .28s,border-color .28s}
+ #gigaNavigation.giga-search-open{grid-template-columns:46px 34px minmax(0,1fr) 34px min(340px,38vw)}
+ #gigaNavigation>.giga-search-panel{grid-column:5;grid-row:1;position:relative;right:auto;top:auto;transform:none;min-width:0;width:100%;justify-self:stretch}
+ #gigaNavigation>.giga-search-panel.is-open{width:100%}
+ #gigaNavigation>.giga-search-panel:not(.is-open){pointer-events:none}
+ #gigaNavigation.giga-search-open .giga-search-desktop{visibility:hidden}
+ #gigaNavigation .nav-links{grid-row:1;min-width:0;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){#gigaNavigation{transition:none!important}}
