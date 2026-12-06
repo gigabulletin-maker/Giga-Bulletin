@@ -63,7 +63,7 @@ const analyticsTag = `
 })();
 </script>`;
 
-const skip = new Set(['dist', 'scripts', 'node_modules', 'vercel.json', 'README.md', 'sitemap.xml', 'robots.txt']);
+const skip = new Set(['dist', 'scripts', 'api', 'node_modules', 'vercel.json', 'README.md', 'sitemap.xml', 'robots.txt']);
 const files = [];
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
