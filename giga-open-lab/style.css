@@ -192,3 +192,23 @@ body>.lab-haunt[data-position=giant] .ghost-traveler{width:min(65vw,420px,48dvh)
 @media(prefers-reduced-motion:reduce){body>.lab-haunt{display:none!important}}
 
 #lab .lab-heading{align-items:flex-start}#lab .lab-emblem{width:52px;height:52px;margin-left:auto;filter:none} .vut-tongue{opacity:0;transform:scaleY(0);transform-origin:56px 59px} .ghost-traveler.tongue-out .vut-tongue{animation:vut-tongue 1.5s ease-in-out both}@keyframes vut-tongue{0%,100%{opacity:0;transform:scaleY(0)}20%,65%{opacity:1;transform:scaleY(1)}45%{opacity:1;transform:scaleY(1.12) rotate(8deg)}}@media(prefers-reduced-motion:reduce){.ghost-traveler.tongue-out .vut-tongue{animation:none}}
+
+/* Transient expressionist gestures, never intercept chat controls. */
+.ghost-traveler .vut-burst,.ghost-traveler .vut-pee{opacity:0;pointer-events:none}
+#lab .ghost-traveler{z-index:3}
+#lab .user-row .vut-tongue,#lab .user-row .vut-pee{transform:scaleX(-1);transform-origin:56px 59px}
+#lab .ghost-traveler.tongue-out .vut-tongue{animation:long-lick 1.65s ease-in-out both;transform-origin:56px 59px;--lick-dir:1}
+#lab .user-row .ghost-traveler.tongue-out .vut-tongue{--lick-dir:-1}
+@keyframes long-lick{0%,100%{opacity:0;transform:scale(0,.2)}25%,65%{opacity:1;transform:scale(var(--lick-dir),1) rotate(-9deg)}45%{opacity:1;transform:scale(calc(var(--lick-dir) * 1.18),1) rotate(12deg)}}
+#lab .ghost-traveler.eating .vut-fangs{opacity:1;transform-origin:56px 59px;animation:vut-chew .25s ease-in-out 5}
+#lab .ghost-traveler.act-spin .vut-face{animation:head-tumble 1.65s ease-in-out both}
+@keyframes head-tumble{0%,100%{transform:rotate(0)}35%{transform:translateY(15px) rotate(180deg)}75%{transform:translateY(-7px) rotate(360deg)}}
+#lab .ghost-traveler.act-blast .vut-face{animation:head-break 1.65s ease-in-out both}
+.ghost-traveler.act-blast .vut-burst{opacity:1}
+.ghost-traveler.act-blast .vut-burst path{transform-origin:56px 35px;animation:head-shard 1.65s ease-out both}
+@keyframes head-break{0%,100%{opacity:1;transform:scale(1)}22%{opacity:1;transform:scale(1.15)}35%,65%{opacity:0;transform:scale(.5)}85%{opacity:1;transform:scale(.9)}}
+@keyframes head-shard{0%,20%,100%{opacity:0;transform:none}30%{opacity:1}65%{opacity:.8;transform:translate(var(--bx),var(--by)) rotate(var(--br))}85%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br))}}
+.ghost-traveler.act-pee .vut-pee{animation:ghost-spray 1.65s ease-in-out both}
+@keyframes ghost-spray{0%,100%{opacity:0;stroke-dashoffset:30}25%,70%{opacity:.9;stroke-dashoffset:0}}
+body>.lab-haunt .ghost-traveler{height:auto}
+@media(prefers-reduced-motion:reduce){.ghost-traveler .vut-burst,.ghost-traveler .vut-pee,.ghost-traveler .vut-tongue{animation:none!important;opacity:0!important}}
