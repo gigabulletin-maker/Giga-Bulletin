@@ -1,3 +1,4 @@
+import { journalRows, ashisRows } from './popup-search.mjs';
 import { readdir, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { join, relative, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -153,6 +154,14 @@ if (process.argv.includes('--sitemap-only')) {
     if(start>=0&&from>=0){let depth=0,quoted=false,escape=false,end=from;for(;end<flow.length;end++){const c=flow[end];if(quoted){if(escape)escape=false;else if(c==='\\')escape=true;else if(c==='"')quoted=false;}else if(c==='"')quoted=true;else if(c==='{')depth++;else if(c==='}'&&--depth===0){end++;break;}}
       const data=JSON.parse(flow.slice(from,end));for(const e of data.entries||[]){const title=[e.title,e.author].filter(Boolean).join(' — ');labIndex.push({url:'/giga-flow/',title,description:e.category,headings:e.author||'',text:[e.content,e.beforeImage,e.afterImage].filter(v=>typeof v==='string').join('\n')});}}
   } catch(e){console.warn('Lab Flow extraction unavailable:',e.message);}
+  const popupRows = [
+    ...journalRows(await readFile(join(root,'ppn-giga/script.js'),'utf8'),'/ppn-giga/','PPN GIGA'),
+    ...journalRows(await readFile(join(root,'pab-giga/script.js'),'utf8'),'/pab-giga/','PAB GIGA'),
+    ...ashisRows(await readFile(join(root,'the-works-of-ashis-saha/script.js'),'utf8'))
+  ];
+  searchIndex.push(...popupRows);
+  labIndex.push(...popupRows);
+  console.log('Indexed '+popupRows.length+' popup literary entries for search and Giga Vut.');
   await writeFile(join(out,'lab-content-index.json'),JSON.stringify(labIndex));
   await writeFile(join(out, 'search-index.json'), JSON.stringify(searchIndex));
   await writeFile(join(out, 'search-quick-index.json'), JSON.stringify(searchIndex.map(({url,title,description,headings})=>({url,title,description,headings}))));
