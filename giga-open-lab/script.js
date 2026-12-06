@@ -52,7 +52,7 @@ function render(){
  ghost.remove();$('messages').replaceChildren();
  let last;if(!history.length)last=appendMessage({role:'model',text:'আমি ভূত। অদ্ভুত **কিম্ভূত। গিগা ভূত।**\n**কী বলতে চাও কী?**'},true);
  else for(const m of history)last=appendMessage(m);
- if(!history.length)last=appendMessage({role:'model',text:'কী জানতে চাস বল শালা!',mood:'happy'},true);
+ if(!history.length)last=appendMessage({role:'model',text:'কী জানতে চাস বল, ক্ষ্যাপাচাঁদ!',mood:'happy'},true);
  moveGhost(last?.dock||$('composer-dock'));mood(history.at(-1)?.mood||'pleasant');
 }
 let playful=true,actionTimer;const haunt=true;let hauntTimer,lastHaunt=0,hauntCount=0;
