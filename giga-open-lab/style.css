@@ -113,3 +113,29 @@ body>footer.contribute{flex-shrink:0}
 #lab #room:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - 190px)}
 #lab #composer-area{margin-top:auto;padding-top:26px}
 #lab .vut-brow,#lab .vut-mouth{transition:opacity .25s}
+
+#lab .vut-face{transform-origin:56px 40px;transition:transform .35s}
+#lab .vut-plane{transform-origin:52px 35px;transition:transform .4s,fill .4s}
+#lab .ghost-traveler[data-mood=happy] .vut-face,#lab .ghost-traveler[data-mood=pleasant] .vut-face{transform:rotate(-7deg) scale(1.08,.94)}
+#lab .ghost-traveler[data-mood=angry] .vut-face{transform:skewX(-9deg) scale(1.12,.9)}
+#lab .ghost-traveler[data-mood=angry] .plane-a{fill:#ef8d9e;transform:rotate(-7deg)}
+#lab .ghost-traveler[data-mood=sad] .vut-face{transform:rotate(9deg) scale(.92,1.12)}
+#lab .ghost-traveler[data-mood=sad] .plane-b{fill:#779fc8}
+#lab .ghost-traveler:is([data-mood=excited],[data-mood=surprised]) .vut-face{transform:rotate(-10deg) scale(1.04,1.15)}
+#lab .ghost-traveler:is([data-mood=excited],[data-mood=surprised]) .plane-d{fill:#f3cf75;transform:rotate(8deg)}
+#lab .ghost-traveler[data-mood=normal] .vut-face{transform:rotate(2deg)}
+#lab .ghost-traveler[data-mood=thoughtful] .vut-face{transform:rotate(8deg)}
+#lab .chat-row{--card-a:#34274b;--card-b:#193b40;--paper-a:#e5d6f2;--paper-b:#c8e2de}
+#lab .chat-row:is([data-mood=angry]){--card-a:#552b46;--card-b:#382342;--paper-a:#f2c8d4;--paper-b:#d8c3ec}
+#lab .chat-row:is([data-mood=sad]){--card-a:#252b4a;--card-b:#203e4a;--paper-a:#d5d7ef;--paper-b:#c5dce3}
+#lab .chat-row:is([data-mood=excited],[data-mood=surprised]){--card-a:#50356b;--card-b:#21534f;--paper-a:#e6cef5;--paper-b:#c2e9d9}
+#lab .chat-row[data-tone=dark] .chat-card{background:linear-gradient(130deg,var(--card-a),var(--card-b));color:#fff4ff;border-color:#8874a9}
+#lab .chat-row[data-tone=light] .chat-card{background:linear-gradient(130deg,var(--paper-a),var(--paper-b));color:#261b37;border-color:#c5b3dc}
+#lab .chat-row[data-tone=dark] .chat-card :is(strong,.copy-message,.chat-heading,.lab-source){color:#e5d5ff}
+#lab .chat-row[data-tone=light] .chat-card :is(strong,.copy-message,.chat-heading,.lab-source){color:#49316b}
+#lab .lab-source{font-weight:700;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#lab .ghost-traveler.vanishing{opacity:0;transition:opacity .25s}
+#lab .lab-haunt{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:9999}
+#lab .lab-haunt .ghost-traveler{width:min(220px,45vw);height:auto;aspect-ratio:112/188;animation:haunt-appear 1.05s ease both}
+@keyframes haunt-appear{0%{opacity:0;transform:scale(.4) translateY(25px)}22%{opacity:1;transform:scale(1.08)}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8) translateY(-25px)}}
+@media(prefers-reduced-motion:reduce){#lab .lab-haunt{display:none}}
