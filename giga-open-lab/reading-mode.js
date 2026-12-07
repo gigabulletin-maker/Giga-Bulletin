@@ -284,9 +284,28 @@ function showReading(data){
  result.append(document.createTextNode(lines.join('\n').trimStart()));
 }
 function reset(){card.classList.remove('has-reading');label.textContent=messages.bn.name;label.lang='bn';controller?.abort();controller=null;result.textContent='';result.hidden=true;result.removeAttribute('lang');choices.hidden=false;ghost.classList.remove('thinking')}
+async function fetchReading(mode,signal,lang){
+ const retryText={bn:'উত্তর পেতে দেরি হচ্ছে। আবার চেষ্টা চলছে…',hi:'उत्तर आने में देर हो रही है। फिर कोशिश जारी है…',en:'The reading is taking longer. Trying again…'};
+ const options={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,mode}),cache:'no-store',signal};
+ for(let attempt=0;attempt<2;attempt++){
+  let response;
+  try{response=await fetch('/api/reading-lab/',options);}
+  catch(error){if(signal.aborted||attempt)throw error;}
+  if(response?.ok){
+   const data=await response.json();
+   if(typeof data.reply==='string'&&data.reply.trim())return data;
+   throw Error('Empty reading');
+  }
+  if(attempt||(response&&![408,429,500,502,503,504].includes(response.status)))throw Error('Unavailable');
+  result.textContent=retryText[lang];
+  const seconds=Number(response?.headers.get('Retry-After'))||2;
+  await new Promise(resolve=>setTimeout(resolve,1000*Math.min(60,Math.max(1,seconds))));
+  signal.throwIfAborted();
+ }
+}
 async function request(mode){
- if(controller||(explanationOnly&&['translate','translate-hi'].includes(mode)))return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),130000);
- try{const r=await fetch('/api/reading-lab/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,mode}),cache:'no-store',signal:c.signal});const data=await r.json();if(!r.ok||typeof data.reply!=='string'||!data.reply.trim())throw Error('Unavailable');if(controller!==c)return;result.lang=lang;showReading(data)}
+ if(controller||(explanationOnly&&['translate','translate-hi'].includes(mode)))return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),300000);
+ try{const data=await fetchReading(mode,c.signal,lang);if(controller!==c)return;result.lang=lang;showReading(data)}
  catch(e){if(controller!==c)return;reset();result.hidden=false;result.lang=lang;result.textContent=lang==='hi'?'उत्तर उपलब्ध नहीं है। कृपया फिर से प्रयास करें।':lang==='en'?'The reading is temporarily unavailable. Please try again.':'এই মুহূর্তে পাঠটি পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।'}
  finally{clearTimeout(timeout);if(controller===c){controller=null;ghost.classList.remove('thinking')}}
 }
