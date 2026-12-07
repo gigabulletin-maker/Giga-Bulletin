@@ -51,6 +51,19 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
     linear-gradient(120deg,var(--accent),#484351 42%,#78608b) border-box;
 }
 #lab .reading-translation:last-child { --accent: #f4b4c1; --tint: #623549; }
+#lab #room .ai-row .chat-card:has(.reading-choices:not([hidden])) {
+  background: radial-gradient(ellipse at 8% 0%,#b896f736,transparent 66%),
+    linear-gradient(138deg,#443450df,#292232eb 65%,#493351e0);
+  border-color: #b598d18c;
+  box-shadow: inset 0 1px 0 #f4e7ff42,0 0 24px #ac74f030,0 12px 34px #100e1455;
+  backdrop-filter: blur(12px);
+}
+#lab .reading-choices .reading-translation {
+  background: linear-gradient(158deg,#f5eaff20,transparent 40%) padding-box,
+    linear-gradient(116deg,var(--tint),#493651 58%,#352b42) padding-box,
+    linear-gradient(120deg,var(--accent),#7f6795 48%,#c5a1d9) border-box;
+  box-shadow: inset 0 1px 0 #f7eaff24,0 2px 12px #b282ef17;
+}
 #lab .reading-translation-label {
   display: inline-grid; gap: 5px; color: white;
   font: 700 1.15rem/1.25 "DM Sans",system-ui,sans-serif; letter-spacing: -.025em;
