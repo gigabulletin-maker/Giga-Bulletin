@@ -543,3 +543,10 @@ html.giga-scrolling .bar * { animation-play-state: paused !important; }
 #rd .poem-section-number+.reader-paragraph{margin-top:0}
 /* Giga Flow only: keep the sticky Flow logo/title bar below shared navigation. */
 body:has(#gigaNavigation) .bar{top:var(--giga-nav-height,62px)}
+
+/* Giga Flow dialogs must sit above the shared sticky navigation (z-index: 10000).
+   Keep their original stacking order and all existing close-button positioning. */
+#rd{z-index:10010}
+#lb{z-index:10020}
+#film-modal{z-index:10030}
+#pop{z-index:10040}
