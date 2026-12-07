@@ -95,7 +95,9 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 #lab .flight-layer .vut-fangs { opacity: 1; transform-box: fill-box; transform-origin: center; }
 @media (max-width: 600px) {
   #lab .chat-row.ai-row { grid-template-columns: clamp(42px,12vw,58px) minmax(0,1fr); gap: 6px; }
-  #lab .reading-translation { padding: 12px; }
+  #lab .reading-translation { display: grid; grid-template-columns: minmax(0,1fr); gap: 9px; padding: clamp(5px,2vw,12px); }
+  #lab .reading-languages { display: flex; flex-wrap: nowrap; gap: clamp(2px,.8vw,6px); }
+  #lab .reading-languages button { flex: 1 1 auto; min-width: 0; white-space: nowrap; padding-inline: clamp(1px,.8vw,6px); font-size: clamp(12px,3.3vw,15px); }
   #lab .ghost-dock { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -138,12 +140,15 @@ let previousActivity;
 function land(){
   if(flight){flight.cancel();flight=null;}
   if(bite){bite.cancel();bite=null;}
+  flightLayer.style.removeProperty('top');
+  flightLayer.style.removeProperty('left');
   if(ghost.parentNode===flightLayer)dock.prepend(ghost);
   if(flightLayer.matches(':popover-open'))flightLayer.hidePopover();
 }
 async function swoop(){
-  if(document.hidden||reducedMotion.matches||flight||choices.hidden)return;
-  const panel=choices.firstElementChild;
+  if(document.hidden||reducedMotion.matches||flight)return;
+  const options=Array.from(choices.children);
+  const panel=choices.hidden?card:options[Math.floor(Math.random()*options.length)];
   const home=ghost.getBoundingClientRect(),edge=panel.getBoundingClientRect();
   if(home.bottom<0||edge.top>innerHeight||!home.width)return;
   const x=home.left+home.width*.5,y=home.top+home.height*.43;
@@ -152,8 +157,11 @@ async function swoop(){
   const far=Math.min(innerWidth-12,edge.right+home.width*.35);
   const approach='M '+x+' '+y+' Q '+(bx-25)+' '+(by-30)+' '+bx+' '+by;
   const escape='M '+bx+' '+by+' C '+(bx-55)+' '+peak+' '+(far-55)+' '+(peak-30)+' '+far+' '+peak;
-  const candidates=['bite','dive','arc'].filter(activity=>activity!==previousActivity);
-  const activity=candidates[Math.floor(Math.random()*candidates.length)];
+  const activities=['arc','rise','teeth','dive'];
+  if(!choices.hidden)activities.push('bite');
+  if(card.classList.contains('has-reading'))activities.push('peek');
+  const candidates=activities.filter(activity=>activity!==previousActivity);
+  const activity=previousActivity?candidates[Math.floor(Math.random()*candidates.length)]:'arc';
   previousActivity=activity;
   ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
   flightLayer.append(ghost);
@@ -164,6 +172,32 @@ async function swoop(){
     return flight.finished;
   };
   try {
+    if(activity==='peek'){
+      // The mask follows the card edge as the face rises and ducks below it.
+      const px=Math.max(home.width*.6,Math.min(innerWidth-home.width*.6,edge.right-home.width*.65));
+      const py=edge.top;
+      flightLayer.style.offsetPath='none';
+      flightLayer.style.left=(px-home.width/2)+'px';
+      flightLayer.style.top=(py-home.height*.54)+'px';
+      flight=flightLayer.animate([
+        {opacity:0,transform:'translateY(0)',clipPath:'inset(53% 0 47% 0)'},
+        {offset:.22,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
+        {offset:.73,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
+        {opacity:0,transform:'translateY(18%)',clipPath:'inset(35% 0 65% 0)'}
+      ],{duration:760,fill:'forwards'});
+      await flight.finished;
+      return;
+    }
+    if(activity==='rise'){
+      const path='M '+(innerWidth*.55)+' '+(innerHeight+home.height)+' Q '+(x+100)+' '+(y+25)+' '+x+' '+y;
+      await move(path,[{offsetDistance:'0%',opacity:0},{offset:.18,offsetDistance:'20%',opacity:1},{offsetDistance:'100%',opacity:1}],450);
+      return;
+    }
+    if(activity==='teeth'){
+      const path='M '+x+' '+y+' Q '+x+' '+(peak+20)+' '+(innerWidth/2)+' '+Math.max(home.height*.7,innerHeight*.36);
+      await move(path,[{offsetDistance:'0%',scale:'1'},{offset:.55,offsetDistance:'100%',scale:'1.85',opacity:1},{offset:.82,offsetDistance:'100%',scale:'1.95',opacity:1},{offsetDistance:'100%',scale:'1.95',opacity:0}],680);
+      return;
+    }
     if(activity==='dive'){
       const bottom=Math.min(y+120,Math.max(y+12,innerHeight-home.height*.8));
       const side=Math.min(x+home.width*.65,innerWidth-home.width*.6);
@@ -175,8 +209,8 @@ async function swoop(){
       return;
     }
     if(activity==='arc'){
-      const arc='M '+x+' '+y+' Q '+x+' '+(peak-45)+' '+far+' '+peak;
-      await move(arc,[{offsetDistance:'0%',opacity:1},{offset:.75,offsetDistance:'78%',opacity:1},{offsetDistance:'100%',opacity:0}],480);
+      const arc='M '+x+' '+y+' C '+(x+30)+' '+(y-85)+' '+(innerWidth*.65)+' '+(y*.65)+' '+(innerWidth-home.width*.45)+' '+Math.max(18,home.height*.25);
+      await move(arc,[{offsetDistance:'0%',opacity:1},{offset:.75,offsetDistance:'78%',opacity:1},{offsetDistance:'100%',opacity:0}],340);
       return;
     }
     await move(approach,[{offsetDistance:'0%'},{offsetDistance:'100%'}],260);
@@ -194,7 +228,7 @@ async function swoop(){
 }
 if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path("M 0 0 L 2 2")')){
   let timer;
-  function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(async()=>{try{await swoop();}finally{schedule();}},18000+Math.random()*12000);}
+  function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(async()=>{try{await swoop();}finally{schedule();}},previousActivity?4200+Math.random()*3800:900);}
   document.addEventListener('visibilitychange',()=>{land();schedule();});
   window.addEventListener('pagehide',()=>{clearTimeout(timer);land();});
   window.addEventListener('pageshow',schedule);
