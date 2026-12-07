@@ -166,7 +166,7 @@ async function swoop(){
   const far=Math.min(innerWidth-12,edge.right+home.width*.35);
   const approach='M '+x+' '+y+' Q '+(bx-25)+' '+(by-30)+' '+bx+' '+by;
   const escape='M '+bx+' '+by+' C '+(bx-55)+' '+peak+' '+(far-55)+' '+(peak-30)+' '+far+' '+peak;
-  const activities=['arc','rise','teeth','dive'];
+  const activities=['arc','middleSweep','lowerSweep','rise','teeth','dive'];
   if(!choices.hidden)activities.push('bite');
   if(card.classList.contains('has-reading'))activities.push('peek');
   const candidates=activities.filter(activity=>activity!==previousActivity);
@@ -175,7 +175,8 @@ async function swoop(){
   ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
   flightLayer.append(ghost);
   flightLayer.showPopover();
-  const move=(path,frames,duration,endDelay=240)=>{
+  const returnDelay=1400+Math.random()*600;
+  const move=(path,frames,duration,endDelay=returnDelay)=>{
     flightLayer.style.offsetPath='path("'+path+'")';
     flight=flightLayer.animate(frames,{duration,endDelay,fill:'forwards',easing:'ease-in-out'});
     return flight.finished;
@@ -193,7 +194,7 @@ async function swoop(){
         {offset:.22,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
         {offset:.73,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
         {opacity:0,transform:'translateY(18%)',clipPath:'inset(35% 0 65% 0)'}
-      ],{duration:760,endDelay:240,fill:'forwards'});
+      ],{duration:760,endDelay:returnDelay,fill:'forwards'});
       await flight.finished;
       return;
     }
@@ -216,6 +217,14 @@ async function swoop(){
       await move(down,[{offsetDistance:'0%',scale:'1',opacity:1},{offset:.72,offsetDistance:'90%',scale:'1.5',opacity:1},{offsetDistance:'100%',scale:'1.55',opacity:0}],440);
       return;
     }
+    if(activity==='middleSweep'||activity==='lowerSweep'){
+      const lower=activity==='lowerSweep';
+      const curve=lower?[.24,.95,.76,.62,.94,.86]:[.36,.24,.58,.78,.96,.5];
+      const [cx,cy,dx,dy,ex,ey]=curve.map((fraction,i)=>fraction*(i%2?innerHeight:innerWidth));
+      const path='M '+x+' '+y+' C '+cx+' '+cy+' '+dx+' '+dy+' '+ex+' '+ey;
+      await move(path,[{offsetDistance:'0%',opacity:1},{offset:.82,offsetDistance:'85%',opacity:1},{offsetDistance:'100%',opacity:0}],lower?490:420);
+      return;
+    }
     if(activity==='arc'){
       const arc='M '+x+' '+y+' C '+(x+30)+' '+(y-85)+' '+(innerWidth*.65)+' '+(y*.65)+' '+(innerWidth-home.width*.45)+' '+Math.max(18,home.height*.25);
       await move(arc,[{offsetDistance:'0%',opacity:1},{offset:.75,offsetDistance:'78%',opacity:1},{offsetDistance:'100%',opacity:0}],340);
@@ -230,7 +239,11 @@ async function swoop(){
     await move(escape,[{offsetDistance:'0%',opacity:1},{offset:.65,offsetDistance:'75%',opacity:1,scale:'1.2'},{offsetDistance:'100%',opacity:0,scale:'.75'}],520);
 
   } catch(error){if(error.name!=='AbortError')throw error;}
-  finally {land();}
+  finally {
+    const returning=ghost.parentNode===flightLayer;
+    land();
+    if(returning&&!document.hidden&&!reducedMotion.matches)ghost.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'});
+  }
 }
 if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path("M 0 0 L 2 2")')){
   let timer;
