@@ -1,4 +1,5 @@
 import { journalRows, ashisRows, flowKey } from './popup-search.mjs';
+import { readingPage } from './reading-catalog.mjs';
 import { readdir, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { join, relative, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -135,6 +136,7 @@ if (process.argv.includes('--sitemap-only')) {
   await writeFile(join(root, 'sitemap.xml'), xml);
   await writeFile(join(root, 'robots.txt'), robots);
 } else {
+  const readingRows=[];
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   for (const f of files) {
@@ -149,8 +151,10 @@ if (process.argv.includes('--sitemap-only')) {
         const lab = nav.match(anchor('giga-open-lab'))?.[0] || '<a href="/giga-open-lab/">Giga Open Lab</a>';
         return nav.replace(anchor('giga-flow'), '').replace(anchor('giga-open-lab'), '').replace(translation, translation + '\n' + lab + '\n' + flow);
       });
-      const alreadyTagged = html.includes(measurementId);
-      await writeFile(dest, alreadyTagged ? html : html.replace(/<\/head\s*>/i, end => analyticsTag + '\n' + end));
+      const literary = pagePaths.includes(f) ? await readingPage(html,f,route(f),root) : {html,rows:[]};
+      readingRows.push(...literary.rows);
+      const alreadyTagged = literary.html.includes(measurementId);
+      await writeFile(dest, alreadyTagged ? literary.html : literary.html.replace(/<\/head\s*>/i, end => analyticsTag + '\n' + end));
     } else {
       await copyFile(join(root, f), dest);
     }
@@ -165,7 +169,7 @@ if (process.argv.includes('--sitemap-only')) {
         if(['poetry','text','essays'].includes(e.category)){
           const id=flowKey(e);
           if(!/^[a-zA-Z0-9_-]+$/.test(id)||keys.has(id))throw Error('Invalid or duplicate Giga Flow popup ID: '+id);
-          keys.add(id);flowPopupRows.push({...row,url:row.url+'#giga-poem='+id,author:e.author,kind:'popup'});
+          keys.add(id);flowPopupRows.push({...row,url:row.url+'#giga-poem='+id,author:e.author,kind:'popup',literaryType:e.category==='poetry'?'poem':'writing'});
         }else labIndex.push(row);
       }}
   } catch(e){throw new Error('Lab Flow extraction failed: '+e.message);}
@@ -175,6 +179,11 @@ if (process.argv.includes('--sitemap-only')) {
     ...journalRows(await readFile(join(root,'pab-giga/script.js'),'utf8'),'/pab-giga/','PAB GIGA'),
     ...ashisRows(await readFile(join(root,'the-works-of-ashis-saha/script.js'),'utf8'))
   ];
+  readingRows.push(...popupRows.map(r=>({...r,kind:r.literaryType||(/চিঠি/.test(r.description)?'writing':'poem')})));
+  const readingCatalog=Object.fromEntries(readingRows.map(r=>[r.url,{title:r.title,author:r.author||'',text:r.text,kind:r.kind}]));
+  if(Object.keys(readingCatalog).length!==readingRows.length)throw Error('Duplicate reading catalog source');
+  await writeFile(join(out,'reading-catalog.json'),JSON.stringify(readingCatalog));
+  console.log('Registered '+readingRows.length+' literary reading selections.');
   searchIndex.push(...popupRows);
   labIndex.push(...popupRows);
   console.log('Indexed '+popupRows.length+' popup literary entries for search and Giga Vut.');
