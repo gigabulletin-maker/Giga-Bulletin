@@ -42,14 +42,15 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 #lab .reading-choices { display: grid; gap: 12px; }
 #lab .reading-choices[hidden] { display: none; }
 #lab .reading-translation {
-  --accent: #9ce4da; --tint: #273d3e;
+  --accent: #9ce4da; --tint: #215854;
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
   padding: 16px; border: 1px solid transparent; border-radius: 16px 5px 16px 5px;
-  background: radial-gradient(ellipse at top left,var(--tint),transparent 75%) padding-box,
+  background: radial-gradient(ellipse at 84% -125%,transparent 0 57%,#b89ad424 57.5% 63%,transparent 63.5%) padding-box,
+    radial-gradient(ellipse at 4% 110%,var(--tint),transparent 74%) padding-box,
     linear-gradient(#24232c,#24232c) padding-box,
     linear-gradient(120deg,var(--accent),#484351 42%,#78608b) border-box;
 }
-#lab .reading-translation:last-child { --accent: #f4b4c1; --tint: #472e40; }
+#lab .reading-translation:last-child { --accent: #f4b4c1; --tint: #623549; }
 #lab .reading-translation-label {
   display: inline-grid; gap: 5px; color: white;
   font: 700 1.15rem/1.25 "DM Sans",system-ui,sans-serif; letter-spacing: -.025em;
@@ -68,6 +69,18 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 }
 #lab .reading-languages button:is(:hover,:focus-visible) { background: var(--tint); outline: 2px solid var(--accent); outline-offset: 2px; }
 #lab #room .chat-text { color: #efe7f2; line-height: 1.9; }
+#lab #room .ai-row .chat-card.has-reading {
+  color-scheme: light; color: #261d31; border-color: #c1a8d5;
+  background: linear-gradient(125deg,#f5edfc,#e5d5f2);
+}
+#lab #room .has-reading .chat-text { color: #261d31; }
+#lab #room .has-reading strong { color: #634c75; }
+#lab #room .reading-work-title {
+  color: #382043; margin: .3em 0 .75em; padding-bottom: .42em;
+  border-bottom: 1px solid #bfa5cd;
+  font: 700 clamp(1.35rem,3vw,2rem)/1.45 "Noto Serif Bengali",Georgia,serif;
+  overflow-wrap: anywhere;
+}
 #lab .chat-text[lang=en] { font-family: Georgia,serif; }
 #lab [lang=hi] { font-family: "Noto Serif Devanagari","Nirmala UI",Mangal,serif; }
 #lab .chat-row.ai-row { container-type: inline-size; }
@@ -188,10 +201,26 @@ if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path
   reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)land();});
   schedule();
 }
-function reset(){label.textContent=messages.bn.name;label.lang='bn';controller?.abort();controller=null;result.textContent='';result.hidden=true;result.removeAttribute('lang');choices.hidden=false;ghost.classList.remove('thinking')}
+function showReading(data){
+ const body=data.reply.trim();
+ const title=typeof data.title==='string'?data.title.trim():'';
+ card.classList.add('has-reading');
+ result.replaceChildren();
+ if(title){
+  const heading=document.createElement('h2');
+  heading.className='reading-work-title';
+  heading.lang=/[\u0980-\u09ff]/u.test(title)?'bn':'';
+  heading.textContent=title;
+  result.append(heading);
+ }
+ const lines=body.split(/\r?\n/);
+ if(lines[0].trim()===title)lines.shift();
+ result.append(document.createTextNode(lines.join('\n').trimStart()));
+}
+function reset(){card.classList.remove('has-reading');label.textContent=messages.bn.name;label.lang='bn';controller?.abort();controller=null;result.textContent='';result.hidden=true;result.removeAttribute('lang');choices.hidden=false;ghost.classList.remove('thinking')}
 async function request(mode){
  if(controller||(explanationOnly&&['translate','translate-hi'].includes(mode)))return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),130000);
- try{const r=await fetch('/api/reading-lab/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,mode}),cache:'no-store',signal:c.signal});const data=await r.json();if(!r.ok||typeof data.reply!=='string'||!data.reply.trim())throw Error('Unavailable');if(controller!==c)return;result.lang=lang;result.textContent=data.reply}
+ try{const r=await fetch('/api/reading-lab/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,mode}),cache:'no-store',signal:c.signal});const data=await r.json();if(!r.ok||typeof data.reply!=='string'||!data.reply.trim())throw Error('Unavailable');if(controller!==c)return;result.lang=lang;showReading(data)}
  catch(e){if(controller!==c)return;reset();result.hidden=false;result.lang=lang;result.textContent=lang==='hi'?'उत्तर उपलब्ध नहीं है। कृपया फिर से प्रयास करें।':lang==='en'?'The reading is temporarily unavailable. Please try again.':'এই মুহূর্তে পাঠটি পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।'}
  finally{clearTimeout(timeout);if(controller===c){controller=null;ghost.classList.remove('thinking')}}
 }
