@@ -550,3 +550,7 @@ body:has(#gigaNavigation) .bar{top:var(--giga-nav-height,62px)}
 #lb{z-index:10020}
 #film-modal{z-index:10030}
 #pop{z-index:10040}
+
+/* The image-viewer close control is moved directly into body by script.js.
+   Keep it above the viewer, including during zoom, but below other dialogs. */
+body.giga-image-open > #lbx.x.brg{z-index:10021!important}
