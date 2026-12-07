@@ -195,7 +195,7 @@ module.exports=async function(req,res){
   else{source=await registeredSource(body.source);if(!source)return res.status(404).json({error:'Writing not found.'});poem=source.text;}
  }catch{return res.status(503).json({error:'Writing unavailable.'})}
  const cacheKey=createHash('sha256').update(JSON.stringify([body.source,body.mode,source.title,source.author,poem])).digest('hex');
- if(readings.has(cacheKey))return res.status(200).json({reply:readings.get(cacheKey)});
+ if(readings.has(cacheKey))return res.status(200).json({reply:readings.get(cacheKey),title:source.title});
  if(!allowed(ip)){res.setHeader('Retry-After','60');return res.status(429).json({error:'Please wait a minute.'});}
  const translation=body.mode==='translate'||body.mode==='translate-hi';
  const instruction=!special?generalInstruction(body.mode,source):body.mode==='translate-hi'?
@@ -247,7 +247,7 @@ module.exports=async function(req,res){
     try {
      const fixed=await repairHindi(output,reference,body.mode,model,key,deadline);
      if(fixed&&validLanguage(fixed,body.mode,reference,hasBengaliOriginal)){
-      remember(cacheKey,fixed);return res.status(200).json({reply:fixed});
+      remember(cacheKey,fixed);return res.status(200).json({reply:fixed,title:source.title});
      }
     }catch{ /* The complete regeneration path below is still available. */ }
    }
@@ -270,7 +270,7 @@ module.exports=async function(req,res){
     continue;
    }
    remember(cacheKey,output);
-   return res.status(200).json({reply:output});
+   return res.status(200).json({reply:output,title:source.title});
   }catch(error){console.warn('Reading upstream attempt failed',{mode:body.mode,model,type:error?.name||'Error'});continue}
  }
  return res.status(503).json({error:'Complete response unavailable. Please retry.'});
