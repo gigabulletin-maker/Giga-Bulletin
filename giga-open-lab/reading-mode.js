@@ -51,7 +51,8 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
     linear-gradient(120deg,var(--accent),#484351 42%,#78608b) border-box;
 }
 #lab .reading-translation:last-child { --accent: #f4b4c1; --tint: #623549; }
-#lab #room .ai-row .chat-card:has(.reading-choices:not([hidden])) {
+#lab #room .ai-row .chat-card:has(.reading-choices:not([hidden])),
+#lab #room .ai-row:has(.ghost-traveler.thinking) .chat-card:not(.has-reading) {
   background: radial-gradient(ellipse at 8% 0%,#b896f736,transparent 66%),
     linear-gradient(138deg,#443450df,#292232eb 65%,#493351e0);
   border-color: #b598d18c;
@@ -158,6 +159,8 @@ let flight=null;
 let bite=null;
 let expression=0;
 let previousActivity;
+let flightsRemaining=4+Math.floor(Math.random()*2);
+let groupRest=false;
 function land(){
   if(flight){flight.cancel();flight=null;}
   if(bite){bite.cancel();bite=null;}
@@ -179,11 +182,11 @@ async function swoop(){
   const far=Math.min(innerWidth-12,edge.right+home.width*.35);
   const approach='M '+x+' '+y+' Q '+(bx-25)+' '+(by-30)+' '+bx+' '+by;
   const escape='M '+bx+' '+by+' C '+(bx-55)+' '+peak+' '+(far-55)+' '+(peak-30)+' '+far+' '+peak;
-  const activities=['arc','middleSweep','lowerSweep','rise','teeth','dive'];
+  const activities=['arc','middleSweep','lowerSweep','rise','diagonal','teeth','dive'];
   if(!choices.hidden)activities.push('bite');
   if(card.classList.contains('has-reading'))activities.push('peek');
   const candidates=activities.filter(activity=>activity!==previousActivity);
-  const activity=previousActivity?candidates[Math.floor(Math.random()*candidates.length)]:'arc';
+  const activity=candidates[Math.floor(Math.random()*candidates.length)];
   previousActivity=activity;
   ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
   flightLayer.append(ghost);
@@ -211,8 +214,10 @@ async function swoop(){
       await flight.finished;
       return;
     }
-    if(activity==='rise'){
-      const path='M '+(innerWidth*.55)+' '+(innerHeight+home.height)+' Q '+(innerWidth*.4)+' '+(innerHeight*.55)+' '+(innerWidth+home.width*.55)+' '+peak;
+    if(activity==='rise'||activity==='diagonal'){
+      const path=activity==='rise'
+        ? 'M '+(innerWidth*.45)+' '+(innerHeight+home.height)+' Q '+(innerWidth*.65)+' '+(innerHeight*.48)+' '+(innerWidth*.48)+' '+(-home.height*.4)
+        : 'M '+(innerWidth+home.width*.4)+' '+(innerHeight*.92)+' Q '+(innerWidth*.48)+' '+(innerHeight*.64)+' '+(-home.width*.4)+' '+(innerHeight*.08);
       await move(path,[{offsetDistance:'0%',opacity:0},{offset:.18,offsetDistance:'20%',opacity:1},{offset:.8,offsetDistance:'83%',opacity:1},{offsetDistance:'100%',opacity:0}],450);
       return;
     }
@@ -253,6 +258,10 @@ async function swoop(){
 
   } catch(error){if(error.name!=='AbortError')throw error;}
   finally {
+    if(flight?.playState==='finished'&&!['peek','teeth'].includes(activity)&&--flightsRemaining===0){
+      groupRest=true;
+      flightsRemaining=4+Math.floor(Math.random()*2);
+    }
     const returning=ghost.parentNode===flightLayer;
     land();
     if(returning&&!document.hidden&&!reducedMotion.matches)ghost.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'});
@@ -260,11 +269,16 @@ async function swoop(){
 }
 if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path("M 0 0 L 2 2")')){
   let timer;
-  function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(async()=>{try{await swoop();}finally{schedule();}},previousActivity?4200+Math.random()*3800:900);}
+  function schedule(){
+    clearTimeout(timer);
+    if(document.hidden||reducedMotion.matches)return;
+    const delay=groupRest?12000:10000+Math.random()*2000;
+    timer=setTimeout(async()=>{groupRest=false;try{await swoop();}finally{schedule();}},delay);
+  }
   document.addEventListener('visibilitychange',()=>{land();schedule();});
   window.addEventListener('pagehide',()=>{clearTimeout(timer);land();});
   window.addEventListener('pageshow',schedule);
-  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)land();});
+  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)land();schedule();});
   schedule();
 }
 function showReading(data){
