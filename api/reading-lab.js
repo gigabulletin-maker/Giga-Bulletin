@@ -137,6 +137,30 @@ function remember(key,reply){
  if(readings.size>=128)readings.delete(readings.keys().next().value);
  readings.set(key,reply);
 }
+// Repair isolated script slips in context without regenerating an otherwise complete reading.
+async function repairHindi(draft, reference, mode, model, key, deadline){
+ const spans=[];
+ for(const match of draft.matchAll(/“[^”]+”|‘[^’]+’|"[^"\n]+"|[\p{L}\p{M}\u200c\u200d]+/gu)){
+  const fragment=match[0];
+  if(mode==='analyze-hi'&&hasExactQuote(reference,fragment.slice(1,-1))&&/^["“‘]/u.test(fragment))continue;
+  if(!/[\p{Script=Bengali}\p{Script=Latin}]/u.test(fragment))continue;
+  spans.push({start:match.index,end:match.index+fragment.length,fragment});
+ }
+ if(!spans.length||spans.length>32||deadline-Date.now()<4000)return null;
+ const items=spans.map(({start,end,fragment})=>({fragment,context:draft.slice(Math.max(0,start-55),end+55)}));
+ const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+  method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+  signal:AbortSignal.timeout(Math.min(18000,deadline-Date.now())),
+  body:JSON.stringify({systemInstruction:{parts:[{text:'You are a Hindi copy editor. Each item contains quoted reference data. Return a JSON array of Hindi strings in input order, one replacement per fragment. Translate only the fragment using its context. Use standard Hindi in Devanagari only, transliterating proper names. Preserve meaning; never return the context or comments.'}]},contents:[{parts:[{text:JSON.stringify(items)}]}],generationConfig:{responseMimeType:'application/json',temperature:0.1}})
+ });
+ if(!response.ok)return null;
+ const candidate=(await response.json()).candidates?.[0];
+ if(candidate?.finishReason!=='STOP')return null;
+ const fixes=JSON.parse(candidate.content.parts.filter(p=>!p.thought).map(p=>p.text).join(''));
+ if(!Array.isArray(fixes)||fixes.length!==spans.length||fixes.some(x=>typeof x!=='string'||!onlyScript(x,'hi')||x.length>500))return null;
+ for(let i=spans.length-1;i>=0;i--)draft=draft.slice(0,spans[i].start)+fixes[i].trim()+draft.slice(spans[i].end);
+ return draft;
+}
 const limits=new Map();
 function allowed(ip){const now=Date.now();for(const [k,v] of limits)if(v.until<=now)limits.delete(k);if(limits.size>=10000&&!limits.has(ip))return false;let b=limits.get(ip);if(!b){b={until:now+60000,count:0};limits.set(ip,b)}return ++b.count<=8}
 function extract(html,source){
@@ -210,6 +234,14 @@ module.exports=async function(req,res){
    const output=special&&translation?localizedTranslation(raw,source,body.mode==='translate-hi'):bank.length?insertSourceQuotes(raw,bank):raw;
    const check=bank.length?replaceSourceQuotes(raw,bank,true):output;
    const problem=languageProblem(check,body.mode,reference,hasBengaliOriginal);
+   if(lang==='hi'&&problem==='foreign-script'&&output){
+    try {
+     const fixed=await repairHindi(output,reference,body.mode,model,key,deadline);
+     if(fixed&&validLanguage(fixed,body.mode,reference,hasBengaliOriginal)){
+      remember(cacheKey,fixed);return res.status(200).json({reply:fixed});
+     }
+    }catch{ /* The complete regeneration path below is still available. */ }
+   }
    if(!output||problem){
     console.warn('Reading response failed language validation',{mode:body.mode,model,retry:languageRetry,reason:problem||'invalid-output',foreign:[...new Set(Array.from(check||'').filter(ch=>wordChar.test(ch)&&!/[0-9]/.test(ch)&&!expectedScripts[languageOf(body.mode)].test(ch)))].slice(0,16).map(ch=>'U+'+ch.codePointAt(0).toString(16))});
     // Regenerate once from the original source, never display an invalid or mixed-language answer.
