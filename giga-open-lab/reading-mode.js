@@ -10,8 +10,8 @@ const card=document.createElement('div');card.className='chat-card';const label=
 const choices=document.createElement('div');choices.className='reading-choices';
 const result=document.createElement('div');result.className='chat-text';result.hidden=true;
 document.body.classList.add('literary-reading');
-lab.querySelector('.lab-heading-copy h1').textContent='গিগা পাঠঘর';
-lab.querySelector('.lab-heading-copy p').textContent='গিগা ওপেন ল্যাব';
+lab.querySelector('.lab-heading-copy h1').textContent='গিগা ওপেন ল্যাব';
+lab.querySelector('.lab-heading-copy p').textContent='গিগা ভূত চেম্বার';
 const fonts=document.createElement('link');
 fonts.rel='stylesheet';
 fonts.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+Devanagari:wght@600&display=swap';
@@ -121,6 +121,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let flight=null;
 let bite=null;
 let expression=0;
+let previousActivity;
 function land(){
   if(flight){flight.cancel();flight=null;}
   if(bite){bite.cancel();bite=null;}
@@ -138,6 +139,9 @@ async function swoop(){
   const far=Math.min(innerWidth-12,edge.right+home.width*.35);
   const approach='M '+x+' '+y+' Q '+(bx-25)+' '+(by-30)+' '+bx+' '+by;
   const escape='M '+bx+' '+by+' C '+(bx-55)+' '+peak+' '+(far-55)+' '+(peak-30)+' '+far+' '+peak;
+  const candidates=['bite','dive','arc'].filter(activity=>activity!==previousActivity);
+  const activity=candidates[Math.floor(Math.random()*candidates.length)];
+  previousActivity=activity;
   ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
   flightLayer.append(ghost);
   flightLayer.showPopover();
@@ -147,6 +151,21 @@ async function swoop(){
     return flight.finished;
   };
   try {
+    if(activity==='dive'){
+      const bottom=Math.min(y+120,Math.max(y+12,innerHeight-home.height*.8));
+      const side=Math.min(x+home.width*.65,innerWidth-home.width*.6);
+      const down='M '+x+' '+y+' Q '+x+' '+bottom+' '+side+' '+bottom;
+      await move(down,[{offsetDistance:'0%',scale:'1',opacity:1},{offset:.72,offsetDistance:'90%',scale:'1.5',opacity:1},{offsetDistance:'100%',scale:'1.55',opacity:0}],440);
+      flight.cancel();
+      const back='M '+side+' '+bottom+' Q '+(side+18)+' '+y+' '+x+' '+y;
+      await move(back,[{offsetDistance:'0%',opacity:0},{offset:.25,offsetDistance:'16%',opacity:1},{offsetDistance:'100%',opacity:1}],210);
+      return;
+    }
+    if(activity==='arc'){
+      const arc='M '+x+' '+y+' Q '+x+' '+(peak-45)+' '+far+' '+peak;
+      await move(arc,[{offsetDistance:'0%',opacity:1},{offset:.75,offsetDistance:'78%',opacity:1},{offsetDistance:'100%',opacity:0}],480);
+      return;
+    }
     await move(approach,[{offsetDistance:'0%'},{offsetDistance:'100%'}],260);
     const jaws=ghost.querySelector('.vut-fangs');
     bite=jaws.animate([{transform:'scaleY(.35)'},{transform:'scaleY(1.25)'},{transform:'scaleY(.4)'}],{duration:180,iterations:2});
@@ -162,7 +181,7 @@ async function swoop(){
 }
 if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path("M 0 0 L 2 2")')){
   let timer;
-  function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(async()=>{try{await swoop();}finally{schedule();}},6000);}
+  function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(async()=>{try{await swoop();}finally{schedule();}},18000+Math.random()*12000);}
   document.addEventListener('visibilitychange',()=>{land();schedule();});
   window.addEventListener('pagehide',()=>{clearTimeout(timer);land();});
   window.addEventListener('pageshow',schedule);
