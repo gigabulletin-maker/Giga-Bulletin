@@ -134,11 +134,13 @@ const messages={
  bn:{name:'গিগা ভূত',loading:'গিগা ভূত পড়ছে…'}
 };
 let controller=null;
+const englishSourcePages=new Set(['/the-works-of-ashis-saha/down-by-ashis-saha/']);
+const englishSource=englishSourcePages.has(source?.split('#')[0]);
 const explanationOnly=source?.startsWith('/giga-translation/')===true;
 const translationBlock=document.createElement('div');translationBlock.className='reading-translation';
 const translationLabel=document.createElement('span');translationLabel.className='reading-translation-label';translationLabel.textContent='Translate in';
 const languages=document.createElement('div');languages.className='reading-languages';
-for(const [mode,caption,lang] of [['translate','English','en'],['translate-hi','हिन्दी','hi']]){
+for(const [mode,caption,lang] of [englishSource?['translate-bn','বাংলা','bn']:['translate','English','en'],['translate-hi','हिन्दी','hi']]){
  const b=document.createElement('button');b.type='button';b.textContent=caption;b.lang=lang;b.title=notice;b.setAttribute('aria-label','Translate in '+caption);b.addEventListener('click',()=>request(mode));languages.append(b);
 }
 translationBlock.append(translationLabel,languages);if(!explanationOnly)choices.append(translationBlock);
@@ -287,7 +289,7 @@ async function fetchReading(mode,signal,lang){
  }
 }
 async function request(mode){
- if(controller||(explanationOnly&&['translate','translate-hi'].includes(mode)))return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),300000);
+ if(controller||(explanationOnly&&['translate','translate-hi','translate-bn'].includes(mode)))return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),300000);
  try{const data=await fetchReading(mode,c.signal,lang);if(controller!==c)return;result.lang=lang;showReading(data)}
  catch(e){if(controller!==c)return;reset();result.hidden=false;result.lang=lang;result.textContent=lang==='hi'?'उत्तर उपलब्ध नहीं है। कृपया फिर से प्रयास करें।':lang==='en'?'The reading is temporarily unavailable. Please try again.':'এই মুহূর্তে পাঠটি পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।'}
  finally{clearTimeout(timeout);if(controller===c){controller=null;ghost.classList.remove('thinking')}}
