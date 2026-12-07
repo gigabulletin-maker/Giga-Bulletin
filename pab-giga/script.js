@@ -501,13 +501,14 @@ document.getElementById('pk').textContent=it.c;
 document.getElementById('pt').textContent=M?it.a:(it.t===it.c?'':it.t);
 const pa=document.getElementById('pa');pa.textContent=M?'':it.a;pa.classList.toggle('au',!M&&it.a==='জয়ন্ত দাস');
 pb.textContent='';segs=[];
+const firstTitle=it.p?it.p[0][0]:it.t;workLinks.show(workKey(it.a,firstTitle));
 (M?it.p:[[null,it.x]]).forEach((q,i)=>{if(i){const s=document.createElement('div');s.className='sep';s.innerHTML=SEP[(i-1)%SEP.length];pb.appendChild(s)}
-let h=null;if(q[0]){h=document.createElement('h4');h.className='pt2';pb.appendChild(h)}
+let h=null;if(q[0]){h=document.createElement('h4');h.className='pt2';h.dataset.gigaWork=workKey(it.a,q[0]);pb.appendChild(h)}
 chunks(q[1]).forEach((c,j)=>{const pre=document.createElement('pre');if(c[0])pre.className='nm';pb.appendChild(pre);segs.push([j?null:h,j?null:q[0],pre,c[1]])})});
 const k=++tk;
 (async()=>{for(const[h,t,pre,x]of segs){if(k!==tk)return;if(h)await tp(h,t,k,1,22);await tp(pre,x,k,3,6)}})()}
 pb.onclick=()=>{tk++;segs.forEach(([h,t,pre,x])=>{if(h){h.textContent=t;h.classList.remove('cur')}pre.textContent=x;pre.classList.remove('cur')})};
-const cl=()=>{tk++;ov.classList.remove('on');document.body.classList.remove('modal')};
+const cl=(writeUrl=true)=>{if(writeUrl!==false)workLinks.close();tk++;ov.classList.remove('on');document.body.classList.remove('modal')};
 document.getElementById('px').onclick=cl;ov.onclick=e=>{if(e.target===ov)cl()};
 /* painting viewer */
 const lb=document.getElementById('lb'),trk=document.getElementById('trk'),vw=document.getElementById('vw'),dots=document.getElementById('dots');
@@ -626,9 +627,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cp.style.display===
 function syncPabNavBottom(){document.documentElement.style.setProperty('--pab-nav-bottom',Math.max(0,document.getElementById('gigaNavigation').getBoundingClientRect().bottom)+'px')}
 addEventListener('resize',syncPabNavBottom);addEventListener('scroll',syncPabNavBottom,{passive:true});syncPabNavBottom();
 
-// Search deep links reuse the existing popup and its original animation.
-(function(){
- function key(a,t){let h=2166136261;const s=JSON.stringify([a,t]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16);}
- function openWork(){const m=location.hash.match(/^#giga-work=([a-f0-9]+)$/);if(!m)return;const item=items.find(it=>typeof it.x==='string'&&!/^(?:https?:|\/(?!\/))/.test(it.x)&&key(it.a,it.t)===m[1]);if(!item)return;pop({...item,c:item.c});}
- addEventListener('hashchange',openWork);openWork();
-})();
+// Both card opens and shared URLs use the same permanent work keys.
+function workKey(a,t){let h=2166136261;const s=JSON.stringify([a,t]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16);}
+const workLinks=GigaPopupLinks('giga-work',id=>{
+ const item=id&&items.find(it=>typeof it.x==='string'&&!/^(?:https?:|\/(?!\/))/.test(it.x)&&workKey(it.a,it.t)===id);
+ if(item)pop({...item,c:item.c});
+ else if(ov.classList.contains('on'))cl(false);
+});
+const workScroller=document.querySelector('.pbody');
+workScroller.addEventListener('scroll',()=>{
+ if(!ov.classList.contains('on'))return;
+ const headings=[...pb.querySelectorAll('[data-giga-work]')];if(!headings.length)return;
+ const edge=workScroller.getBoundingClientRect().top+Math.min(80,workScroller.clientHeight*.24);
+ let selected=headings[0];
+ for(const h of headings){if(h.textContent.trim()&&h.getBoundingClientRect().top<=edge)selected=h;}
+ workLinks.show(selected.dataset.gigaWork);
+},{passive:true});
+workLinks.start();

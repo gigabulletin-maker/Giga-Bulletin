@@ -14,4 +14,10 @@ function ashisRows(source){
  const collections=[['street','poems'],['rehab','rehab'],['chew','chew']],rows=[],author='আশীষ সাহা';
  for(const [key,name] of collections){const titleMatch=source.match(new RegExp('\\b'+key+'\\s*:\\s*\\{\\s*t\\s*:\\s*('+literal+')'));if(!titleMatch)throw Error('Missing collection '+key);const title=decode(titleMatch[1]);const poems=parseList(arrayBody(source,name),new RegExp('('+literal+')','y')).map(m=>decode(m[1]));const numbersMatch=source.match(new RegExp('\\b'+key+'\\s*:\\s*\\{[^\\n]*?\\bn\\s*:\\s*\\[([^\\]]*)\\]'));const numbers=numbersMatch?parseList(numbersMatch[1],new RegExp('('+literal+')','y')).map(m=>decode(m[1])):null;if(numbers&&numbers.length!==poems.length)throw Error('Poem numbering mismatch: '+key);const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);poems.forEach((text,i)=>{const number=numbers?numbers[i]:bn(i+1);rows.push({url:'/the-works-of-ashis-saha/#giga-poem='+key+'-'+(i+1),title:title+' — কবিতা '+number+' — '+author,description:author+' · Ashis Saha · '+title,headings:author+' Ashis Saha '+title+' '+number,author,kind:'popup',text});});}return rows;
 }
-export {journalRows,ashisRows,workKey};
+function flowKey(e){
+ if(e.id)return e.id;
+ const s=JSON.stringify([e.category,e.author,e.title,e.content,e.imageId,e.beforeImage,e.afterImage]);
+ let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619);g=Math.imul(g,33)^s.charCodeAt(i)}
+ return 'flow-'+(h>>>0).toString(16)+'-'+(g>>>0).toString(16);
+}
+export {journalRows,ashisRows,workKey,flowKey};

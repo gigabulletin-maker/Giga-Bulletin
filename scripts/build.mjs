@@ -1,4 +1,4 @@
-import { journalRows, ashisRows } from './popup-search.mjs';
+import { journalRows, ashisRows, flowKey } from './popup-search.mjs';
 import { readdir, mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { join, relative, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -155,13 +155,22 @@ if (process.argv.includes('--sitemap-only')) {
       await copyFile(join(root, f), dest);
     }
   }
+  const flowPopupRows=[];
   try {
     const flow = await readFile(join(root,'giga-flow/Script/script.js'),'utf8');
     const start=flow.indexOf('const GIGA_INPUT = '), from=flow.indexOf('{',start);
     if(start>=0&&from>=0){let depth=0,quoted=false,escape=false,end=from;for(;end<flow.length;end++){const c=flow[end];if(quoted){if(escape)escape=false;else if(c==='\\')escape=true;else if(c==='"')quoted=false;}else if(c==='"')quoted=true;else if(c==='{')depth++;else if(c==='}'&&--depth===0){end++;break;}}
-      const data=JSON.parse(flow.slice(from,end));for(const e of data.entries||[]){const title=[e.title,e.author].filter(Boolean).join(' — ');labIndex.push({url:'/giga-flow/',title,description:e.category,headings:e.author||'',text:[e.content,e.beforeImage,e.afterImage].filter(v=>typeof v==='string').join('\n')});}}
-  } catch(e){console.warn('Lab Flow extraction unavailable:',e.message);}
+      const data=JSON.parse(flow.slice(from,end)),keys=new Set();for(const e of data.entries||[]){
+        const title=[e.title,e.author].filter(Boolean).join(' — '),row={url:'/giga-flow/',title,description:e.category,headings:e.author||'',text:[e.content,e.beforeImage,e.afterImage].filter(v=>typeof v==='string').join('\n')};
+        if(['poetry','text','essays'].includes(e.category)){
+          const id=flowKey(e);
+          if(!/^[a-zA-Z0-9_-]+$/.test(id)||keys.has(id))throw Error('Invalid or duplicate Giga Flow popup ID: '+id);
+          keys.add(id);flowPopupRows.push({...row,url:row.url+'#giga-poem='+id,author:e.author,kind:'popup'});
+        }else labIndex.push(row);
+      }}
+  } catch(e){throw new Error('Lab Flow extraction failed: '+e.message);}
   const popupRows = [
+    ...flowPopupRows,
     ...journalRows(await readFile(join(root,'ppn-giga/script.js'),'utf8'),'/ppn-giga/','PPN GIGA'),
     ...journalRows(await readFile(join(root,'pab-giga/script.js'),'utf8'),'/pab-giga/','PAB GIGA'),
     ...ashisRows(await readFile(join(root,'the-works-of-ashis-saha/script.js'),'utf8'))

@@ -6,6 +6,8 @@ function startGigaFlow(){
    GIGA INPUT — ADD OR EDIT ALL FUTURE ITEMS HERE ONLY
    One entry = one item. Keep entries comma-separated. All feed content of every category lives here.
    Common properties: category, title, author, isNew, quote, tags, customBanner, onCanvas.
+   For poetry/text/essays keep each id unique and unchanged, including when reordering or editing.
+   New entries without an id receive a content-derived link; assign a permanent id before publishing if possible.
    Category-specific properties: content, ids, media, embed, posterUrl, published, align, etc.
    Feed ordering is randomized by the existing feed logic; do not add content with push/unshift.
 
@@ -34,6 +36,7 @@ function startGigaFlow(){
 const GIGA_INPUT = {
   "entries": [
     {
+      "id": "flow-001",
       "category": "poetry",
       "title": "উইন্ডস্ক্রিনে ল্যাপ্টানো বৃষ্টির পূর্বাভাস",
       "author": "সোমরাজ বন্দ্যোপাধ্যায়",
@@ -46,6 +49,7 @@ const GIGA_INPUT = {
       "numberedPoetry": true
     },
     {
+      "id": "flow-002",
       "category": "poetry",
       "title": "উপজাতির প্রার্থনা-সঙ্গীত সিরিজের কবিতা",
       "author": "আশীষ সাহা",
@@ -65,6 +69,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
   {
+      "id": "flow-003",
       "category": "poetry",
       "title": "একা মানুষের কথা",
       "author": "রাণা রায়চৌধুরী",
@@ -85,6 +90,7 @@ const GIGA_INPUT = {
     },
 
  {
+      "id": "flow-004",
       "category": "poetry",
       "title": "মেয়েটির মুখ",
       "author": "রাণা রায়চৌধুরী",
@@ -106,6 +112,7 @@ const GIGA_INPUT = {
 
   
     {
+      "id": "flow-005",
       "category": "poetry",
       "title": "উপজাতির প্রার্থনা-সঙ্গীত সিরিজের কবিতা",
       "author": "আশীষ সাহা",
@@ -125,6 +132,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-006",
       "category": "poetry",
       "title": "ভ্যানিটাস",
       "author": "ইমতিয়াজ আহমেদ",
@@ -136,6 +144,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
 {
+  "id": "flow-007",
   "category": "text",
   "title": "ডিস্কোর্স ডাইরি",
   "author": "শুভদীপ সান্যাল",
@@ -147,6 +156,7 @@ const GIGA_INPUT = {
   "onCanvas": false
 },
     {
+      "id": "flow-008",
       "category": "poetry",
       "title": "চ্যাটবট পারসোনা",
       "author": "সব্যসাচী রায়",
@@ -167,6 +177,7 @@ const GIGA_INPUT = {
       "customBanner": null
     },
  {
+  "id": "flow-009",
   "category": "poetry",
   "title": "চিঠিপত্র",
   "author": "প্রত্যুষ ব্যানার্জি",
@@ -187,6 +198,7 @@ const GIGA_INPUT = {
   "customBanner": null
 },
 {
+  "id": "flow-010",
   "category": "poetry",
   "title": "চিঠিপত্র",
   "author": "প্রত্যুষ বন্দ্যোপাধ্যায়",
@@ -207,6 +219,7 @@ const GIGA_INPUT = {
   "customBanner": null
 },
     {
+      "id": "flow-011",
       "category": "poetry",
       "title": "ভেঙে পড়া লজিস্টিকসের কোরাস",
       "author": "সব্যসাচী রায়",
@@ -227,6 +240,7 @@ const GIGA_INPUT = {
       "customBanner": null
     },
     {
+      "id": "flow-012",
       "category": "poetry",
       "title": "সমুদ্র হাসছে... সমুদ্র কাঁদছে...",
       "author": "নজরুল ইসলাম দীপ্তি",
@@ -239,6 +253,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-013",
       "category": "poetry",
       "title": "পলাতক",
       "author": "নীল চক্রবর্তী",
@@ -251,6 +266,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-014",
       "category": "poetry",
       "title": "উপলব্ধি",
       "author": "নীল চক্রবর্তী",
@@ -263,6 +279,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-015",
       "category": "poetry",
       "title": "",
       "author": "শুভদীপ সান্যাল",
@@ -275,6 +292,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-016",
       "category": "poetry",
       "title": "",
       "author": "অগ্নিভ ভট্টাচার্য্য",
@@ -287,6 +305,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-017",
       "category": "poetry",
       "title": "",
       "author": "অগ্নিভ ভট্টাচার্য্য",
@@ -299,6 +318,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-018",
       "category": "poetry",
       "title": "",
       "author": "রৌনিক রায়",
@@ -311,6 +331,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-019",
       "category": "poetry",
       "title": "",
       "author": "শুভদীপ মৈত্র",
@@ -323,6 +344,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-020",
       "category": "poetry",
       "title": "",
       "author": "সুকল্প দত্ত",
@@ -335,6 +357,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-021",
       "category": "poetry",
       "title": "গৃহস্থালি",
       "author": "সৌম্য কর",
@@ -347,6 +370,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-022",
       "category": "poetry",
       "title": "",
       "author": "তাপস কুমার দে",
@@ -359,6 +383,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-023",
       "category": "poetry",
       "title": "",
       "author": "শুভদীপ সান্যাল",
@@ -371,6 +396,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-024",
       "category": "poetry",
       "title": "",
       "author": "অগ্নিভ ভট্টাচার্য্য",
@@ -383,6 +409,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-025",
       "category": "poetry",
       "title": "",
       "author": "শুভদীপ সান্যাল",
@@ -395,6 +422,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-026",
       "category": "poetry",
       "title": "",
       "author": "তাপস কুমার দে",
@@ -407,6 +435,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-027",
       "category": "poetry",
       "title": "মুখ",
       "author": "ইয়া সিন",
@@ -419,6 +448,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-028",
       "category": "poetry",
       "title": "",
       "author": "আমিনুল ইসলাম",
@@ -431,6 +461,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-029",
       "category": "poetry",
       "title": "",
       "author": "আমিনুল ইসলাম",
@@ -443,6 +474,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-030",
       "category": "poetry",
       "title": "",
       "author": "ঈপ্সিতা বিশ্বাস",
@@ -455,6 +487,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-031",
       "category": "poetry",
       "title": "",
       "author": "আফিয়া করিম",
@@ -467,6 +500,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-032",
       "category": "poetry",
       "title": "",
       "author": "ঈপ্সিতা বিশ্বাস",
@@ -479,6 +513,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-033",
       "category": "poetry",
       "title": "",
       "author": "নম্ফোদ্র দিলাওয়ার",
@@ -491,6 +526,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-034",
       "category": "poetry",
       "title": "রাত্রিকথা",
       "author": "প্রত্যুষ বন্দ্যোপাধ্যায়",
@@ -503,6 +539,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-035",
       "category": "poetry",
       "title": "",
       "author": "ফাল্গুনী তমসা",
@@ -515,6 +552,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-036",
       "category": "essays",
       "title": "জয়া বসাকের কবিতা অবচেতনের বিনির্মাণ ও অস্তিত্বের সংকেতমালা",
       "author": "তৈমুর খান",
@@ -529,6 +567,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-037",
       "category": "text",
       "title": "",
       "author": "আফিয়া করিম",
@@ -1143,6 +1182,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-038",
       "category": "poetry",
       "author": "সব্যসাচী ভট্টাচার্য্য",
       "content": "আমায় নিয়ে ইচ্ছে মতন খেলছো,\nকখনও ঠেলে দিচ্ছ যুদ্ধে আবার কখনও ভিড় বাসের চাকার তলায়, পকেট মেরে তুলে নিচ্ছে জীবন তৃষ্ণা।\n\nতোমার হাতের পুতুল হয়েই কেটে গেল জীবন,\nকখনও ডাস্টবিন-এ পড়ে আছি বাসি খাবারের সঙ্গে আবার আলু পটলের খোসার সঙ্গে।\n\nপটলের দানার মতন পাতের পাশে সরিয়ে দিয়েছ অবহেলায়, ফুঁ দিয়ে নিভিয়ে দিয়েছো জীবনবাতি, তবু রোজ হাওড়া যাই, স্টেশন চত্বরে দাঁড়াই, তোমার কথায় উর্দি পরা লোক এসে তুলে নিয়ে যায়...\nআমায় ফেলে দিয়ে আসে ধাপার মাঠে।",
@@ -1153,6 +1193,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
     {
+      "id": "flow-039",
       "category": "poetry",
       "author": "সব্যসাচী ভট্টাচার্য্য",
       "content": "ধাপার মাঠের মলাটে কয়েকটি ছোটগল্পের লাশ,\nসারমেয় আর জানোয়ারের মধ্যে বরাবরই রয়েছে বর্ণ বৈষম্য, আমরা সেটা উপভোগ করি।\n\nব্যর্থ ঈর্ষায় সিরাপ খেতে পারি বেশি ভাবলে,\nঅনেকদিনের জমা কফ না কমলেও \nপ্লট এবং সাব-প্লট গুলিয়ে যেতে বাধ্য।\n\nবোধের গায়ে আটকে দিতে পারি আলপিন,\nজং ধরা ঠোঁটে কেউ বলবে না ভালবাসি,\nযে যৌনতা ক্ষনিকের মুক্তির পথ বাতলে দেয়,\nতাকে অস্বীকার করে কোনও মহৎ কাজ করছেন না মশাইরা, বরং চূড়ান্ত হতাশার আরও কিছু সাদা দাগে ভরিয়ে দিচ্ছেন সামাজিক নোংরা দেওয়াল।",
@@ -1163,6 +1204,7 @@ const GIGA_INPUT = {
       "onCanvas": false
     },
 {
+  "id": "flow-040",
   "category": "poetry",
   "title": "",
   "author": "সব্যসাচী ভট্টাচার্য্য",
@@ -1174,6 +1216,7 @@ const GIGA_INPUT = {
   "onCanvas": false
 },
 {
+  "id": "flow-041",
   "category": "poetry",
   "title": "পৃথিবীর কবিতা",
   "author": "তন্ময় বসাক",
@@ -1186,6 +1229,7 @@ const GIGA_INPUT = {
   "numberedPoetry": true
 },
 {
+  "id": "flow-042",
   "category": "poetry",
   "title": "স্বভাব",
   "author": "তন্ময় বসাক",
@@ -1202,8 +1246,14 @@ const GIGA_INPUT = {
 
 /* GIGA_INPUT.entries is the sole editable source for every feed item.
    The arrays below are derived views for the existing renderer only; no content is added by push/unshift. */
+function flowKey(e){
+ if(e.id)return e.id;
+ const s=JSON.stringify([e.category,e.author,e.title,e.content,e.imageId,e.beforeImage,e.afterImage]);
+ let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619);g=Math.imul(g,33)^s.charCodeAt(i)}
+ return 'flow-'+(h>>>0).toString(16)+'-'+(g>>>0).toString(16);
+}
 const normalizeGigaEntry = entry => {
-  const d={...entry,poet:entry.author,title:entry.title||undefined,isNew:!!entry.isNew};
+  const d={...entry,popupId:flowKey(entry),poet:entry.author,title:entry.title||undefined,isNew:!!entry.isNew};
   const validTags=(entry.tags||[]).filter(t=>t&&t.label&&t.url);
   if(validTags.length){const tag=validTags[0];d.pub={t:tag.label,after:tag.detail||"",url:tag.url,banner:!!tag.banner,feedOnly:!!tag.feedOnly};d.extraTags=validTags.slice(1)}
   if(entry.customBanner&&entry.customBanner.label&&entry.customBanner.url){
@@ -1263,6 +1313,7 @@ const CANVAS="/giga-canvas/";
 const isLocalFeedLink = href => typeof href==="string" && href.startsWith("/") && !href.startsWith("//");
 
 const TEXT=[...data,...ESSAYS,...TEXTS],items=[...TEXT,...ARTS,...FILMS],NP=TEXT.length;
+const flowPoemIds=TEXT.map(d=>d.popupId);
 const stubs=["linear-gradient(180deg,#f3d6d3,#e9b5b0)","linear-gradient(180deg,#e6e6e6,#b9b9b9)","linear-gradient(180deg,#e9b5b0,#cf8f89)","linear-gradient(180deg,#d9d9d9,#a9a9a9)"];
 const PG=["linear-gradient(160deg,#ffffff,#ececec 60%,#d9d9d9)","linear-gradient(150deg,#fff3f1,#f3d6d3 55%,#ececec)","linear-gradient(170deg,#f6f6f6,#e9b5b0 140%)","linear-gradient(145deg,#ffffff,#f4e4e2 45%,#d6d6d6)","linear-gradient(165deg,#ececec,#fafafa 55%,#f3d6d3)"];
 const SG=["linear-gradient(135deg,#ffffff 0%,#f6dcd9 45%,#e9b5b0 100%)","linear-gradient(160deg,#fdfdfd 0%,#e4e4e4 50%,#c8c8c8 100%)","linear-gradient(120deg,#f9e9e7 0%,#e0e0e0 55%,#bcbcbc 100%)","linear-gradient(145deg,#ffffff 10%,#f3d6d3 60%,#d9b0ab 120%)","radial-gradient(circle at 15% 10%,#fff,#e6e6e6 55%,#cfcfcf)","linear-gradient(135deg,#ecc4c0 0%,#fafafa 50%,#d3d3d3 100%)"];
@@ -1593,9 +1644,10 @@ function loadTextArtwork(image,id){
  image.src=IMG(id,280);
 }
 
+function closePoem(writeUrl=true){if(writeUrl!==false)flowLinks.close();rd.classList.remove('on');clearTimeout(navT1);clearTimeout(navT2);resumeWork()}
 function openPoem(i){
-  cur=(i+NP)%NP;const d=TEXT[cur],isText=d.type==="text",es=d.type==="essay"||isText;rd.replaceChildren();
-  const x=mk("button","x brg");brg(x);x.setAttribute("aria-label","Close");x.onclick=()=>{rd.classList.remove("on");clearTimeout(navT1);clearTimeout(navT2);resumeWork()};
+  cur=(i+NP)%NP;flowLinks.show(flowPoemIds[cur]);const d=TEXT[cur],isText=d.type==="text",es=d.type==="essay"||isText;rd.replaceChildren();
+  const x=mk("button","x brg");brg(x);x.setAttribute("aria-label","Close");x.onclick=closePoem;
   const pp=mk("div","pp"),bk=mk("div","back"),w=mk("div","in");
   bk.style.clipPath=tear();w.style.clipPath=tear();
   w.append(mk("div","lab",isText?"টেক্সট":es?"কবিতা আলোচনা":"কবিতা"));
@@ -1779,7 +1831,7 @@ addEventListener("keydown",e=>{
     if(e.key==="ArrowRight"&&L.k<L.n-1){L.k++;upd(true)}
     if(e.key==="ArrowLeft"&&L.k>0){L.k--;upd(true)}
   }else if(rd.classList.contains("on")){
-    if(e.key==="Escape"){rd.classList.remove("on");clearTimeout(navT1);clearTimeout(navT2)}
+    if(e.key==="Escape")closePoem();
     if(e.key==="ArrowRight")openPoem(cur+1);
     if(e.key==="ArrowLeft")openPoem(cur-1);
   }
@@ -1796,6 +1848,13 @@ function hide(){pop.classList.remove('on');syncModalScroll();clearTimeout(timer)
 close.onclick=hide;pop.addEventListener('click',e=>{if(e.target===pop)hide()});
 document.addEventListener('keydown',e=>{if(!pop.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hide()}if(e.key==='Tab'){const link=pop.querySelector('a');if(e.shiftKey&&document.activeElement===close){e.preventDefault();link.focus()}else if(!e.shiftKey&&document.activeElement===link){e.preventDefault();close.focus()}}},true);
 })();
+
+const flowLinks=GigaPopupLinks('giga-poem',id=>{
+ const i=flowPoemIds.indexOf(id);
+ if(i>=0)openPoem(i);
+ else if(rd.classList.contains('on'))closePoem(false);
+});
+flowLinks.start();
 
 }
 let gigaStarted=false,gigaBootAttempts=0;

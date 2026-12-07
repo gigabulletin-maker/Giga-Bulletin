@@ -864,7 +864,7 @@ var pio='IntersectionObserver' in window?new IntersectionObserver(function(es){e
 function svgRun(on){if(!lq.pauseAnimations)return;if(!on){lq.pauseAnimations();return}if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var r=$('hero').getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)lq.unpauseAnimations()}
 function build(k){var S=sets[k],h=$('poems'),f=document.createDocumentFragment();
   $('pht').textContent=S.t;$('phs').textContent='';ov.setAttribute('aria-label',S.t);h.textContent='';
-  S.p.forEach(function(t,i){var d=document.createElement('div');d.className='pm';
+  S.p.forEach(function(t,i){var d=document.createElement('div');d.className='pm';d.dataset.gigaPoem=k+'-'+(i+1);
     var n=document.createElement('div');n.className='no';var b=document.createElement('b');b.textContent=S.n?S.n[i]:toBn(i+1);n.appendChild(b);
     var p=document.createElement('div');p.className='pt';
     t.replace(/[ \t]+\n/g,'\n').trim().split('\n').forEach(function(l,j,a){l=l.trim();if(!l){if(j&&a[j-1].trim()){var g=document.createElement('div');g.className='sp';p.appendChild(g)}return}var e=document.createElement('div');e.textContent=l;p.appendChild(e)});
@@ -873,12 +873,31 @@ function build(k){var S=sets[k],h=$('poems'),f=document.createDocumentFragment()
   if(S.e){e.className='end';var st=document.createElement('i');st.textContent='✦';e.appendChild(st);var bt=document.createElement('b');bt.textContent=S.e;e.appendChild(bt);var st2=document.createElement('i');st2.textContent='✦';st2.style.margin='0 0 0 6px';e.appendChild(st2)}
   else{e.className='end plain';e.textContent='✦'}
   f.appendChild(e);h.appendChild(f);cur=k;fitEnd();if(pio){pio.disconnect();[].forEach.call(h.querySelectorAll('.pm'),function(m){pio.observe(m)})}}
-function openPop(k,btn){lastOpener=btn;if(cur!==k)build(k);ov.classList.add('show');fitEnd();root.classList.add('lock');svgRun(false);sc.scrollTop=0;closer.classList.remove('scrolled');closer.focus({preventScroll:true})}
-function closePop(){ov.classList.remove('show');root.classList.remove('lock');closer.classList.remove('scrolled');svgRun(true);if(lastOpener)lastOpener.focus({preventScroll:true})}
+function openPop(k,btn,id){if(!id){poemScrollVersion++;ignorePoemScroll=false}poemLinks.show(id||k+'-1');lastOpener=btn;if(cur!==k)build(k);ov.classList.add('show');fitEnd();root.classList.add('lock');svgRun(false);sc.scrollTop=0;closer.classList.remove('scrolled');closer.focus({preventScroll:true})}
+function closePop(writeUrl=true){poemScrollVersion++;ignorePoemScroll=false;if(writeUrl!==false)poemLinks.close();ov.classList.remove('show');root.classList.remove('lock');closer.classList.remove('scrolled');svgRun(true);if(lastOpener)lastOpener.focus({preventScroll:true})}
 Array.prototype.forEach.call(document.querySelectorAll('[data-pop]'),function(b){b.addEventListener('click',function(){openPop(b.getAttribute('data-pop'),b)})});
-function openSearchPoem(){var m=location.hash.match(/^#giga-poem=(street|rehab|chew)-(\d+)$/);if(!m)return;var i=Number(m[2])-1;if(i<0||i>=sets[m[1]].p.length)return;var btn=document.querySelector('[data-pop="'+m[1]+'"]');openPop(m[1],btn);requestAnimationFrame(function(){var p=$('poems').querySelectorAll('.pm')[i];if(p)sc.scrollTop=p.offsetTop-sc.offsetTop;});}
-addEventListener('hashchange',openSearchPoem);openSearchPoem();
-sc.addEventListener('scroll',function(){closer.classList.toggle('scrolled',sc.scrollTop>2)},{passive:true});
+var poemScrollVersion=0,ignorePoemScroll=false;
+var poemLinks=GigaPopupLinks('giga-poem',function(id){
+ var m=id&&id.match(/^(street|rehab|chew)-(\d+)$/);
+ var i=m?Number(m[2])-1:-1;
+ if(!m||i<0||i>=sets[m[1]].p.length){if(ov.classList.contains('show'))closePop(false);return}
+ var version=++poemScrollVersion;ignorePoemScroll=true;
+ var btn=document.querySelector('[data-pop="'+m[1]+'"]');openPop(m[1],btn,id);
+ requestAnimationFrame(function(){
+  if(version!==poemScrollVersion||!ov.classList.contains('show'))return;
+  var p=$('poems').querySelectorAll('.pm')[i];if(p&&i>0)sc.scrollTop+=p.getBoundingClientRect().top-sc.getBoundingClientRect().top;
+  requestAnimationFrame(function(){if(version===poemScrollVersion)ignorePoemScroll=false});
+ });
+});
+poemLinks.start();
+sc.addEventListener('scroll',function(){
+ closer.classList.toggle('scrolled',sc.scrollTop>2);
+ if(ignorePoemScroll||!ov.classList.contains('show'))return;
+ var poems=$('poems').querySelectorAll('.pm'),selected=poems[0];
+ var edge=sc.getBoundingClientRect().top+Math.min(100,sc.clientHeight*.24);
+ for(var p of poems){if(p.getBoundingClientRect().top<=edge)selected=p}
+ if(selected)poemLinks.show(selected.dataset.gigaPoem);
+},{passive:true});
 closer.addEventListener('click',closePop);
 ov.addEventListener('click',function(e){if(e.target===ov)closePop()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('show'))closePop()});
