@@ -153,6 +153,7 @@ module.exports=async function(req,res){
  if(!String(req.headers['content-type']||'').startsWith('application/json'))return res.status(415).json({error:'JSON required.'});
  let body=req.body;try{if(typeof body==='string')body=JSON.parse(body)}catch{return res.status(400).json({error:'Invalid JSON.'})}
  if(!body||Object.keys(body).length!==2||!['translate','translate-hi','analyze','analyze-en','analyze-hi'].includes(body.mode)||typeof body.source!=='string'||body.source.length>300||!sourcePattern.test(body.source))return res.status(400).json({error:'Invalid mode.'});
+ if(body.source.startsWith('/giga-translation/')&&['translate','translate-hi'].includes(body.mode))return res.status(400).json({error:'Translation is disabled for translated works.'});
  const ip=String(req.headers['x-vercel-forwarded-for']||req.socket?.remoteAddress||'unknown').split(',')[0].trim();
  if(!allowed(ip))return res.status(429).json({error:'Please wait a minute.'});
  const key=process.env.GEMINI_API_KEY?.trim();if(!key)return res.status(503).json({error:'AI unavailable.'});

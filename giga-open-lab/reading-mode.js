@@ -17,13 +17,14 @@ const messages={
  bn:{name:'গিগা ভূত',loading:'গিগা ভূত পড়ছে…'}
 };
 let controller=null;
+const explanationOnly=source?.startsWith('/giga-translation/')===true;
 const translationBlock=document.createElement('div');translationBlock.className='reading-translation';
 const translationLabel=document.createElement('span');translationLabel.className='reading-translation-label';translationLabel.textContent='Translate in';
 const languages=document.createElement('div');languages.className='reading-languages';
 for(const [mode,caption,lang] of [['translate','English','en'],['translate-hi','हिन्दी','hi']]){
  const b=document.createElement('button');b.type='button';b.textContent=caption;b.lang=lang;b.title=notice;b.setAttribute('aria-label','Translate in '+caption);b.addEventListener('click',()=>request(mode));languages.append(b);
 }
-translationBlock.append(translationLabel,languages);choices.append(translationBlock);
+translationBlock.append(translationLabel,languages);if(!explanationOnly)choices.append(translationBlock);
 const explanationBlock=document.createElement('div');explanationBlock.className='reading-translation';
 const explanationLabel=document.createElement('span');explanationLabel.className='reading-translation-label';explanationLabel.textContent='Explanation in';
 const explanationLanguages=document.createElement('div');explanationLanguages.className='reading-languages';
@@ -33,7 +34,7 @@ for(const [mode,caption,lang] of [['analyze','বাংলা','bn'],['analyze-e
 explanationBlock.append(explanationLabel,explanationLanguages);choices.append(explanationBlock);
 card.append(label,choices,result);row.append(dock,card);$('messages').replaceChildren(row);
 // Fit both rows to their real available width, including loaded Bengali/Hindi fonts.
-const optionRows=[translationBlock,explanationBlock];
+const optionRows=explanationOnly?[explanationBlock]:[translationBlock,explanationBlock];
 function fitOptions(){
  if(choices.hidden||!choices.clientWidth)return;
  let low=7,high=15,best=7;
@@ -55,7 +56,7 @@ document.fonts?.addEventListener?.('loadingdone',fitOptions);
 fitOptions();
 function reset(){label.textContent=messages.bn.name;label.lang='bn';controller?.abort();controller=null;result.textContent='';result.hidden=true;result.removeAttribute('lang');choices.hidden=false;ghost.classList.remove('thinking');fitOptions()}
 async function request(mode){
- if(controller)return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),65000);
+ if(controller||(explanationOnly&&['translate','translate-hi'].includes(mode)))return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),65000);
  try{const r=await fetch('/api/reading-lab/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,mode}),cache:'no-store',signal:c.signal});const data=await r.json();if(!r.ok||typeof data.reply!=='string'||!data.reply.trim())throw Error('Unavailable');if(controller!==c)return;result.lang=lang;result.textContent=data.reply}
  catch(e){if(controller!==c)return;reset();result.hidden=false;result.lang=lang;result.textContent=lang==='hi'?'उत्तर उपलब्ध नहीं है। कृपया फिर से प्रयास करें।':lang==='en'?'The reading is temporarily unavailable. Please try again.':'এই মুহূর্তে পাঠটি পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।'}
  finally{clearTimeout(timeout);if(controller===c){controller=null;ghost.classList.remove('thinking')}}
