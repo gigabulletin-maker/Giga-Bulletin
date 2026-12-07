@@ -171,10 +171,12 @@ function extract(html,source){
 // Registered title and author spellings; reject mixed-script or incomplete translations.
 function localizedTranslation(reply,source,hindi){
  const normalized=reply.replace(/[०-९]/g,c=>String(c.charCodeAt(0)-0x0966));
- const headings=[...normalized.matchAll(/^[ \t]*(?:\*\*)?(\d+)[.)](?:\*\*)?[ \t]*$/gm)];
+ // Accept common printed section headings, but still require every numbered section in order.
+ const headings=[...normalized.matchAll(/^[ \t]*(?:#{1,6}[ \t]+)?(?:\*\*)?(?:(?:section|part|खंड|खण्ड|भाग)[ \t]+)?(\d{1,2})[.)।:]?(?:\*\*)?[ \t]*$/gim)];
  if(headings.length!==source.sections||headings.some((m,i)=>Number(m[1])!==i+1))return null;
+ if(headings.some((m,i)=>!normalized.slice(m.index+m[0].length,headings[i+1]?.index).trim()))return null;
  const body=normalized.slice(headings[0].index).trim();
- if(hindi?(/[\u0980-\u09ffA-Za-z]/u.test(body)||!/[\u0900-\u097f]/u.test(body)):/[\u0980-\u09ff\u0900-\u097f]/u.test(body))return null;
+ // The common script validator also handles repairable Hindi slips.
  return (hindi?source.hindiTitle:source.englishTitle)+'\n'+(hindi?source.hindiAuthor:source.englishAuthor)+'\n\n'+body;
 }
 module.exports=async function(req,res){
@@ -191,7 +193,16 @@ module.exports=async function(req,res){
  const special=Object.hasOwn(SOURCES,body.source);
  let source,poem;
  try{
-  if(special){source=SOURCES[body.source];const r=await fetch(source.url,{signal:AbortSignal.timeout(5000),redirect:'error'});if(!r.ok)throw Error('Source unavailable');poem=extract(await r.text(),source)}
+  if(special){
+   source=SOURCES[body.source];
+   const item=await registeredSource(body.source).catch(()=>null);
+   if(item)poem=item.text;
+   else {
+    const r=await fetch(source.url,{signal:AbortSignal.timeout(8000),redirect:'error'});
+    if(!r.ok)throw Error('Source unavailable');
+    poem=extract(await r.text(),source);
+   }
+  }
   else{source=await registeredSource(body.source);if(!source)return res.status(404).json({error:'Writing not found.'});poem=source.text;}
  }catch{return res.status(503).json({error:'Writing unavailable.'})}
  const cacheKey=createHash('sha256').update(JSON.stringify([body.source,body.mode,source.title,source.author,poem])).digest('hex');
