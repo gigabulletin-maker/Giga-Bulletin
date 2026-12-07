@@ -89,11 +89,11 @@ footer{padding:22px 18px 20px;background:#102622;font-family:'Baloo Da 2',sans-s
 
 /* Title glass refinement: unbroken transparent scratches and single-line title */
 .mast-inner{max-width:none;width:max-content;max-width:96%;overflow:visible;box-shadow:none!important;background:transparent!important}
-.mast h1{display:block;white-space:nowrap;width:max-content;max-width:100%;font-size:clamp(1.55rem,6.2vw,5.6rem);line-height:1.3;letter-spacing:-.035em;padding:0 .08em;background:transparent!important;overflow:visible}
+.mast h1{display:block;white-space:nowrap;width:max-content;max-width:100%;font-size:clamp(1.55rem,8vw,7.4rem);line-height:1.3;letter-spacing:-.035em;padding:0 .08em;background:transparent!important;overflow:visible}
 .mast h1::before{inset:-.18em -.24em;background:rgba(235,246,255,.13);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);border:1px solid rgba(255,255,255,.32);border-radius:12px}
 .mast .scratch{clip-path:none!important;mask:none!important;-webkit-mask:none!important;opacity:.75!important;mix-blend-mode:normal!important;transform:none!important}
 .poem::before,.verse .poem::before{content:none!important;display:none!important}
-@media(max-width:650px){.mast-inner{max-width:96%;width:max-content;padding:0!important}.mast h1{font-size:clamp(1.45rem,6.15vw,3rem);white-space:nowrap}.mast{overflow:hidden}}
+@media(max-width:650px){.mast-inner{max-width:96%;width:max-content;padding:0!important}.mast h1{font-size:clamp(1.45rem,9.5vw,3.9rem);white-space:nowrap}.mast{overflow:hidden}}
 
 /* Shared-navigation compatibility: keep the sticky bar and modal unobstructed. */
 html,body{max-width:100%;overflow-x:clip}
