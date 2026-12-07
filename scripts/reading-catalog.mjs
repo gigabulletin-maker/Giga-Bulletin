@@ -113,6 +113,8 @@ function addScript(html,config){
 function heading(n){const all=nodes(n);const h=all.find(x=>/^h[1-6]$/.test(x.tag)&&text(x))||all.find(x=>['ptitle','poem-title','title','ttl','pt','hd'].some(c=>cls(x,c))&&text(x));return h?cleanTitle(text(h)):''}
 function row(url,title,body,author='',kind='poem'){return {url,title:cleanTitle(title),author:cleanTitle(author),text:body.trim(),kind}}
 export async function readingPage(source,path,route,root){
+ // The homepage is intentionally excluded, even when it contains editorial text.
+ if(route==='/')return {html:source,rows:[]};
  if(popupPaths.has(route))return {html:addScript(source,{mode:'popup'}),rows:[]};
  if(['/giga-open-lab/','/giga-poetry-ground/','/giga-translation/','/giga-journal/','/giga-bulletin/','/magazine-and-books/','/contact-us/','/feedback-for-giga/','/contribute-to-giga/','/privacy-policy/','/cookie-policy/','/faq/'].includes(route)||excluded.test(route))return {html:source,rows:[]};
  const doc=parse(source),all=nodes(doc),body=all.find(n=>n.tag==='body'),main=all.find(n=>n.tag==='main')||body;
@@ -143,24 +145,22 @@ export async function readingPage(source,path,route,root){
   return {html:addScript(source,{mode:'dynamic',selector:spec.selector,visible:spec.visible||'',byTitle:!!spec.shimon,items:rows.map(r=>({id:r.url.split('#')[1],title:r.title}))}),rows};
  }
  const isLiterary=explicit.length||/^(?:poetry|story|article|essay|prose|drama|fiction|literary|writing|novel)$/i.test(meta)||collectionSelectors[slug]||legacy.has(slug)||writingSlug.test(route);
- // Homepage manifesto is the only actual published text on the otherwise non-reading homepage.
- const home=route==='/'?all.filter(n=>cls(n,'manifesto')):[];
- if(!isLiterary&&!home.length){
+ if(!isLiterary){
   // Future semantic article pages in a journal/translation collection, not navigation indexes.
   const candidate=all.filter(n=>n.tag==='article'&&text(n).length>90);
   if(!/^\/(?:[\w-]+\/)[\w-]+\/$/.test(route)||(!candidate.length&&!(main!==body&&text(main).length>400)))return {html:source,rows:[]};
   if(!/journal|translation/.test(route))return {html:source,rows:[]};
  }
- let units=explicit.length?explicit:home.length?home:collectionSelectors[slug]?nodes(main).filter(n=>match(n,collectionSelectors[slug])&&!cls(n,'bio')):[];
+ let units=explicit.length?explicit:collectionSelectors[slug]?nodes(main).filter(n=>match(n,collectionSelectors[slug])&&!cls(n,'bio')):[];
  const multi=/(?:poetr|poem|haiku)/.test(slug);
  if(!units.length&&multi&&slug!=='agnibha-bhattacharjee-poetry-jrm'){
   units=nodes(main).filter(n=>n.tag==='article'&&text(n).length>=10&&!cls(n,'bio'));
   if(!units.length)units=nodes(main).filter(n=>n.tag==='section'&&text(n).length>=20&&!cls(n,'bio')&&!cls(n,'contribute'));
  }
  if(!units.length){const articles=nodes(main).filter(n=>n.tag==='article'&&text(n).length>90&&!cls(n,'bio'));if(articles.length>1)units=articles;else units=[main]}
- const single=units.length===1&&!home.length,rows=[],inserts=[],used=new Set();
+ const single=units.length===1,rows=[],inserts=[],used=new Set();
  for(const [i,n] of units.entries()){
-  let title=n.attrs['data-giga-title']||(single&&n===main?pageTitle:home.length?'গিগা বুলেটিন — ইশতেহার':heading(n)||'কবিতা '+bn(i+1));
+  let title=n.attrs['data-giga-title']||(single&&n===main?pageTitle:heading(n)||'কবিতা '+bn(i+1));
   if(/^[০-৯0-9.()\s]+$/.test(title))title=pageTitle.split(/\s*[|—–]\s*/)[0]+' — কবিতা '+title;
   if(slug.startsWith('milan-kundera-'))title='মিলান কুন্দেরা — পর্ব '+bn(i+1);
   let content=text(n);if(!content||content.length<8)continue;
@@ -172,5 +172,5 @@ export async function readingPage(source,path,route,root){
  }
  if(!rows.length)return {html:source,rows:[]};
  let html=source;for(const [at,tag] of inserts.sort((a,b)=>b[0]-a[0]))html=html.slice(0,at)+tag+html.slice(at);
- return {html:addScript(html,{mode:'static',single,onlyVisible:!!home.length}),rows};
+ return {html:addScript(html,{mode:'static',single,onlyVisible:false}),rows};
 }
