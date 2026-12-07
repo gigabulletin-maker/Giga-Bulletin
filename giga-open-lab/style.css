@@ -218,3 +218,10 @@ body>.lab-haunt .ghost-traveler{height:auto}
 #lab #composer.vut-bitten{animation:vut-box-bite 1.8s ease-in-out both}
 @keyframes vut-box-bite{0%,100%{transform:none}25%,55%{transform:scale(.985, .96) rotate(-.5deg)}40%,70%{transform:scale(1.005,1.015) rotate(.5deg)}}
 @media(prefers-reduced-motion:reduce){#lab .ghost-traveler.act-dance .ghost-float,#lab #composer.vut-bitten{animation:none!important}}
+
+/* Keep the mobile Send button clear of the composer border and text field. */
+@media(max-width:600px){
+  #lab #composer{padding:14px;gap:12px;align-items:center}
+  #lab #composer textarea{width:auto;flex:1 1 0;min-width:0;margin:0}
+  #lab #composer button[type=submit]{flex:0 0 auto;margin:0;min-width:44px;min-height:48px}
+}
