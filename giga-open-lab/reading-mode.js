@@ -159,126 +159,95 @@ let flight=null;
 let bite=null;
 let expression=0;
 let previousActivity;
-let flightsRemaining=4+Math.floor(Math.random()*2);
-let groupRest=false;
+let completedTour=false;
 function land(){
-  if(flight){flight.cancel();flight=null;}
-  if(bite){bite.cancel();bite=null;}
+  flight?.cancel();flight=null;
+  bite?.cancel();bite=null;
   flightLayer.classList.remove('close-look');
-  flightLayer.style.removeProperty('top');
-  flightLayer.style.removeProperty('left');
+  ghost.style.removeProperty('clip-path');
   if(ghost.parentNode===flightLayer)dock.prepend(ghost);
   if(flightLayer.matches(':popover-open'))flightLayer.hidePopover();
 }
 async function swoop(){
   if(document.hidden||reducedMotion.matches||flight)return;
-  const options=Array.from(choices.children);
-  const panel=choices.hidden?card:options[Math.floor(Math.random()*options.length)];
-  const home=ghost.getBoundingClientRect(),edge=panel.getBoundingClientRect();
-  if(home.bottom<0||edge.top>innerHeight||!home.width)return;
-  const x=home.left+home.width*.5,y=home.top+home.height*.43;
-  const bx=edge.left+2,by=edge.top+7;
-  const peak=Math.max(16,Math.min(home.top,edge.top)-70);
-  const far=Math.min(innerWidth-12,edge.right+home.width*.35);
-  const approach='M '+x+' '+y+' Q '+(bx-25)+' '+(by-30)+' '+bx+' '+by;
-  const escape='M '+bx+' '+by+' C '+(bx-55)+' '+peak+' '+(far-55)+' '+(peak-30)+' '+far+' '+peak;
-  const activities=['arc','middleSweep','lowerSweep','rise','diagonal','teeth','dive'];
-  if(!choices.hidden)activities.push('bite');
-  if(card.classList.contains('has-reading'))activities.push('peek');
-  const candidates=activities.filter(activity=>activity!==previousActivity);
-  const activity=candidates[Math.floor(Math.random()*candidates.length)];
-  previousActivity=activity;
-  ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
+  const home=ghost.getBoundingClientRect();
+  if(home.bottom<0||home.top>=innerHeight||!home.width)return;
+  const dockStart=dock.getBoundingClientRect();
+  const origin=[home.left+home.width*.5,home.top+home.height*.43];
+  let current=origin;
+  const w=innerWidth,h=innerHeight;
+  const targets={
+    upperRight:[w*.91,h*.13],upperLeft:[w*.13,h*.12],
+    lowerRight:[w*.88,h*.82],lowerMiddle:[w*.50,h*.82],
+    middle:[w*.55,h*.4]
+  };
+  async function travel(end,control,duration,scale=1){
+    flight?.cancel();
+    flightLayer.style.offsetPath='path("M '+current.join(' ')+' Q '+control.join(' ')+' '+end.join(' ')+'")';
+    flight=flightLayer.animate([{offsetDistance:'0%',scale:1},{offsetDistance:'100%',scale}],{duration,fill:'forwards',easing:'ease-in-out'});
+    await flight.finished;
+    current=end;
+  }
   flightLayer.append(ghost);
   flightLayer.showPopover();
-  const returnDelay=1400+Math.random()*600;
-  const move=(path,frames,duration,endDelay=returnDelay)=>{
-    flightLayer.style.offsetPath='path("'+path+'")';
-    flight=flightLayer.animate(frames,{duration,endDelay,fill:'forwards',easing:'ease-in-out'});
-    return flight.finished;
-  };
-  try {
-    if(activity==='peek'){
-      // The mask follows the card edge as the face rises and ducks below it.
-      const px=Math.max(home.width*.6,Math.min(innerWidth-home.width*.6,edge.right-home.width*.65));
-      const py=edge.top;
-      flightLayer.style.offsetPath='none';
-      flightLayer.style.left=(px-home.width/2)+'px';
-      flightLayer.style.top=(py-home.height*.54)+'px';
-      flight=flightLayer.animate([
-        {opacity:0,transform:'translateY(0)',clipPath:'inset(53% 0 47% 0)'},
-        {offset:.22,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
-        {offset:.73,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
-        {opacity:0,transform:'translateY(18%)',clipPath:'inset(35% 0 65% 0)'}
-      ],{duration:760,endDelay:returnDelay,fill:'forwards'});
-      await flight.finished;
-      return;
+  try{
+    const count=4+Math.floor(Math.random()*2);
+    for(let step=0;step<count;step++){
+      const routes=Object.keys(targets);
+      if(!choices.hidden)routes.push('bite');
+      if(card.classList.contains('has-reading'))routes.push('peek');
+      const available=routes.filter(route=>route!==previousActivity);
+      const route=available[Math.floor(Math.random()*available.length)];
+      previousActivity=route;
+      ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
+      let end=targets[route];
+      let panel;
+      if(route==='bite'||route==='peek'){
+        panel=route==='peek'?card:choices.children[Math.floor(Math.random()*choices.children.length)];
+        const edge=panel.getBoundingClientRect();
+        end=route==='bite'?[edge.left+2,edge.top+7]:[edge.right-home.width*.55,edge.top-home.height*.1];
+      }
+      const curve=[current[0]+(end[0]-current[0])*.65,
+        Math.max(8,Math.min(h-8,(current[1]+end[1])/2+(step%2?1:-1)*h*.28))];
+      await travel(end,curve,380+Math.random()*170);
+      if(route==='middle'||route==='peek'||route==='bite'){
+        const close=route==='middle',peek=route==='peek';
+        if(close)flightLayer.classList.add('close-look');
+        if(peek)ghost.style.clipPath='inset(14% 0 48% 0)';
+        if(route==='bite'){
+          panel.animate([{transform:'translateX(0)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:160,iterations:2});
+        }
+        const target=route==='bite'?ghost.querySelector('.vut-fangs'):ghost;
+        const frames=close?[{scale:1},{offset:.3,scale:2.4},{offset:.8,scale:2.4},{scale:1}]:
+          peek?[{opacity:0},{offset:.25,opacity:1},{offset:.8,opacity:1},{opacity:0}]:
+          [{transform:'scaleY(.4)'},{transform:'scaleY(1.25)'},{transform:'scaleY(.4)'}];
+        bite=target.animate(frames,{duration:close?1150:peek?600:320});
+        await bite.finished;
+        flightLayer.classList.remove('close-look');
+        ghost.style.removeProperty('clip-path');
+      }
     }
-    if(activity==='rise'||activity==='diagonal'){
-      const path=activity==='rise'
-        ? 'M '+(innerWidth*.45)+' '+(innerHeight+home.height)+' Q '+(innerWidth*.65)+' '+(innerHeight*.48)+' '+(innerWidth*.48)+' '+(-home.height*.4)
-        : 'M '+(innerWidth+home.width*.4)+' '+(innerHeight*.92)+' Q '+(innerWidth*.48)+' '+(innerHeight*.64)+' '+(-home.width*.4)+' '+(innerHeight*.08);
-      await move(path,[{offsetDistance:'0%',opacity:0},{offset:.18,offsetDistance:'20%',opacity:1},{offset:.8,offsetDistance:'83%',opacity:1},{offsetDistance:'100%',opacity:0}],450);
-      return;
-    }
-    if(activity==='teeth'){
-      ghost.dataset.mood='normal';
-      flightLayer.classList.add('close-look');
-      const path='M '+x+' '+y+' Q '+x+' '+(peak+20)+' '+(innerWidth/2)+' '+Math.max(home.height*.7,innerHeight*.36);
-      await move(path,[{offsetDistance:'0%',scale:'1'},{offset:.28,offsetDistance:'100%',scale:'2.45',opacity:1},{offset:.86,offsetDistance:'100%',scale:'2.45',opacity:1},{offsetDistance:'100%',scale:'2.45',opacity:0}],1150);
-      return;
-    }
-    if(activity==='dive'){
-      const bottom=Math.min(y+120,Math.max(y+12,innerHeight-home.height*.8));
-      const side=Math.min(x+home.width*.65,innerWidth-home.width*.6);
-      const down='M '+x+' '+y+' Q '+x+' '+bottom+' '+side+' '+bottom;
-      await move(down,[{offsetDistance:'0%',scale:'1',opacity:1},{offset:.72,offsetDistance:'90%',scale:'1.5',opacity:1},{offsetDistance:'100%',scale:'1.55',opacity:0}],440);
-      return;
-    }
-    if(activity==='middleSweep'||activity==='lowerSweep'){
-      const lower=activity==='lowerSweep';
-      const curve=lower?[.24,.95,.76,.62,.94,.86]:[.36,.24,.58,.78,.96,.5];
-      const [cx,cy,dx,dy,ex,ey]=curve.map((fraction,i)=>fraction*(i%2?innerHeight:innerWidth));
-      const path='M '+x+' '+y+' C '+cx+' '+cy+' '+dx+' '+dy+' '+ex+' '+ey;
-      await move(path,[{offsetDistance:'0%',opacity:1},{offset:.82,offsetDistance:'85%',opacity:1},{offsetDistance:'100%',opacity:0}],lower?490:420);
-      return;
-    }
-    if(activity==='arc'){
-      const arc='M '+x+' '+y+' C '+(x+30)+' '+(y-85)+' '+(innerWidth*.65)+' '+(y*.65)+' '+(innerWidth-home.width*.45)+' '+Math.max(18,home.height*.25);
-      await move(arc,[{offsetDistance:'0%',opacity:1},{offset:.75,offsetDistance:'78%',opacity:1},{offsetDistance:'100%',opacity:0}],340);
-      return;
-    }
-    await move(approach,[{offsetDistance:'0%'},{offsetDistance:'100%'}],260,0);
-    const jaws=ghost.querySelector('.vut-fangs');
-    bite=jaws.animate([{transform:'scaleY(.35)'},{transform:'scaleY(1.25)'},{transform:'scaleY(.4)'}],{duration:180,iterations:2});
-    panel.animate([{transform:'translateX(0)'},{transform:'translateX(3px) rotate(.4deg)',boxShadow:'0 0 14px var(--accent)'},{transform:'translateX(0)'}],{duration:180,iterations:2});
-    await bite.finished;
-    flight.cancel();
-    await move(escape,[{offsetDistance:'0%',opacity:1},{offset:.65,offsetDistance:'75%',opacity:1,scale:'1.2'},{offsetDistance:'100%',opacity:0,scale:'.75'}],520);
-
-  } catch(error){if(error.name!=='AbortError')throw error;}
-  finally {
-    if(flight?.playState==='finished'&&!['peek','teeth'].includes(activity)&&--flightsRemaining===0){
-      groupRest=true;
-      flightsRemaining=4+Math.floor(Math.random()*2);
-    }
-    const returning=ghost.parentNode===flightLayer;
-    land();
-    if(returning&&!document.hidden&&!reducedMotion.matches)ghost.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'});
-  }
+    const dockRect=dock.getBoundingClientRect();
+    const end=[origin[0]+dockRect.left-dockStart.left,origin[1]+dockRect.top-dockStart.top];
+    await travel(end,[end[0],Math.min(current[1],end[1])-home.height*.55],540);
+    completedTour=true;
+  }catch(error){if(error.name!=='AbortError')throw error;}
+  finally{land();}
 }
 if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path("M 0 0 L 2 2")')){
-  let timer;
+  let timer,version=0;
   function schedule(){
     clearTimeout(timer);
+    const token=++version;
     if(document.hidden||reducedMotion.matches)return;
-    const delay=groupRest?12000:10000+Math.random()*2000;
-    timer=setTimeout(async()=>{groupRest=false;try{await swoop();}finally{schedule();}},delay);
+    timer=setTimeout(async()=>{
+      try{await swoop();}finally{if(token===version)schedule();}
+    },completedTour?12000:10000+Math.random()*2000);
   }
   document.addEventListener('visibilitychange',()=>{land();schedule();});
-  window.addEventListener('pagehide',()=>{clearTimeout(timer);land();});
+  window.addEventListener('pagehide',()=>{version++;clearTimeout(timer);land();});
   window.addEventListener('pageshow',schedule);
-  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)land();schedule();});
+  reducedMotion.addEventListener('change',()=>{land();schedule();});
   schedule();
 }
 function showReading(data){
