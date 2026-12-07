@@ -12,6 +12,10 @@ const result=document.createElement('div');result.className='chat-text';result.h
 document.body.classList.add('literary-reading');
 lab.querySelector('.lab-heading-copy h1').textContent='গিগা পাঠঘর';
 lab.querySelector('.lab-heading-copy p').textContent='গিগা ওপেন ল্যাব';
+const fonts=document.createElement('link');
+fonts.rel='stylesheet';
+fonts.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+Devanagari:wght@600&display=swap';
+document.head.append(fonts);
 const style=document.createElement('style');
 style.textContent=`
 body.literary-reading {
@@ -46,7 +50,16 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
     linear-gradient(120deg,var(--accent),#484351 42%,#78608b) border-box;
 }
 #lab .reading-translation:last-child { --accent: #f4b4c1; --tint: #472e40; }
-#lab .reading-translation-label { color: var(--accent); font: 650 1.05rem/1.5 system-ui,sans-serif; }
+#lab .reading-translation-label {
+  display: inline-grid; gap: 5px; color: white;
+  font: 700 1.15rem/1.25 "DM Sans",system-ui,sans-serif; letter-spacing: -.025em;
+}
+#lab .reading-translation-label::after {
+  content: ""; width: 1.6em; height: 2px; background: linear-gradient(90deg,var(--accent),transparent);
+}
+#lab .reading-languages button:lang(bn) { font-family: "Noto Serif Bengali",serif; }
+#lab .reading-languages button:lang(en) { font-family: "DM Sans",system-ui,sans-serif; }
+#lab .reading-languages button:lang(hi) { font-family: "Noto Sans Devanagari","Nirmala UI",sans-serif; }
 #lab .reading-languages { display: flex; flex-wrap: wrap; gap: 7px; }
 #lab .reading-languages button {
   font: 600 15px/1.5 system-ui,"Nirmala UI",sans-serif;
@@ -59,33 +72,18 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 #lab [lang=hi] { font-family: "Noto Serif Devanagari","Nirmala UI",Mangal,serif; }
 #lab .chat-row.ai-row { container-type: inline-size; }
 #lab .ghost-dock { z-index: 2; pointer-events: none; }
-#lab .ghost-dock .ghost-traveler {
-  --flight: max(0px,calc(100cqw - 135px));
-  animation: reader-flight 16s ease-in-out infinite;
+#lab .flight-layer {
+  position: fixed; inset: 0 auto auto 0; padding: 0; margin: 0; border: 0;
+  background: transparent; overflow: visible; pointer-events: none;
+  offset-anchor: 50% 43%; offset-rotate: 0deg;
 }
-@keyframes reader-flight {
-  0%,26%,90%,100% { opacity: 1; transform: translate(0,0) scale(1); }
-  32%,37% { opacity: 0; transform: translate(0,-4px) scale(.75); }
-  44% { opacity: 1; transform: translate(8px,-6px) scale(1.28); }
-  62%,68% { opacity: 1; transform: translate(var(--flight),-8px) rotate(7deg) scale(1.2); }
-}
-#lab .ghost-dock .vut-face { animation: reader-mask 16s ease-in-out infinite; }
-@keyframes reader-mask {
-  0%,29%,90%,100% { transform: rotate(2deg); }
-  38%,54% { transform: skewX(-13deg) scale(1.16,.84); }
-  65%,75% { transform: rotate(-10deg) scale(.84,1.18); }
-}
-#lab .ghost-dock .plane-b { animation: reader-facet 16s ease-in-out infinite; }
-@keyframes reader-facet {
-  0%,28%,90%,100% { fill: #9e79bf; }
-  39%,53% { fill: #78cdc2; }
-  62%,76% { fill: #da889d; }
-}
+#lab .flight-layer::backdrop { background: transparent; pointer-events: none; }
+#lab .flight-layer .ghost-float { animation: none; }
+#lab .flight-layer .vut-fangs { opacity: 1; transform-box: fill-box; transform-origin: center; }
 @media (max-width: 600px) {
   #lab .chat-row.ai-row { grid-template-columns: clamp(42px,12vw,58px) minmax(0,1fr); gap: 6px; }
   #lab .reading-translation { padding: 12px; }
   #lab .ghost-dock { justify-content: flex-start; }
-  #lab .ghost-dock .ghost-traveler { --flight: max(0px,calc(100cqw - 78px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   #lab .ghost-dock :is(.ghost-traveler,.ghost-float,.vut-face,.plane-b) { animation: none; }
@@ -115,6 +113,62 @@ for(const [mode,caption,lang] of [['analyze','বাংলা','bn'],['analyze-e
 }
 explanationBlock.append(explanationLabel,explanationLanguages);choices.append(explanationBlock);
 card.append(label,choices,result);row.append(dock,card);$('messages').replaceChildren(row);
+const flightLayer=document.createElement('div');
+flightLayer.className='flight-layer';
+flightLayer.setAttribute('popover','manual');
+dock.append(flightLayer);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let flight=null;
+let bite=null;
+let expression=0;
+function land(){
+  if(flight){flight.cancel();flight=null;}
+  if(bite){bite.cancel();bite=null;}
+  if(ghost.parentNode===flightLayer)dock.prepend(ghost);
+  if(flightLayer.matches(':popover-open'))flightLayer.hidePopover();
+}
+async function swoop(){
+  if(document.hidden||reducedMotion.matches||flight||choices.hidden)return;
+  const panel=choices.firstElementChild;
+  const home=ghost.getBoundingClientRect(),edge=panel.getBoundingClientRect();
+  if(home.bottom<0||edge.top>innerHeight||!home.width)return;
+  const x=home.left+home.width*.5,y=home.top+home.height*.43;
+  const bx=edge.left+2,by=edge.top+7;
+  const peak=Math.max(16,Math.min(home.top,edge.top)-70);
+  const far=Math.min(innerWidth-12,edge.right+home.width*.35);
+  const approach='M '+x+' '+y+' Q '+(bx-25)+' '+(by-30)+' '+bx+' '+by;
+  const escape='M '+bx+' '+by+' C '+(bx-55)+' '+peak+' '+(far-55)+' '+(peak-30)+' '+far+' '+peak;
+  ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
+  flightLayer.append(ghost);
+  flightLayer.showPopover();
+  const move=(path,frames,duration)=>{
+    flightLayer.style.offsetPath='path("'+path+'")';
+    flight=flightLayer.animate(frames,{duration,fill:'forwards',easing:'ease-in-out'});
+    return flight.finished;
+  };
+  try {
+    await move(approach,[{offsetDistance:'0%'},{offsetDistance:'100%'}],260);
+    const jaws=ghost.querySelector('.vut-fangs');
+    bite=jaws.animate([{transform:'scaleY(.35)'},{transform:'scaleY(1.25)'},{transform:'scaleY(.4)'}],{duration:180,iterations:2});
+    panel.animate([{transform:'translateX(0)'},{transform:'translateX(3px) rotate(.4deg)',boxShadow:'0 0 14px var(--accent)'},{transform:'translateX(0)'}],{duration:180,iterations:2});
+    await bite.finished;
+    flight.cancel();
+    await move(escape,[{offsetDistance:'0%',opacity:1},{offset:.65,offsetDistance:'75%',opacity:1,scale:'1.2'},{offsetDistance:'100%',opacity:0,scale:'.75'}],520);
+    flight.cancel();
+    flight=flightLayer.animate([{opacity:0},{opacity:0}],{duration:330,fill:'forwards'});
+    await flight.finished;
+  } catch(error){if(error.name!=='AbortError')throw error;}
+  finally {land();}
+}
+if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path("M 0 0 L 2 2")')){
+  let timer;
+  function schedule(){clearTimeout(timer);if(!document.hidden)timer=setTimeout(async()=>{try{await swoop();}finally{schedule();}},6000);}
+  document.addEventListener('visibilitychange',()=>{land();schedule();});
+  window.addEventListener('pagehide',()=>{clearTimeout(timer);land();});
+  window.addEventListener('pageshow',schedule);
+  reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)land();});
+  schedule();
+}
 function reset(){label.textContent=messages.bn.name;label.lang='bn';controller?.abort();controller=null;result.textContent='';result.hidden=true;result.removeAttribute('lang');choices.hidden=false;ghost.classList.remove('thinking')}
 async function request(mode){
  if(controller||(explanationOnly&&['translate','translate-hi'].includes(mode)))return;const lang=['translate','analyze-en'].includes(mode)?'en':['translate-hi','analyze-hi'].includes(mode)?'hi':'bn',copy=messages[lang];const c=new AbortController();controller=c;choices.hidden=true;result.hidden=false;label.lang=lang;label.textContent=copy.name;result.lang=lang;result.textContent=copy.loading;ghost.classList.add('thinking');const timeout=setTimeout(()=>c.abort(),65000);
