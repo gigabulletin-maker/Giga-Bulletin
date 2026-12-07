@@ -12,11 +12,6 @@ const result=document.createElement('div');result.className='chat-text';result.h
 document.body.classList.add('literary-reading');
 lab.querySelector('.lab-heading-copy h1').textContent='গিগা পাঠঘর';
 lab.querySelector('.lab-heading-copy p').textContent='গিগা ওপেন ল্যাব';
-const book=document.createElement('span');
-book.className='reading-book';
-book.setAttribute('aria-hidden','true');
-book.append(document.createElement('i'));
-ghost.querySelector('.ghost-float').append(book);
 const style=document.createElement('style');
 style.textContent=`
 body.literary-reading {
@@ -43,68 +38,57 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 #lab .reading-choices { display: grid; gap: 12px; }
 #lab .reading-choices[hidden] { display: none; }
 #lab .reading-translation {
-  --accent: #99e2d6;
-  position: relative; isolation: isolate; overflow: hidden;
-  display: grid; gap: 12px; padding: 16px 20px;
-  background: linear-gradient(110deg,#243738,#25252d 74%);
-  border: 1px solid #566369; border-radius: 3px 20px 8px 3px;
-  box-shadow: inset 4px 0 #1c2026, inset 5px 0 #667975;
+  --accent: #9ce4da; --tint: #273d3e;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px;
+  padding: 16px; border: 1px solid transparent; border-radius: 16px 5px 16px 5px;
+  background: radial-gradient(ellipse at top left,var(--tint),transparent 75%) padding-box,
+    linear-gradient(#24232c,#24232c) padding-box,
+    linear-gradient(120deg,var(--accent),#484351 42%,#78608b) border-box;
 }
-#lab .reading-translation::after {
-  content: ""; position: absolute; inset: 0 8% auto auto; width: 10px; height: 22px;
-  background: var(--accent); clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
-  pointer-events: none;
-}
-#lab .reading-translation:last-child { --accent: #f1b4c5; background: linear-gradient(110deg,#422e3b,#29262f 74%); }
-#lab .reading-translation-label { color: var(--accent); font: italic 500 clamp(21px,3vw,29px)/1.2 Georgia,serif; }
-#lab .reading-languages { display: flex; flex-wrap: wrap; gap: 8px; }
+#lab .reading-translation:last-child { --accent: #f4b4c1; --tint: #472e40; }
+#lab .reading-translation-label { color: var(--accent); font: 650 1.05rem/1.5 system-ui,sans-serif; }
+#lab .reading-languages { display: flex; flex-wrap: wrap; gap: 7px; }
 #lab .reading-languages button {
-  font: 600 16px/1.45 Georgia,"Noto Serif Bengali","Noto Serif Devanagari",serif;
-  color: #fff4f6; background: #312e38; border: 1px solid #837487; border-bottom: 2px solid var(--accent);
-  border-radius: 3px 9px 3px 3px; padding: 6px 12px; min-height: 44px;
+  font: 600 15px/1.5 system-ui,"Nirmala UI",sans-serif;
+  color: #f7eff9; background: #39333f; border: 1px solid #7a6b84;
+  border-radius: 22px; padding: 7px 14px; min-height: 44px;
 }
-#lab .reading-languages button:is(:hover,:focus-visible) { background: #48414c; outline: 2px solid var(--accent); outline-offset: 2px; }
+#lab .reading-languages button:is(:hover,:focus-visible) { background: var(--tint); outline: 2px solid var(--accent); outline-offset: 2px; }
 #lab #room .chat-text { color: #efe7f2; line-height: 1.9; }
 #lab .chat-text[lang=en] { font-family: Georgia,serif; }
 #lab [lang=hi] { font-family: "Noto Serif Devanagari","Nirmala UI",Mangal,serif; }
-#lab .reading-book {
-  position: absolute; z-index: 2; left: 50%; top: 52%; width: 54px; height: 29px;
-  transform: translateX(-50%) perspective(90px) rotateX(-32deg) rotate(180deg); pointer-events: none;
-  overflow: hidden; border-radius: 3px; background: #6c4872;
+#lab .chat-row.ai-row { container-type: inline-size; }
+#lab .ghost-dock { z-index: 2; pointer-events: none; }
+#lab .ghost-dock .ghost-traveler {
+  --flight: max(0px,calc(100cqw - 135px));
+  animation: reader-flight 16s ease-in-out infinite;
 }
-#lab .reading-book::before, #lab .reading-book::after, #lab .reading-book i {
-  content: ""; position: absolute; top: 9%; width: 46%; height: 78%;
-  border-radius: 1px 3px 2px 1px;
-  background: repeating-linear-gradient(to bottom,#ffedcd 0 4px,#d6bcaa 4px 5px);
+@keyframes reader-flight {
+  0%,26%,90%,100% { opacity: 1; transform: translate(0,0) scale(1); }
+  32%,37% { opacity: 0; transform: translate(0,-4px) scale(.75); }
+  44% { opacity: 1; transform: translate(8px,-6px) scale(1.28); }
+  62%,68% { opacity: 1; transform: translate(var(--flight),-8px) rotate(7deg) scale(1.2); }
 }
-#lab .reading-book::before { right: 50%; }
-#lab .reading-book::after { left: 50%; }
-#lab .reading-book i {
-  left: 50%; z-index: 1; transform-origin: left center;
-  box-shadow: inset 2px 0 3px #79634a80; animation: reading-page 4s ease-in-out infinite;
+#lab .ghost-dock .vut-face { animation: reader-mask 16s ease-in-out infinite; }
+@keyframes reader-mask {
+  0%,29%,90%,100% { transform: rotate(2deg); }
+  38%,54% { transform: skewX(-13deg) scale(1.16,.84); }
+  65%,75% { transform: rotate(-10deg) scale(.84,1.18); }
 }
-#lab .thinking .reading-book i { animation-duration: 1.5s; }
-@keyframes reading-page {
-  0%,30% { transform: scaleX(1); }
-  52% { transform: scaleX(.06); filter: brightness(.8); }
-  78%,100% { transform: scaleX(-1); }
+#lab .ghost-dock .plane-b { animation: reader-facet 16s ease-in-out infinite; }
+@keyframes reader-facet {
+  0%,28%,90%,100% { fill: #9e79bf; }
+  39%,53% { fill: #78cdc2; }
+  62%,76% { fill: #da889d; }
 }
 @media (max-width: 600px) {
   #lab .chat-row.ai-row { grid-template-columns: clamp(42px,12vw,58px) minmax(0,1fr); gap: 6px; }
-  #lab .reading-translation { padding: 10px; }
-  #lab .ghost-dock { justify-content: flex-start; padding-left: 0; }
-  #lab .reading-book { width: 36px; height: 20px; }
-}
-#lab .ghost-dock .ghost-traveler { animation: reader-wander 16s ease-in-out infinite; }
-@keyframes reader-wander {
-  0%,32%,100% { transform: translate(0,0); }
-  40% { transform: translate(4px,5px) rotate(8deg); }
-  55% { transform: translate(-4px,22px) rotate(-7deg); }
-  68% { transform: translate(2px,15px) rotate(5deg); }
-  82% { transform: translate(-2px,-4px); }
+  #lab .reading-translation { padding: 12px; }
+  #lab .ghost-dock { justify-content: flex-start; }
+  #lab .ghost-dock .ghost-traveler { --flight: max(0px,calc(100cqw - 78px)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #lab .reading-book i, #lab .ghost-dock .ghost-traveler, #lab .ghost-float { animation: none; }
+  #lab .ghost-dock :is(.ghost-traveler,.ghost-float,.vut-face,.plane-b) { animation: none; }
 }
 `;
 lab.append(style);
