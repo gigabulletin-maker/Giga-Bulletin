@@ -90,6 +90,14 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
   background: transparent; overflow: visible; pointer-events: none;
   offset-anchor: 50% 43%; offset-rotate: 0deg;
 }
+#lab .flight-layer.close-look .vut-face {
+  animation: close-look-shake 1150ms ease-in-out both;
+}
+@keyframes close-look-shake {
+  0%,48%,83%,100% { transform: rotate(0deg); }
+  56%,72% { transform: translateX(-2px) rotate(-11deg); }
+  64%,78% { transform: translateX(2px) rotate(9deg); }
+}
 #lab .flight-layer::backdrop { background: transparent; pointer-events: none; }
 #lab .flight-layer .ghost-float { animation: none; }
 #lab .flight-layer .vut-fangs { opacity: 1; transform-box: fill-box; transform-origin: center; }
@@ -140,6 +148,7 @@ let previousActivity;
 function land(){
   if(flight){flight.cancel();flight=null;}
   if(bite){bite.cancel();bite=null;}
+  flightLayer.classList.remove('close-look');
   flightLayer.style.removeProperty('top');
   flightLayer.style.removeProperty('left');
   if(ghost.parentNode===flightLayer)dock.prepend(ghost);
@@ -166,9 +175,9 @@ async function swoop(){
   ghost.dataset.mood=['surprised','angry','happy'][expression++%3];
   flightLayer.append(ghost);
   flightLayer.showPopover();
-  const move=(path,frames,duration)=>{
+  const move=(path,frames,duration,endDelay=240)=>{
     flightLayer.style.offsetPath='path("'+path+'")';
-    flight=flightLayer.animate(frames,{duration,fill:'forwards',easing:'ease-in-out'});
+    flight=flightLayer.animate(frames,{duration,endDelay,fill:'forwards',easing:'ease-in-out'});
     return flight.finished;
   };
   try {
@@ -184,18 +193,20 @@ async function swoop(){
         {offset:.22,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
         {offset:.73,opacity:1,transform:'translateY(0)',clipPath:'inset(15% 0 46% 0)'},
         {opacity:0,transform:'translateY(18%)',clipPath:'inset(35% 0 65% 0)'}
-      ],{duration:760,fill:'forwards'});
+      ],{duration:760,endDelay:240,fill:'forwards'});
       await flight.finished;
       return;
     }
     if(activity==='rise'){
-      const path='M '+(innerWidth*.55)+' '+(innerHeight+home.height)+' Q '+(x+100)+' '+(y+25)+' '+x+' '+y;
-      await move(path,[{offsetDistance:'0%',opacity:0},{offset:.18,offsetDistance:'20%',opacity:1},{offsetDistance:'100%',opacity:1}],450);
+      const path='M '+(innerWidth*.55)+' '+(innerHeight+home.height)+' Q '+(innerWidth*.4)+' '+(innerHeight*.55)+' '+(innerWidth+home.width*.55)+' '+peak;
+      await move(path,[{offsetDistance:'0%',opacity:0},{offset:.18,offsetDistance:'20%',opacity:1},{offset:.8,offsetDistance:'83%',opacity:1},{offsetDistance:'100%',opacity:0}],450);
       return;
     }
     if(activity==='teeth'){
+      ghost.dataset.mood='normal';
+      flightLayer.classList.add('close-look');
       const path='M '+x+' '+y+' Q '+x+' '+(peak+20)+' '+(innerWidth/2)+' '+Math.max(home.height*.7,innerHeight*.36);
-      await move(path,[{offsetDistance:'0%',scale:'1'},{offset:.55,offsetDistance:'100%',scale:'1.85',opacity:1},{offset:.82,offsetDistance:'100%',scale:'1.95',opacity:1},{offsetDistance:'100%',scale:'1.95',opacity:0}],680);
+      await move(path,[{offsetDistance:'0%',scale:'1'},{offset:.28,offsetDistance:'100%',scale:'2.45',opacity:1},{offset:.86,offsetDistance:'100%',scale:'2.45',opacity:1},{offsetDistance:'100%',scale:'2.45',opacity:0}],1150);
       return;
     }
     if(activity==='dive'){
@@ -203,9 +214,6 @@ async function swoop(){
       const side=Math.min(x+home.width*.65,innerWidth-home.width*.6);
       const down='M '+x+' '+y+' Q '+x+' '+bottom+' '+side+' '+bottom;
       await move(down,[{offsetDistance:'0%',scale:'1',opacity:1},{offset:.72,offsetDistance:'90%',scale:'1.5',opacity:1},{offsetDistance:'100%',scale:'1.55',opacity:0}],440);
-      flight.cancel();
-      const back='M '+side+' '+bottom+' Q '+(side+18)+' '+y+' '+x+' '+y;
-      await move(back,[{offsetDistance:'0%',opacity:0},{offset:.25,offsetDistance:'16%',opacity:1},{offsetDistance:'100%',opacity:1}],210);
       return;
     }
     if(activity==='arc'){
@@ -213,16 +221,14 @@ async function swoop(){
       await move(arc,[{offsetDistance:'0%',opacity:1},{offset:.75,offsetDistance:'78%',opacity:1},{offsetDistance:'100%',opacity:0}],340);
       return;
     }
-    await move(approach,[{offsetDistance:'0%'},{offsetDistance:'100%'}],260);
+    await move(approach,[{offsetDistance:'0%'},{offsetDistance:'100%'}],260,0);
     const jaws=ghost.querySelector('.vut-fangs');
     bite=jaws.animate([{transform:'scaleY(.35)'},{transform:'scaleY(1.25)'},{transform:'scaleY(.4)'}],{duration:180,iterations:2});
     panel.animate([{transform:'translateX(0)'},{transform:'translateX(3px) rotate(.4deg)',boxShadow:'0 0 14px var(--accent)'},{transform:'translateX(0)'}],{duration:180,iterations:2});
     await bite.finished;
     flight.cancel();
     await move(escape,[{offsetDistance:'0%',opacity:1},{offset:.65,offsetDistance:'75%',opacity:1,scale:'1.2'},{offsetDistance:'100%',opacity:0,scale:'.75'}],520);
-    flight.cancel();
-    flight=flightLayer.animate([{opacity:0},{opacity:0}],{duration:330,fill:'forwards'});
-    await flight.finished;
+
   } catch(error){if(error.name!=='AbortError')throw error;}
   finally {land();}
 }
