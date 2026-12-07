@@ -211,7 +211,7 @@
     }
   ],
   "functions": {
-    "api/asylum-reading.js": {
+    "api/reading-lab.js": {
       "maxDuration": 60
     }
   }
