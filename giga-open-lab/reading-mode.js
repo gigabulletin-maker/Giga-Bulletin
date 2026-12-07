@@ -43,34 +43,51 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 #lab .reading-choices { display: grid; gap: 12px; }
 #lab .reading-choices[hidden] { display: none; }
 #lab .reading-translation {
-  --accent: #91ddd2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 10px 16px; background: linear-gradient(110deg,#263234,#26252b);
-  border: 1px solid #535457; border-inline-start: 3px solid var(--accent); border-radius: 5px 16px 16px 5px; padding: 12px;
+  --accent: #99e2d6;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; gap: 12px; padding: 16px 20px;
+  background: linear-gradient(110deg,#243738,#25252d 74%);
+  border: 1px solid #566369; border-radius: 3px 20px 8px 3px;
+  box-shadow: inset 4px 0 #1c2026, inset 5px 0 #667975;
 }
-#lab .reading-translation:last-child { --accent: #efacbb; background: linear-gradient(110deg,#382934,#29262e); }
-#lab .reading-translation-label { color: var(--accent); font: 600 1rem/1.5 system-ui,sans-serif; }
-#lab .reading-languages { display: flex; flex-wrap: wrap; gap: 6px; }
-#lab .reading-languages button { border: 1px solid #776a80; border-radius: 18px; background: #332f39; color: #faf1fc; padding: 6px 12px; min-height: 44px; }
-#lab .reading-languages button:is(:hover,:focus-visible) { border-color: var(--accent); background: #494050; }
+#lab .reading-translation::after {
+  content: ""; position: absolute; inset: 0 8% auto auto; width: 10px; height: 22px;
+  background: var(--accent); clip-path: polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
+  pointer-events: none;
+}
+#lab .reading-translation:last-child { --accent: #f1b4c5; background: linear-gradient(110deg,#422e3b,#29262f 74%); }
+#lab .reading-translation-label { color: var(--accent); font: italic 500 clamp(21px,3vw,29px)/1.2 Georgia,serif; }
+#lab .reading-languages { display: flex; flex-wrap: wrap; gap: 8px; }
+#lab .reading-languages button {
+  font: 600 16px/1.45 Georgia,"Noto Serif Bengali","Noto Serif Devanagari",serif;
+  color: #fff4f6; background: #312e38; border: 1px solid #837487; border-bottom: 2px solid var(--accent);
+  border-radius: 3px 9px 3px 3px; padding: 6px 12px; min-height: 44px;
+}
+#lab .reading-languages button:is(:hover,:focus-visible) { background: #48414c; outline: 2px solid var(--accent); outline-offset: 2px; }
 #lab #room .chat-text { color: #efe7f2; line-height: 1.9; }
 #lab .chat-text[lang=en] { font-family: Georgia,serif; }
 #lab [lang=hi] { font-family: "Noto Serif Devanagari","Nirmala UI",Mangal,serif; }
 #lab .reading-book {
   position: absolute; z-index: 2; left: 50%; top: 52%; width: 54px; height: 29px;
-  transform: translateX(-50%) perspective(90px) rotateX(-32deg) rotate(180deg); pointer-events: none; perspective: 120px;
+  transform: translateX(-50%) perspective(90px) rotateX(-32deg) rotate(180deg); pointer-events: none;
+  overflow: hidden; border-radius: 3px; background: #6c4872;
 }
 #lab .reading-book::before, #lab .reading-book::after, #lab .reading-book i {
-  content: ""; position: absolute; width: 50%; height: 100%; border: 1px solid #65447a;
-  border-bottom: 3px solid #724886; border-radius: 2px 5px 2px 2px;
-  background: repeating-linear-gradient(to bottom,#fff5de 0 6px,#d9c4bc 6px 7px);
+  content: ""; position: absolute; top: 9%; width: 46%; height: 78%;
+  border-radius: 1px 3px 2px 1px;
+  background: repeating-linear-gradient(to bottom,#ffedcd 0 4px,#d6bcaa 4px 5px);
 }
-#lab .reading-book::before { left: 0; transform: skewY(10deg); }
-#lab .reading-book::after { right: 0; transform: skewY(-10deg); }
-#lab .reading-book i { right: 0; z-index: 1; transform-origin: left; animation: reading-page 4s ease-in-out infinite; }
+#lab .reading-book::before { right: 50%; }
+#lab .reading-book::after { left: 50%; }
+#lab .reading-book i {
+  left: 50%; z-index: 1; transform-origin: left center;
+  box-shadow: inset 2px 0 3px #79634a80; animation: reading-page 4s ease-in-out infinite;
+}
 #lab .thinking .reading-book i { animation-duration: 1.5s; }
 @keyframes reading-page {
-  0%,32% { transform: skewY(-10deg) rotateY(0deg); }
-  76%,100% { transform: skewY(-10deg) rotateY(-170deg); }
+  0%,30% { transform: scaleX(1); }
+  52% { transform: scaleX(.06); filter: brightness(.8); }
+  78%,100% { transform: scaleX(-1); }
 }
 @media (max-width: 600px) {
   #lab .chat-row.ai-row { grid-template-columns: clamp(42px,12vw,58px) minmax(0,1fr); gap: 6px; }
