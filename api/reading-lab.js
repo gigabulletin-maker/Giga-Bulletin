@@ -139,6 +139,7 @@ function normalizeExplanationQuotes(reply,mode,reference){
 function validLanguage(reply,mode,reference,hasBengaliOriginal=bengaliLetter.test(reference)){return !languageProblem(reply,mode,reference,hasBengaliOriginal)}
 // Cache only validated readings of public works. Changed source text gets a new key.
 const readings=new Map();
+const pendingReadings=new Map();
 const {createHash}=require('node:crypto');
 function remember(key,reply){
  if(readings.size>=128)readings.delete(readings.keys().next().value);
@@ -187,6 +188,16 @@ module.exports=async function(req,res){
  const cacheKey=createHash('sha256').update(JSON.stringify([body.source,body.mode,source.title,source.author,poem])).digest('hex');
  if(readings.has(cacheKey))return res.status(200).json({reply:readings.get(cacheKey),title:source.title});
  if(!allowed(ip)){res.setHeader('Retry-After','60');return res.status(429).json({error:'Please wait a minute.'});}
+ const existing=pendingReadings.get(cacheKey);
+ if(existing){
+  const shared=await existing;
+  if(shared)return res.status(200).json({reply:shared,title:source.title});
+  return res.status(503).json({error:'Complete response unavailable. Please retry.'});
+ }
+ let finish;
+ const pending=new Promise(resolve=>{finish=resolve});
+ pendingReadings.set(cacheKey,pending);
+ try{
  const translation=['translate','translate-hi','translate-bn'].includes(body.mode);
  const instruction=generalInstruction(body.mode,source)+' Use only the selected work and its supplied author metadata. Never substitute another author or work. If the author is missing, do not invent one. Preserve every numbered section in its original order.';
  const reference=[source.title,source.author,poem].filter(Boolean).join('\n');
@@ -232,7 +243,7 @@ module.exports=async function(req,res){
     try {
      const fixed=await repairHindi(output,reference,body.mode,model,key,deadline);
      if(fixed&&validLanguage(fixed,body.mode,reference,hasBengaliOriginal)){
-      remember(cacheKey,fixed);return res.status(200).json({reply:fixed,title:source.title});
+      remember(cacheKey,fixed);finish(fixed);return res.status(200).json({reply:fixed,title:source.title});
      }
     }catch{ /* The complete regeneration path below is still available. */ }
    }
@@ -254,9 +265,10 @@ module.exports=async function(req,res){
     }
     continue;
    }
-   remember(cacheKey,output);
+   remember(cacheKey,output);finish(output);
    return res.status(200).json({reply:output,title:source.title});
   }catch(error){console.warn('Reading upstream attempt failed',{mode:body.mode,model,type:error?.name||'Error'});continue}
  }
  return res.status(503).json({error:'Complete response unavailable. Please retry.'});
+ }finally{finish(null);pendingReadings.delete(cacheKey);}
 };
