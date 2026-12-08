@@ -48,11 +48,17 @@ function appendMessage(m,greeting=false){
  if(ai&&!greeting){const copy=document.createElement('button');copy.type='button';copy.className='copy-message';copy.textContent='কপি';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(m.text);copy.textContent='কপি হয়েছে';setTimeout(()=>copy.textContent='কপি',1600);}catch{status('কপি করা যায়নি। লেখাটি নির্বাচন করে কপি করো।');}});card.append(copy);}
  if(ai)row.append(dock,card);else row.append(card,dock);$('messages').append(row);return {row,dock};
 }
+let greetingTimers=[];
+function cancelGreeting(){greetingTimers.forEach(clearTimeout);greetingTimers=[];}
 function render(){
+ cancelGreeting();
  ghost.remove();$('messages').replaceChildren();
- let last;if(!history.length)last=appendMessage({role:'model',text:'আমি ভূত। অদ্ভুত **কিম্ভূত। গিগা ভূত।**\n**কী বলতে চাও কী?**'},true);
- else for(const m of history)last=appendMessage(m);
- if(!history.length)last=appendMessage({role:'model',text:'কী জানতে চাস বল, ক্ষ্যাপাচাঁদ!',mood:'happy'},true);
+ let last;
+ if(!history.length){
+  last=appendMessage({role:'model',text:'আমি ভূত। অদ্ভুত **কিম্ভূত। গিগা ভূত।**'},true);
+  const add=text=>{if($('room').hidden||history.length||busy)return;const next=appendMessage({role:'model',text,mood:'happy'},true);moveGhost(next.dock);};
+  greetingTimers.push(setTimeout(()=>add('**কী বলতে চাও কী?**'),1000),setTimeout(()=>add('বলো বলো, ক্ষ্যাপাচাঁদ!'),1500));
+ }else for(const m of history)last=appendMessage(m);
  moveGhost(last?.dock||$('composer-dock'));mood(history.at(-1)?.mood||'pleasant');
 }
 let playful=true,actionTimer;const haunt=true;let hauntTimer,lastHaunt=0,hauntCount=0;
@@ -84,10 +90,10 @@ function translateError(code,message){
 load();moveGhost($('entry-dock'));mood('pleasant');
 $('entry').addEventListener('submit',e=>{e.preventDefault();const next=$('username').value.trim();if(next.length<2||next.length>32){status('নাম ২ থেকে ৩২ অক্ষরের মধ্যে রাখো।');return;}restore(next);enter();status(save()?'':'ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');});
 $('clear').onclick=()=>{if(busy||!confirm('এই ব্রাউজারে সংরক্ষিত কথোপকথন মুছে নতুন করে শুরু করবে?'))return;history=[];render();status(save()?'':'কথোপকথন মুছে সংরক্ষণ করা যায়নি।');};
-$('leave').onclick=()=>{if(busy)return;$('room').hidden=true;$('entry-area').hidden=false;moveGhost($('entry-dock'));$('username').focus();status('');};
+$('leave').onclick=()=>{if(busy)return;cancelGreeting();$('room').hidden=true;$('entry-area').hidden=false;moveGhost($('entry-dock'));$('username').focus();status('');};
 $('composer').addEventListener('submit',async e=>{
  e.preventDefault();const text=$('message').value.trim();if(!text||busy||text.length>8000)return;
- expireActive();playful=false;clearTimeout(hauntTimer);clearTimeout(actionTimer);document.querySelectorAll('body>.lab-haunt').forEach(n=>n.remove());ghost.classList.remove('tongue-out','act-spin','act-blast','act-pee','act-dance');setBusy(true);status('');mood('thoughtful');
+ cancelGreeting();expireActive();playful=false;clearTimeout(hauntTimer);clearTimeout(actionTimer);document.querySelectorAll('body>.lab-haunt').forEach(n=>n.remove());ghost.classList.remove('tongue-out','act-spin','act-blast','act-pee','act-dance');setBusy(true);status('');mood('thoughtful');
  const context=history.slice(-10).map(m=>({role:m.role,text:m.text.slice(0,4000)}));
  const sent=appendMessage({role:'user',text});moveGhost(sent.dock);$('message').value='';reveal(sent.row);
  waitTimer=setTimeout(()=>{if(!busy)return;$('waiting').hidden=false;moveGhost($('waiting-dock'),'think');if(visible(sent.row))reveal($('waiting'));},850);
