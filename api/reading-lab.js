@@ -215,7 +215,7 @@ module.exports=async function(req,res){
  const models=[...new Set([process.env.GEMINI_MODEL?.trim(),'gemini-3.5-flash-lite','gemini-3.8-flash'].filter(Boolean))];
  if(preferredUntil>Date.now()&&models.includes(preferredModel)){models.splice(models.indexOf(preferredModel),1);models.unshift(preferredModel);}
  const deadline=Date.now()+104000;
- const attempts=models.length===1?[models[0],models[0]]:[...models];let languageRetry=false;
+ const attempts=[...models,...models];let languageRetry=false;
  for(let attempt=0;attempt<attempts.length;attempt++){
   const model=attempts[attempt];
   if(attempt>0&&model!==attempts[attempt-1])payload=JSON.parse(originalPayload);
@@ -223,7 +223,7 @@ module.exports=async function(req,res){
   try{
    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(payload),signal:AbortSignal.timeout(attempt===attempts.length-1?remaining:Math.min(remaining,translation?60000:42000))});
    const data=await r.json().catch(()=>null);
-   if(!r.ok){if([404,408,429,500,502,503,504].includes(r.status)){console.warn('Reading provider unavailable',{model,status:r.status});continue;}return res.status(502).json({error:'AI unavailable.'})}
+   if(!r.ok){if([404,408,429,500,502,503,504].includes(r.status)){console.warn('Reading provider unavailable',{model,status:r.status});if([500,502,503,504].includes(r.status))await new Promise(resolve=>setTimeout(resolve,800));continue;}return res.status(502).json({error:'AI unavailable.'})}
    const candidate=data?.candidates?.[0];
    const reply=candidate?.content?.parts?.filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('\n').trim();
    if(!reply||candidate.finishReason!=='STOP'||reply.length>140000){console.warn('Reading incomplete candidate',{mode:body.mode,model,reason:candidate?.finishReason||data?.promptFeedback?.blockReason||'empty'});continue;}
