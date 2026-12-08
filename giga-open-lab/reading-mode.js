@@ -20,11 +20,23 @@ const style=document.createElement('style');
 style.textContent=`
 body.literary-reading {
   color-scheme: dark;
+  background: #17171c;
+  isolation: isolate;
+}
+body.literary-reading::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-color: #17171c;
   background-image: radial-gradient(ellipse at 90% 12%, transparent 0 18%, #75449233 18.3% 23%, transparent 23.4%),
     radial-gradient(ellipse at 0% 72%, transparent 0 21%, #51355e66 21.5% 32%, transparent 32.4%),
     linear-gradient(124deg, #19191e 28%, #27202e 70%, #192223);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: none;
+  transition: none;
 }
 body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8ce4d5; }
 #lab .lab-heading { border-color: #705775; }
