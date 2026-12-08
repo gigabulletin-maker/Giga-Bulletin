@@ -2,7 +2,7 @@
 const source=new URLSearchParams(location.search).get('read');
 if(source===null){
  document.getElementById('entry-area').hidden=false;
- import('./script.js?v=11');
+ import('./script.js?v=13');
 }else{
- import('./reading-mode.js?v=10').catch(()=>{document.getElementById('status').textContent='গিগা ভূতের সংযোগে সমস্যা হচ্ছে। আবার চেষ্টা করো।'});
+ import('./reading-mode.js?v=13').catch(()=>{document.getElementById('status').textContent='গিগা ভূতের সংযোগে সমস্যা হচ্ছে। আবার চেষ্টা করো।'});
 }
