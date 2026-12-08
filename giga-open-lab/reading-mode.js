@@ -90,10 +90,10 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 #lab .reading-languages { display: flex; flex-wrap: wrap; gap: 7px; }
 #lab .reading-languages button {
   font: 600 15px/1.5 system-ui,"Nirmala UI",sans-serif;
-  color: #f7eff9; background: #39333f; border: 1px solid #7a6b84;
+  color: #173c3b; background: linear-gradient(135deg,#d6eeea,#a9d9d3); border: 1px solid #b8dfda;
   border-radius: 22px; padding: 7px 14px; min-height: 44px;
 }
-#lab .reading-languages button:is(:hover,:focus-visible) { background: var(--tint); outline: 2px solid var(--accent); outline-offset: 2px; }
+#lab .reading-languages button:is(:hover,:focus-visible) { background: #c6e9e3; color: #173c3b; outline: 2px solid #a9d9d3; outline-offset: 2px; }
 #lab #room .chat-text { color: #efe7f2; line-height: 1.9; }
 #lab #room .ai-row .chat-card.has-reading {
   color-scheme: light; color: #261d31; border-color: #c1a8d5;
