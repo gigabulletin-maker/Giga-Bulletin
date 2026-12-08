@@ -1,3 +1,4 @@
+const readingCooldown=new Map();
 /* Stateless reading assistant for registered literary pages. */
 'use strict';
 // The build publishes an allowlist of exact literary works, not arbitrary URLs or client text.
@@ -215,15 +216,17 @@ module.exports=async function(req,res){
  const models=[...new Set([process.env.GEMINI_MODEL?.trim(),'gemini-3.5-flash-lite','gemini-3.8-flash'].filter(Boolean))];
  if(preferredUntil>Date.now()&&models.includes(preferredModel)){models.splice(models.indexOf(preferredModel),1);models.unshift(preferredModel);}
  const deadline=Date.now()+104000;
- const attempts=[...models,...models];let languageRetry=false;
+ const available=models.filter(m=>(readingCooldown.get(m)||0)<=Date.now());
+ const ordered=available.length?[...available,...models.filter(m=>!available.includes(m))]:models;
+ const attempts=[...ordered,...ordered];let languageRetry=false;
  for(let attempt=0;attempt<attempts.length;attempt++){
   const model=attempts[attempt];
-  if(attempt>0&&model!==attempts[attempt-1])payload=JSON.parse(originalPayload);
+  if(attempt>0&&model!==attempts[attempt-1]&&!languageRetry)payload=JSON.parse(originalPayload);
   const remaining=deadline-Date.now();if(remaining<1500)break;
   try{
    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(payload),signal:AbortSignal.timeout(attempt===attempts.length-1?remaining:Math.min(remaining,translation?60000:42000))});
    const data=await r.json().catch(()=>null);
-   if(!r.ok){if([404,408,429,500,502,503,504].includes(r.status)){console.warn('Reading provider unavailable',{model,status:r.status});if([500,502,503,504].includes(r.status))await new Promise(resolve=>setTimeout(resolve,800));continue;}return res.status(502).json({error:'AI unavailable.'})}
+   if(!r.ok){if([404,408,429,500,502,503,504].includes(r.status)){console.warn('Reading provider unavailable',{model,status:r.status});if(r.status===429){const seconds=Number(r.headers.get('Retry-After'));readingCooldown.set(model,Date.now()+1000*(seconds>0?Math.min(seconds,300):60));}else if([500,502,503,504].includes(r.status)){readingCooldown.set(model,Date.now()+10000);await new Promise(resolve=>setTimeout(resolve,800));}continue;}return res.status(502).json({error:'AI unavailable.'})}
    const candidate=data?.candidates?.[0];
    const reply=candidate?.content?.parts?.filter(p=>!p.thought&&typeof p.text==='string').map(p=>p.text).join('\n').trim();
    if(!reply||candidate.finishReason!=='STOP'||reply.length>140000){console.warn('Reading incomplete candidate',{mode:body.mode,model,reason:candidate?.finishReason||data?.promptFeedback?.blockReason||'empty'});continue;}
@@ -245,7 +248,7 @@ module.exports=async function(req,res){
     try {
      const fixed=await repairHindi(output,reference,body.mode,model,key,deadline);
      if(fixed&&validLanguage(fixed,body.mode,reference,hasBengaliOriginal)){
-      preferredModel=model;preferredUntil=Date.now()+300000;remember(cacheKey,fixed);finish(fixed);return res.status(200).json({reply:fixed,title:source.title});
+      readingCooldown.delete(model);preferredModel=model;preferredUntil=Date.now()+300000;remember(cacheKey,fixed);finish(fixed);return res.status(200).json({reply:fixed,title:source.title});
      }
     }catch{ /* The complete regeneration path below is still available. */ }
    }
