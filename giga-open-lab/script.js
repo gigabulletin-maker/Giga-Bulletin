@@ -98,7 +98,7 @@ $('composer').addEventListener('submit',async e=>{
  const sent=appendMessage({role:'user',text});moveGhost(sent.dock);$('message').value='';reveal(sent.row);
  waitTimer=setTimeout(()=>{if(!busy)return;$('waiting').hidden=false;moveGhost($('waiting-dock'),'think');if(visible(sent.row))reveal($('waiting'));},850);
  try{
-  const r=await fetch('/api/lab-solo/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context}),signal:AbortSignal.timeout(45000)});
+  const r=await fetch('/api/lab-solo/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context}),signal:AbortSignal.timeout(85000)});
   const data=await r.json().catch(()=>null);
   if(!r.ok||typeof data?.reply!=='string'||!data.reply.trim())throw new Error(translateError(r.status,data?.error));
   clearTimeout(waitTimer);
