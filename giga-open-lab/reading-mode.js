@@ -111,6 +111,8 @@ body.literary-reading #lab { background: transparent; --ink: #f5edf5; --mint: #8
 #lab [lang=hi] { font-family: "Noto Serif Devanagari","Nirmala UI",Mangal,serif; }
 #lab .chat-row.ai-row { container-type: inline-size; }
 #lab .ghost-dock { z-index: 2; pointer-events: none; }
+#lab #room .ai-row:has(.has-reading) .ghost-dock { z-index: 0; position: relative; }
+#lab #room .ai-row .chat-card.has-reading { position: relative; z-index: 1; }
 #lab .flight-layer {
   position: fixed; inset: 0 auto auto 0; padding: 0; margin: 0; border: 0;
   background: transparent; overflow: visible; pointer-events: none;
@@ -184,6 +186,23 @@ function land(){
 }
 async function swoop(){
   if(document.hidden||reducedMotion.matches||flight)return;
+  if(card.classList.contains('has-reading')){
+    const home=ghost.getBoundingClientRect(),edge=card.getBoundingClientRect();
+    if(home.bottom<0||home.top>=innerHeight||!home.width)return;
+    const shift=Math.max(0,edge.left-home.left-home.width*.25);
+    const hide=Math.max(shift,edge.left-home.left+home.width*.12);
+    ghost.dataset.mood='happy';
+    bite=ghost.animate([
+      {transform:'translateX(0)'},
+      {offset:.25,transform:'translateX('+hide+'px)'},
+      {offset:.45,transform:'translateX('+shift+'px) rotate(-8deg)'},
+      {offset:.65,transform:'translateX('+shift+'px) rotate(-8deg)'},
+      {offset:.8,transform:'translateX('+hide+'px)'},
+      {transform:'translateX(0)'}
+    ],{duration:2400,easing:'ease-in-out'});
+    try{await bite.finished}catch(e){if(e.name!=='AbortError')throw e}finally{land()}
+    return;
+  }
   const home=ghost.getBoundingClientRect();
   if(home.bottom<0||home.top>=innerHeight||!home.width)return;
   const dockStart=dock.getBoundingClientRect();
@@ -209,7 +228,7 @@ async function swoop(){
     for(let step=0;step<count;step++){
       const routes=Object.keys(targets);
       if(!choices.hidden)routes.push('bite');
-      if(card.classList.contains('has-reading'))routes.push('peek');
+      if(card.classList.contains('has-reading'))return;
       const available=routes.filter(route=>route!==previousActivity);
       const route=available[Math.floor(Math.random()*available.length)];
       previousActivity=route;
@@ -256,7 +275,7 @@ if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path
     if(document.hidden||reducedMotion.matches)return;
     timer=setTimeout(async()=>{
       try{await swoop();}finally{if(token===version)schedule();}
-    },completedTour?12000:10000+Math.random()*2000);
+    },card.classList.contains('has-reading')?22000:completedTour?12000:10000+Math.random()*2000);
   }
   document.addEventListener('visibilitychange',()=>{land();schedule();});
   window.addEventListener('pagehide',()=>{version++;clearTimeout(timer);land();});
@@ -267,6 +286,7 @@ if(typeof flightLayer.showPopover==='function'&&CSS.supports('offset-path','path
 function showReading(data){
  const body=data.reply.trim();
  const title=typeof data.title==='string'?data.title.trim():'';
+ land();
  card.classList.add('has-reading');
  result.replaceChildren();
  if(title){
