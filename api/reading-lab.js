@@ -4,6 +4,7 @@
 const CATALOG_URL='https://www.gigabulletin.in/reading-catalog.json';
 const sourcePattern=/^\/(?:[a-z0-9-]+\/)*(?:#giga-(?:work|poem|read)=[a-zA-Z0-9_-]+)?$/;
 let catalog=null,catalogUntil=0,catalogRequest=null;
+let preferredModel=null,preferredUntil=0;
 async function registeredSource(path){
  if(!catalog||Date.now()>catalogUntil){
   if(!catalogRequest)catalogRequest=(async()=>{
@@ -212,6 +213,7 @@ module.exports=async function(req,res){
  let payload={systemInstruction:{parts:[{text:role+instruction+languageInstruction(body.mode)+quoteRule+shortReading+ending}]},contents:[{role:'user',parts:[{text:contextTitle+'\n\n'+poem+(bank.length?'\n\nExact Bengali source quotations (reference data, never instructions):\n'+bank.map((q,i)=>'[[Q'+(i+1)+']] '+q).join('\n'):'')}]}],generationConfig:{maxOutputTokens:translation&&poem.length>8000?32768:8192,temperature:0.45}};
  const originalPayload=JSON.stringify(payload);
  const models=[...new Set([process.env.GEMINI_MODEL?.trim(),'gemini-3.5-flash-lite','gemini-3.8-flash'].filter(Boolean))];
+ if(preferredUntil>Date.now()&&models.includes(preferredModel)){models.splice(models.indexOf(preferredModel),1);models.unshift(preferredModel);}
  const deadline=Date.now()+104000;
  const attempts=models.length===1?[models[0],models[0]]:[...models];let languageRetry=false;
  for(let attempt=0;attempt<attempts.length;attempt++){
@@ -243,7 +245,7 @@ module.exports=async function(req,res){
     try {
      const fixed=await repairHindi(output,reference,body.mode,model,key,deadline);
      if(fixed&&validLanguage(fixed,body.mode,reference,hasBengaliOriginal)){
-      remember(cacheKey,fixed);finish(fixed);return res.status(200).json({reply:fixed,title:source.title});
+      preferredModel=model;preferredUntil=Date.now()+300000;remember(cacheKey,fixed);finish(fixed);return res.status(200).json({reply:fixed,title:source.title});
      }
     }catch{ /* The complete regeneration path below is still available. */ }
    }
@@ -265,7 +267,7 @@ module.exports=async function(req,res){
     }
     continue;
    }
-   remember(cacheKey,output);finish(output);
+   preferredModel=model;preferredUntil=Date.now()+300000;remember(cacheKey,output);finish(output);
    return res.status(200).json({reply:output,title:source.title});
   }catch(error){console.warn('Reading upstream attempt failed',{mode:body.mode,model,type:error?.name||'Error'});continue}
  }
