@@ -65,7 +65,7 @@ const analyticsTag = `
 })();
 </script>`;
 
-const skip = new Set(['dist', 'scripts', 'api', 'node_modules', 'vercel.json', 'README.md', 'sitemap.xml', 'robots.txt']);
+const skip = new Set(['dist', 'scripts', 'api', 'node_modules', 'vercel.json', 'README.md', 'sitemap.xml', 'robots.txt', 'package.json', 'package-lock.json']);
 const files = [];
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -80,7 +80,7 @@ files.sort();
 const fileSet = new Set(files);
 const config = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'));
 const redirects = new Map((config.redirects ?? []).filter(x => !x.source.includes(':')).map(x => [x.source, x.destination]));
-const pagePaths = files.filter(f => f === 'index.html' || f.endsWith('/index.html'));
+const pagePaths = files.filter(f => !f.startsWith('admin/') && (f === 'index.html' || f.endsWith('/index.html')));
 const route = f => '/' + f.slice(0, -'index.html'.length).split('/').map(encodeURIComponent).join('/');
 const routes = new Set(pagePaths.map(route));
 function hasTarget(path) {
@@ -142,7 +142,7 @@ if (process.argv.includes('--sitemap-only')) {
   for (const f of files) {
     const dest = join(out, f);
     await mkdir(dirname(dest), { recursive: true });
-    if (f.endsWith('.html')) {
+    if (f.startsWith('admin/')) { await copyFile(join(root,f),dest); } else if (f.endsWith('.html')) {
       const html = (await readFile(join(root, f), 'utf8')).replace(/<nav\b[^>]*\bid=["']gigaNavigation["'][^>]*>[\s\S]*?<\/nav>/gi, nav => {
         const anchor = slug => new RegExp('<a\\b[^>]*\\bhref=["\']/' + slug + '/["\'][^>]*>[\\s\\S]*?<\\/a>', 'i');
         const translation = nav.match(anchor('giga-translation'))?.[0];
