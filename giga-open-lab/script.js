@@ -1,6 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),key='giga-open-lab-solo-v1',reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let name='',history=[],busy=false,flight,chewTimer,waitTimer,expires=0;const ttl=7*86400000,storeKey='giga-open-lab-names-v2';let records=Object.create(null);
+let recordId='';function recordLab(text,reply){if(!$('admin-consent').checked||!recordId||$('room').hidden)return;fetch('/api/lab-record/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,id:recordId,name,text,reply})}).catch(()=>{});}setInterval(()=>{if(!document.hidden)recordLab()},60000);
 const ghost=$('ghost-template').content.firstElementChild.cloneNode(true);
 const status=s=>$('status').textContent=s;
 function moveGhost(dock,phase='idle'){
@@ -88,7 +89,7 @@ function translateError(code,message){
  return 'গিগা ভূতের সঙ্গে সংযোগে সমস্যা হচ্ছে। তোমার বার্তাটি রাখা হয়েছে, আবার পাঠাও।';
 }
 load();moveGhost($('entry-dock'));mood('pleasant');
-$('entry').addEventListener('submit',e=>{e.preventDefault();const next=$('username').value.trim();if(next.length<2||next.length>32){status('নাম ২ থেকে ৩২ অক্ষরের মধ্যে রাখো।');return;}restore(next);enter();status(save()?'':'ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');});
+$('entry').addEventListener('submit',e=>{e.preventDefault();const next=$('username').value.trim();if(next.length<2||next.length>32){status('নাম ২ থেকে ৩২ অক্ষরের মধ্যে রাখো।');return;}restore(next);enter();recordId=crypto.randomUUID();recordLab();status(save()?'':'ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');});
 $('clear').onclick=()=>{if(busy||!confirm('এই ব্রাউজারে সংরক্ষিত কথোপকথন মুছে নতুন করে শুরু করবে?'))return;history=[];render();status(save()?'':'কথোপকথন মুছে সংরক্ষণ করা যায়নি।');};
 $('leave').onclick=()=>{if(busy)return;cancelGreeting();$('room').hidden=true;$('entry-area').hidden=false;moveGhost($('entry-dock'));$('username').focus();status('');};
 $('composer').addEventListener('submit',async e=>{
@@ -103,7 +104,7 @@ $('composer').addEventListener('submit',async e=>{
   if(!r.ok||typeof data?.reply!=='string'||!data.reply.trim())throw new Error(translateError(r.status,data?.error));
   clearTimeout(waitTimer);
   const follow=visible(sent.row)||(!$('waiting').hidden&&visible($('waiting')))||visible($('composer-area'));
-  const reply=data.reply.slice(0,12000);
+  const reply=data.reply.slice(0,12000);recordLab(text,reply);
   if(expires<=Date.now()){history=[];expires=Date.now()+ttl;render();}mood(data.mood);history.push({role:'user',text},{role:'model',text:reply,mood:$('lab').dataset.mood});history=history.slice(-100);
   const received=appendMessage({role:'model',text:reply,mood:$('lab').dataset.mood});
   moveGhost(received.dock);$('waiting').hidden=true;
