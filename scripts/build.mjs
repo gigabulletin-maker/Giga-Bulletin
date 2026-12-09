@@ -154,7 +154,7 @@ if (process.argv.includes('--sitemap-only')) {
       const literary = pagePaths.includes(f) ? await readingPage(html,f,route(f),root) : {html,rows:[]};
       readingRows.push(...literary.rows);
       const alreadyTagged = literary.html.includes(measurementId);
-      await writeFile(dest, alreadyTagged ? literary.html : literary.html.replace(/<\/head\s*>/i, end => analyticsTag + '\n' + end));
+      await writeFile(dest, (alreadyTagged ? literary.html : literary.html.replace(/<\/head\s*>/i, end => analyticsTag + '\n' + end)).replace(/<\/head\s*>/i,end=>"<script>(function(){if(location.pathname.startsWith('/admin/'))return;function ping(){try{if(document.hidden||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||localStorage.getItem('giga-analytics-consent')!=='granted')return;let id=sessionStorage.getItem('giga-visitor-id');if(!id){id=crypto.randomUUID();sessionStorage.setItem('giga-visitor-id',id);}fetch('/api/visitor-event/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,consent:true}),keepalive:true}).catch(()=>{});}catch{}}ping();setInterval(ping,60000);document.addEventListener('visibilitychange',ping);})();</script>"+end));
     } else {
       await copyFile(join(root, f), dest);
     }
