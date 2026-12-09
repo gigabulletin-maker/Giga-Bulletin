@@ -214,5 +214,11 @@
     "api/reading-lab.js": {
       "maxDuration": 120
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/cleanup/",
+      "schedule": "0 0 * * *"
+    }
+  ]
 }
