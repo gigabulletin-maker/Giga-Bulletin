@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),key='giga-open-lab-solo-v1',reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let name='',history=[],busy=false,flight,chewTimer,waitTimer,expires=0;const ttl=7*86400000,storeKey='giga-open-lab-names-v2';let records=Object.create(null);
-let recordId='';function recordLab(text,reply){if(!$('admin-consent').checked||!recordId||$('room').hidden)return;fetch('/api/lab-record/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,id:recordId,name,text,reply})}).catch(()=>{});}setInterval(()=>{if(!document.hidden)recordLab()},60000);
+let recordId='';function recordLab(text,reply){if(!$('admin-consent').checked||!recordId||$('room').hidden)return;fetch('/api/lab-record/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,id:recordId,name,text,reply})}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);}).catch(e=>{console.warn('Optional Lab recording failed',e.message);status('প্রশাসনিক রেকর্ড সংরক্ষণ করা যাচ্ছে না।');});}setInterval(()=>{if(!document.hidden)recordLab()},60000);
 const ghost=$('ghost-template').content.firstElementChild.cloneNode(true);
 const status=s=>$('status').textContent=s;
 function moveGhost(dock,phase='idle'){
