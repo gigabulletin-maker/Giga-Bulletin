@@ -208,6 +208,15 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    },
+    {
+      "source": "/(.*)\\.(css|js|mjs|woff2|woff|ttf|png|jpg|jpeg|webp|avif|gif|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate, s-maxage=86400"
+        }
+      ]
     }
   ],
   "functions": {
