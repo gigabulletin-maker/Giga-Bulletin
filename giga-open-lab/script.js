@@ -99,12 +99,12 @@ $('composer').addEventListener('submit',async e=>{
  const sent=appendMessage({role:'user',text});moveGhost(sent.dock);$('message').value='';reveal(sent.row);
  waitTimer=setTimeout(()=>{if(!busy)return;$('waiting').hidden=false;moveGhost($('waiting-dock'),'think');if(visible(sent.row))reveal($('waiting'));},850);
  try{
-  const r=await fetch('/api/lab-solo/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context}),signal:AbortSignal.timeout(85000)});
+  const r=await fetch('/api/lab-solo/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context,recording:$('admin-consent').checked&&recordId?{consent:true,id:recordId,name}:null}),signal:AbortSignal.timeout(85000)});
   const data=await r.json().catch(()=>null);
   if(!r.ok||typeof data?.reply!=='string'||!data.reply.trim())throw new Error(translateError(r.status,data?.error));
   clearTimeout(waitTimer);
   const follow=visible(sent.row)||(!$('waiting').hidden&&visible($('waiting')))||visible($('composer-area'));
-  const reply=data.reply.slice(0,12000);recordLab(text,reply);
+  const reply=data.reply.slice(0,12000);
   if(expires<=Date.now()){history=[];expires=Date.now()+ttl;render();}mood(data.mood);history.push({role:'user',text},{role:'model',text:reply,mood:$('lab').dataset.mood});history=history.slice(-100);
   const received=appendMessage({role:'model',text:reply,mood:$('lab').dataset.mood});
   moveGhost(received.dock);$('waiting').hidden=true;
