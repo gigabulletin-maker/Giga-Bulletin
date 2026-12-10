@@ -79,6 +79,7 @@ if(!allowed(ip))return res.status(429).json({error:'Too many requests. Wait a mi
 let body=req.body;try{if(typeof body==='string')body=JSON.parse(body);}catch{return res.status(400).json({error:'Invalid JSON.'});}
 if(!body||typeof body.text!=='string'||!body.text.trim()||body.text.length>8000||!Array.isArray(body.context)||body.context.length>10||JSON.stringify(body).length>55000)return res.status(400).json({error:'Invalid message or context.'});
 if(body.context.some(m=>!m||!['user','model'].includes(m.role)||typeof m.text!=='string'||m.text.length>4000))return res.status(400).json({error:'Invalid context.'});
+if(body.chamber==='poetry-ground'&&body.defaultPoem===true&&body.text.replace(/[^\S\n]+/g,' ').split('\n').map(x=>x.trim()).join('\n')==='ওই মুখ— অল্প রেখার আকাশ,\nবরফ নীরবতা পাপড়ির ঠোঁট থেকে ভেঙে পড়ছে।')return res.status(200).json({reply:"ধুস, যা আছে তা বাদেও কিছু ভেলকি দেখাও, তুমি তো কাঁচা কবি নও; এক কবিতাজন্মের ভেতর দানব অস্তিত্ব— এই শরীরী বেঁচে থাকা!",mood:'thoughtful',mode:'work',action:'none'});
 const key=process.env.GEMINI_API_KEY?.trim();if(!key)return res.status(503).json({error:'Gemini is not configured. The site administrator must set the API key.'});
 const models=[...new Set([process.env.GEMINI_MODEL?.trim(),'gemini-3.5-flash-lite','gemini-3.8-flash'].filter(Boolean))];
 const contents=[];for(const m of [...body.context,{role:'user',text:body.text.trim()}]){if(!m.text.trim())continue;const last=contents.at(-1);if(last?.role===m.role)last.parts.push({text:m.text});else contents.push({role:m.role,parts:[{text:m.text}]});}
