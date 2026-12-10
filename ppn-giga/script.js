@@ -894,9 +894,9 @@ function galleryClose(){return `<svg viewBox="0 0 64 64" aria-hidden="true" focu
  </svg>`}
 for(const id of ['px','lx']){const button=document.getElementById(id);button.classList.add('gallery-close');button.innerHTML=galleryClose()}
 /* timed contribute popup: first after 70s, then 90s after every close */
-(function(){const cp=document.getElementById('cpop');let tm=setTimeout(show,70000);
+(function(){const cp=document.getElementById('cpop');let tm=setTimeout(show,240000);
 function show(){if(document.body.classList.contains('modal')){tm=setTimeout(show,5000);return}cp.style.display='flex';document.body.classList.add('modal')}
-function hide(){cp.style.display='none';document.body.classList.remove('modal');clearTimeout(tm);tm=setTimeout(show,90000)}
+function hide(){cp.style.display='none';document.body.classList.remove('modal');clearTimeout(tm);tm=setTimeout(show,180000)}
 document.getElementById('cclose').onclick=hide;
 cp.addEventListener('click',e=>{if(e.target===cp)hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cp.style.display==='flex')hide()})})();
