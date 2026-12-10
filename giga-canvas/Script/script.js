@@ -1,7 +1,8 @@
 
 const cv=document.getElementById('cv'),x=cv.getContext('2d',{alpha:false}),zoomLabel=document.getElementById('zoomLabel'),workspace=document.getElementById('workspace');
 const compactDevice=matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4;
-const RATIO_BASE=compactDevice?1024:2048;
+const lowPower=(navigator.deviceMemory||8)<=2||(navigator.hardwareConcurrency||8)<=4;
+const RATIO_BASE=lowPower?768:compactDevice?1024:2048;
 
 let PAPER_W=RATIO_BASE,PAPER_H=RATIO_BASE;
 const brushScale=RATIO_BASE/2048;
@@ -57,11 +58,12 @@ window.addEventListener('resize',refitWorkspace);
 function releaseCanvas(c){c.width=c.height=1;}
 let layerSerial=1,layers=[{name:'Layer 1',canvas:paper,visible:true}],activeLayer=layers[0];
 const past=[],future=[];
+const versions=new WeakMap();
 function cloneCanvas(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);return c}
-function snapshot(){return {items:layers.map(l=>({name:l.name,visible:l.visible,canvas:cloneCanvas(l.canvas)})),active:layers.indexOf(activeLayer),serial:layerSerial,r:ratio.value}}
-function dispose(state){for(const l of state.items)releaseCanvas(l.canvas)}
+function snapshot(){return {items:layers.map(l=>{let v=versions.get(l.canvas);if(!v||v.refs===0){v={canvas:cloneCanvas(l.canvas),refs:0};versions.set(l.canvas,v)}v.refs++;return {name:l.name,visible:l.visible,canvas:v.canvas,version:v}}),active:layers.indexOf(activeLayer),serial:layerSerial,r:ratio.value}}
+function dispose(state){for(const l of state.items)if(--l.version.refs===0)releaseCanvas(l.version.canvas)}
 function save(){for(const state of future.splice(0))dispose(state);past.push(snapshot());while(past.length>21)dispose(past.shift());scheduleDraft()}
-function restoreState(state){for(const l of layers)releaseCanvas(l.canvas);layers=state.items.map(l=>({...l,canvas:cloneCanvas(l.canvas)}));activeLayer=layers[state.active]||layers[0];layerSerial=state.serial;paper=activeLayer.canvas;p=paper.getContext('2d');const changed=PAPER_W!==paper.width||PAPER_H!==paper.height;PAPER_W=paper.width;PAPER_H=paper.height;ratio.value=state.r;if(changed){cameraX=w/2;cameraY=h/2;zoom=FIT_ZOOM=fitZoom()}refreshLayers();requestRender();scheduleDraft()}
+function restoreState(state){for(const l of layers)releaseCanvas(l.canvas);layers=state.items.map(l=>{const canvas=cloneCanvas(l.canvas);versions.set(canvas,l.version);return {name:l.name,visible:l.visible,canvas}});activeLayer=layers[state.active]||layers[0];layerSerial=state.serial;paper=activeLayer.canvas;p=paper.getContext('2d');const changed=PAPER_W!==paper.width||PAPER_H!==paper.height;PAPER_W=paper.width;PAPER_H=paper.height;ratio.value=state.r;if(changed){cameraX=w/2;cameraY=h/2;zoom=FIT_ZOOM=fitZoom()}refreshLayers();requestRender();scheduleDraft()}
 function selectLayer(layer){activeLayer=layer;paper=layer.canvas;p=paper.getContext('2d');refreshLayers();requestRender()}
 function resetAll(){if(draw||draftLoading)return;for(const l of layers)releaseCanvas(l.canvas);const c=document.createElement('canvas');c.width=PAPER_W;c.height=PAPER_H;layerSerial=1;layers=[{name:'Layer 1',canvas:c,visible:true}];selectLayer(layers[0]);save()}
 save();
@@ -691,7 +693,7 @@ function finishStroke(){
   if(was&&m==='প্যালেট নাইফ'){knifeFinish(col);knifePoints=[];if(knifeUnder)releaseCanvas(knifeUnder);knifeUnder=null;releaseCanvas(knifeLayer);}
 
 
-  if(was)save();
+  if(was){versions.delete(paper);save();}
 }
 function endPointer(e){
   if(!pointers.has(e.pointerId))return;
@@ -770,7 +772,7 @@ setTimeout(showReminder,3000);
 /* Local draft: IndexedDB avoids synchronous localStorage image encoding and quota limits. */
 var draftLoading=true,draftTimer,draftDB,draftDirty=false,draftSaving=false,draftExpiry=0;
 const DRAFT_TTL=3600000;
-function scheduleDraft(){if(!draftDB||draftLoading)return;draftDirty=true;draftExpiry=Date.now()+DRAFT_TTL;clearTimeout(draftTimer);draftTimer=setTimeout(writeDraft,450)}
+function scheduleDraft(){if(!draftDB||draftLoading)return;draftDirty=true;draftExpiry=Date.now()+DRAFT_TTL;clearTimeout(draftTimer);draftTimer=setTimeout(writeDraft,900)}
 function openDraft(){return new Promise((resolve,reject)=>{const req=indexedDB.open('gigaCanvasDraft',1);req.onupgradeneeded=()=>req.result.createObjectStore('draft');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function writeDraft(){
  if(!draftDB||!draftDirty||draftSaving)return;
