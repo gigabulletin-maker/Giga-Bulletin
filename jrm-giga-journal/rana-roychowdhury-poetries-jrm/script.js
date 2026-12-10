@@ -96,9 +96,9 @@
   }
 
   /* popup: 3 min after load, then 2 min after every close */
-  var pop=document.getElementById('pop'),timer=setTimeout(show,180000);
+  var pop=document.getElementById('pop'),timer=setTimeout(show,240000);
   function show(){pop.style.display='flex'}
-  function hide(){pop.style.display='none';clearTimeout(timer);timer=setTimeout(show,120000)}
+  function hide(){pop.style.display='none';clearTimeout(timer);timer=setTimeout(show,180000)}
   document.getElementById('pclose').onclick=hide;
   pop.addEventListener('click',function(e){if(e.target===pop)hide()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.style.display==='flex')hide()});
