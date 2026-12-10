@@ -1206,3 +1206,9 @@ html.wordbox-resizing,html.wordbox-resizing *{cursor:ns-resize!important;user-se
 @keyframes groundRoam{0%,100%{transform:none}35%{transform:translate(-35px,22px) rotate(-12deg)}70%{transform:translate(5px,-16px) rotate(9deg)}}
 @media(max-width:480px){#ground-ghost{width:65px;height:108px}#ground-lab #ground-ghost .ghost-traveler{width:62px;height:105px}}
 @media(prefers-reduced-motion:reduce){#ground-ghost,#ground-ghost *{animation:none!important;transition:none!important}}
+
+/* Compact rounded ghost button, with breathing purple halo. */
+#gpg-page .bottom-row #ground-lab-open{flex:0 0 auto;border-radius:999px;padding:7px 12px;margin:0 9px 0 0;background:linear-gradient(145deg,#e4e0e9,#c8bdd6);border:1px solid #aa79df;color:#59416f;animation:groundGlowStrong 1.8s ease-in-out infinite}
+@keyframes groundGlowStrong{0%,100%{box-shadow:0 0 6px 2px #a65bea88,inset 0 0 5px #b58ce855}50%{box-shadow:0 0 17px 4px #a34df4bb,inset 0 0 8px #bd90ef88}}
+@media(max-width:480px){#gpg-page .bottom-row #ground-lab-open{padding:6px 9px;margin-right:5px}}
+@media(prefers-reduced-motion:reduce){#gpg-page .bottom-row #ground-lab-open{animation:none!important;box-shadow:0 0 9px #a65bea88}}
