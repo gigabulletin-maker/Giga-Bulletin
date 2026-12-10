@@ -617,9 +617,9 @@ function galleryClose(){const pts=[[32,10.5],[47.2,16.8],[53.5,32],[47.2,47.2],[
 return `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#252b30" stroke="#adb4bb" stroke-width="1.5"/><circle cx="32" cy="32" r="26.3" fill="#d7dce0" stroke="#6d7780" stroke-width="1"/><g class="bearing-rotor"><circle cx="32" cy="32" r="20.6" fill="none" stroke="#515c64" stroke-width="10"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" class="bearing-ball"/>`).join('')+pts.map(p=>`<circle cx="${p[0]-1.1}" cy="${p[1]-1.1}" r="1.15" class="bearing-glint"/>`).join('')+`</g><circle cx="32" cy="32" r="15" fill="#eceff0" stroke="#747d85" stroke-width="2"/><circle cx="32" cy="32" r="11.5" fill="#30383f" stroke="#f6f6f5" stroke-width=".8"/><path d="M27 27 L37 37 M37 27 L27 37" fill="none" stroke="#fff7e9" stroke-width="3.3" stroke-linecap="round"/></svg>`}
 for(const id of ['px','lx']){const button=document.getElementById(id);button.classList.add('gallery-close');button.innerHTML=galleryClose()}
 /* timed contribute popup: first after 70s, then 90s after every close */
-(function(){const cp=document.getElementById('cpop');let tm=setTimeout(show,70000);
+(function(){const cp=document.getElementById('cpop');let tm=setTimeout(show,240000);
 function show(){if(document.body.classList.contains('modal')){tm=setTimeout(show,5000);return}cp.style.display='flex';document.body.classList.add('modal')}
-function hide(){cp.style.display='none';document.body.classList.remove('modal');clearTimeout(tm);tm=setTimeout(show,90000)}
+function hide(){cp.style.display='none';document.body.classList.remove('modal');clearTimeout(tm);tm=setTimeout(show,180000)}
 document.getElementById('cclose').onclick=hide;
 cp.addEventListener('click',e=>{if(e.target===cp)hide()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cp.style.display==='flex')hide()})})();
