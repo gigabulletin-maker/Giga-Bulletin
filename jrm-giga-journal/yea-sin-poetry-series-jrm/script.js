@@ -182,10 +182,10 @@
   function hidePopup(){
     overlay.style.display = 'none';
     clearTimeout(timer);
-    timer = setTimeout(showPopup, 50000);   // repeat after 50 sec
+    timer = setTimeout(showPopup, 180000);   // repeat after 180 sec
   }
 
-  timer = setTimeout(showPopup, 70000);     // first appearance after 70 sec
+  timer = setTimeout(showPopup, 240000);     // first appearance after 240 sec
 
   closeBtn.addEventListener('click', hidePopup);
   overlay.addEventListener('click', e=>{ if (e.target === overlay) hidePopup(); });
