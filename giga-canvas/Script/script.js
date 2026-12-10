@@ -1,10 +1,10 @@
 
 const cv=document.getElementById('cv'),x=cv.getContext('2d',{alpha:false}),zoomLabel=document.getElementById('zoomLabel'),workspace=document.getElementById('workspace');
 let PAPER_W=2048,PAPER_H=2048;
-const paper=document.createElement('canvas');paper.width=PAPER_W;paper.height=PAPER_H;
-const p=paper.getContext('2d',{alpha:false});
+let paper=document.createElement('canvas');paper.width=PAPER_W;paper.height=PAPER_H;
+let p=paper.getContext('2d');
 const mixerCanvas=document.createElement('canvas'),mixerCtx=mixerCanvas.getContext('2d');
-p.fillStyle='white';p.fillRect(0,0,PAPER_W,PAPER_H);
+
 
 let cameraX=0,cameraY=0,zoom=1;
 const MIN_ZOOM=.05,MAX_ZOOM=20;
@@ -55,10 +55,19 @@ function save(){
   const snap=undoStack.length>=15?undoStack.shift():(redoStack.pop()||document.createElement('canvas'));
   if(snap.width!==PAPER_W)snap.width=PAPER_W;
   if(snap.height!==PAPER_H)snap.height=PAPER_H;
-  snap.getContext('2d',{alpha:false}).drawImage(paper,0,0);
+  const g=snap.getContext('2d');g.clearRect(0,0,PAPER_W,PAPER_H);g.drawImage(paper,0,0);
   undoStack.push(snap);redoStack=[];
 }
 save();
+let layerSerial=1, layers=[{name:'Layer 1',canvas:paper,undo:undoStack,redo:redoStack,visible:true}],activeLayer=layers[0];
+function stashLayer(){activeLayer.undo=undoStack;activeLayer.redo=redoStack;}
+function selectLayer(layer){stashLayer();activeLayer=layer;paper=layer.canvas;p=paper.getContext('2d');undoStack=layer.undo;redoStack=layer.redo;refreshLayers();requestRender();}
+function composite(g,ox=0,oy=0){g.fillStyle='#fff';g.fillRect(ox,oy,PAPER_W,PAPER_H);for(const l of layers)if(l.visible)g.drawImage(l.canvas,ox,oy);}
+function refreshLayers(){const list=document.getElementById('layerList');if(!list)return;list.replaceChildren();for(const l of [...layers].reverse()){const row=document.createElement('div');row.className='layerRow';const select=document.createElement('button');select.textContent=l.name;select.setAttribute('aria-pressed',String(l===activeLayer));select.onclick=()=>{if(!draw)selectLayer(l)};const eye=document.createElement('button');eye.textContent=l.visible?'◉':'○';eye.setAttribute('aria-label',l.visible?'Hide layer':'Show layer');eye.onclick=()=>{if(draw)return;l.visible=!l.visible;refreshLayers();requestRender()};const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Delete '+l.name);del.disabled=layers.length===1;del.onclick=()=>{if(draw||layers.length===1||!confirm('Delete '+l.name+'?'))return;const idx=layers.indexOf(l);layers.splice(idx,1);if(l===activeLayer)selectLayer(layers[Math.max(0,idx-1)]);refreshLayers();requestRender()};row.append(select,eye,del);list.append(row)}document.getElementById('addLayer').disabled=layers.length>=6;}
+const layerToggle=document.getElementById('layerToggle'),layerPanel=document.getElementById('layerPanel');
+layerToggle.onclick=()=>{layerPanel.hidden=!layerPanel.hidden;layerToggle.setAttribute('aria-expanded',String(!layerPanel.hidden));refreshLayers()};
+document.getElementById('addLayer').onclick=()=>{if(draw||layers.length>=6)return;const c=document.createElement('canvas');c.width=PAPER_W;c.height=PAPER_H;const l={name:'Layer '+(++layerSerial),canvas:c,undo:[],redo:[],visible:true};layers.push(l);selectLayer(l);save();stashLayer();refreshLayers()};
+refreshLayers();
 
 const RATIO_BASE=2048;
 function applyRatio(r){
@@ -68,14 +77,12 @@ function applyRatio(r){
   /* contain-fit every snapshot onto the new paper so the drawing (and undo history) survive */
   const fit=img=>{
     const c=document.createElement('canvas');c.width=nW;c.height=nH;
-    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,nW,nH);
+    const g=c.getContext('2d');
     const k=Math.min(nW/img.width,nH/img.height),dw=img.width*k,dh=img.height*k;
     g.drawImage(img,(nW-dw)/2,(nH-dh)/2,dw,dh);return c;
   };
-  const cur=fit(paper);
-  undoStack=undoStack.map(fit);redoStack=redoStack.map(fit);
-  PAPER_W=nW;PAPER_H=nH;paper.width=nW;paper.height=nH;
-  p.drawImage(cur,0,0);
+  stashLayer();for(const l of layers){l.canvas=fit(l.canvas);l.undo=l.undo.map(fit);l.redo=l.redo.map(fit)}
+  PAPER_W=nW;PAPER_H=nH;paper=activeLayer.canvas;p=paper.getContext('2d');undoStack=activeLayer.undo;redoStack=activeLayer.redo;
   cameraX=w/2;cameraY=h/2;
   zoom=fitZoom();FIT_ZOOM=zoom;
   requestRender();
@@ -86,7 +93,7 @@ function render(){
   x.setTransform(pixelRatio,0,0,pixelRatio,0,0);
   x.fillStyle='#111';x.fillRect(0,0,w,h);
   x.save();x.translate(cameraX,cameraY);x.scale(zoom,zoom);
-  x.drawImage(paper,-PAPER_W/2,-PAPER_H/2);
+  composite(x,-PAPER_W/2,-PAPER_H/2);
   x.restore();
 }
 let renderFrame=0;
@@ -124,6 +131,7 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 
 function beginDrawAt(px,py){
+  if(!activeLayer.visible)return;
   draw=true;
   lx=(px-cameraX)/zoom+PAPER_W/2;ly=(py-cameraY)/zoom+PAPER_H/2;lt=Date.now();
   inkStarted=eraserPathStarted=solidPathStarted=penPathStarted=chalkPathStarted=paletteKnifeStarted=oilStarted=false;
@@ -242,7 +250,7 @@ function knifeComposite(left,top,right,bottom){
   left=Math.max(0,Math.floor(left));top=Math.max(0,Math.floor(top));
   right=Math.min(PAPER_W,Math.ceil(right));bottom=Math.min(PAPER_H,Math.ceil(bottom));
   const w=right-left,h=bottom-top;if(w<=0||h<=0)return;
-  p.save();p.globalAlpha=1;p.drawImage(knifeUnder,left,top,w,h,left,top,w,h);
+  p.save();p.globalAlpha=1;p.clearRect(left,top,w,h);p.drawImage(knifeUnder,left,top,w,h,left,top,w,h);
   p.drawImage(knifeLayer,left,top,w,h,left,top,w,h);p.restore();
 }
 function knifeBegin(px,py){
@@ -657,7 +665,7 @@ cv.onpointermove=e=>{
 
   if(m==='সলিড রঙ'||m==='ইরেজার'){
     p.save();p.globalAlpha=1;
-    p.strokeStyle=m==='ইরেজার'?'#ffffff':col;
+    if(m==='ইরেজার')p.globalCompositeOperation='destination-out';p.strokeStyle=col;
     p.lineWidth=Math.max(1,sz);
     const started=m==='ইরেজার'?eraserPathStarted:solidPathStarted;
     if(!started){p.beginPath();p.moveTo(lx,ly);m==='ইরেজার'?eraserPathStarted=true:solidPathStarted=true}
@@ -692,7 +700,7 @@ cv.onpointercancel=endPointer;
 cv.onlostpointercapture=endPointer;
 cv.onpointerleave=e=>{if(e.buttons===0)endPointer(e)};
 
-function restore(img){p.fillStyle='white';p.fillRect(0,0,PAPER_W,PAPER_H);p.drawImage(img,0,0);render()}
+function restore(img){p.clearRect(0,0,PAPER_W,PAPER_H);p.drawImage(img,0,0);render()}
 document.getElementById('undo').onclick=()=>{
   if(undoStack.length<2)return;
   redoStack.push(undoStack.pop());restore(undoStack.at(-1));
@@ -702,13 +710,13 @@ document.getElementById('redo').onclick=()=>{
   const s=redoStack.pop();undoStack.push(s);restore(s);
 };
 document.getElementById('clear').onclick=()=>{
-  p.fillStyle='white';p.fillRect(0,0,PAPER_W,PAPER_H);render();save();
+  p.clearRect(0,0,PAPER_W,PAPER_H);render();save();
 };
 
 const downloadToast=document.getElementById('downloadToast');let dlTimer=null;
 document.getElementById('download').onclick=()=>{
   const a=document.createElement('a');
-  a.download='GigaCanvas.png';a.href=paper.toDataURL('image/png');a.click();
+  a.download='GigaCanvas.png';const out=document.createElement('canvas');out.width=PAPER_W;out.height=PAPER_H;composite(out.getContext('2d'));a.href=out.toDataURL('image/png');a.click();
   downloadToast.classList.add('show');
   clearTimeout(dlTimer);dlTimer=setTimeout(()=>downloadToast.classList.remove('show'),6000);
 };
