@@ -1022,3 +1022,19 @@ html.wordbox-resizing,html.wordbox-resizing *{cursor:ns-resize!important;user-se
 #gpg-page .add-words-button:active .add-symbol svg{transform:scale(.88)}
 @keyframes addCircleTurn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#gpg-page .add-circle{animation:none!important}}
+/* Widescreen writing desk; mobile layout remains untouched. */
+@media (min-width: 1000px) and (pointer: fine) {
+  #gpg-page{max-width:1440px;width:100%}
+  #gpg-page>.app{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;column-gap:32px;row-gap:12px;align-items:start;padding:24px 28px}
+  #gpg-page>.app>.wordbox-shell:not(.live-resize-shell){grid-column:1;grid-row:1 / 3}
+  #gpg-page>.app>.row{grid-column:1;grid-row:3;margin:0}
+  #gpg-page>.app>.btn-row{grid-column:1;grid-row:4;margin:0}
+  #gpg-page>.app>.poem-head{grid-column:2;grid-row:1;margin:0;align-self:start}
+  #gpg-page>.app>.live-resize-shell,#gpg-page>.app>#live{grid-column:2;grid-row:2;align-self:start}
+  #gpg-page>.app>.status-note{grid-column:2;grid-row:3;margin:0}
+  #gpg-page>.app>.bottom-row{grid-column:2;grid-row:4;margin:0;align-self:end}
+  #gpg-page .wordbox-shell>.cards{min-height:clamp(360px,49vh,620px)}
+  #gpg-page .live{min-height:clamp(360px,49vh,620px)}
+  #gpg-page>.app>.wordbox-shell:not(.live-resize-shell){padding-top:48px}
+  #gpg-page>.app>.live-resize-shell{padding-top:0}
+}
