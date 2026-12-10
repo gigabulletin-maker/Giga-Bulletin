@@ -1212,3 +1212,19 @@ html.wordbox-resizing,html.wordbox-resizing *{cursor:ns-resize!important;user-se
 @keyframes groundGlowStrong{0%,100%{box-shadow:0 0 6px 2px #a65bea88,inset 0 0 5px #b58ce855}50%{box-shadow:0 0 17px 4px #a34df4bb,inset 0 0 8px #bd90ef88}}
 @media(max-width:480px){#gpg-page .bottom-row #ground-lab-open{padding:6px 9px;margin-right:5px}}
 @media(prefers-reduced-motion:reduce){#gpg-page .bottom-row #ground-lab-open{animation:none!important;box-shadow:0 0 9px #a65bea88}}
+
+#ground-lab{background:radial-gradient(ellipse at 85% 0,#392744,#141116 65%);color:#eee5f4;border-color:#675078;box-shadow:0 18px 70px #120a1cbb}
+#ground-lab header{border-color:#57435f;color:#e2d1f5}
+#ground-lab small{color:#bfb0cc}
+#ground-lab input,#ground-lab textarea{background:#100d15;color:#eee5f4;border-color:#65536b}
+#ground-lab button{background:linear-gradient(135deg,#c6a5ed,#8ed7cd);color:#261936;border-color:#c4a6dc}
+#ground-lab-messages div{background:linear-gradient(125deg,#30243e,#18383d);color:#f0eaf5;border:1px solid #66517c}
+#ground-lab-messages .ground-user{background:linear-gradient(120deg,#d9c7df,#e6c2cc);color:#302335;border-color:#d9b9d4}
+#ground-lab-messages strong{font-weight:700}
+#ground-lab #ground-ghost.fly{animation:groundFly 1.8s ease-in-out both}
+@keyframes groundFly{0%,100%{transform:none}25%{transform:translateX(-35px) translateY(30px) rotate(-18deg)}55%{transform:translateX(-65px) translateY(75px) scale(1.12)}75%{transform:translateX(-15px) translateY(-10px) rotate(15deg)}}
+#ground-lab .ground-bitten{animation:groundBite 1.65s ease-in-out}
+#ground-lab .ground-licked{animation:groundLick 1.65s ease-in-out}
+@keyframes groundBite{0%,100%{transform:none}40%{transform:scale(.96) rotate(-.5deg);opacity:.7}70%{transform:scale(1.01)}}
+@keyframes groundLick{0%,100%{filter:none}45%{filter:brightness(1.25);transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){#ground-lab #ground-ghost.fly,#ground-lab .ground-bitten,#ground-lab .ground-licked{animation:none!important}}
