@@ -17,9 +17,9 @@
   function hide(){
     ov.style.display='none';
     clearTimeout(timer);
-    timer=setTimeout(show,150000);
+    timer=setTimeout(show,180000);
   }
-  timer=setTimeout(show,180000);
+  timer=setTimeout(show,240000);
   close.addEventListener('click',hide);
   ov.addEventListener('click',function(e){if(e.target===ov)hide()});
   d.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.style.display==='flex')hide()});
