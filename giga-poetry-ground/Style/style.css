@@ -1238,3 +1238,10 @@ html.wordbox-resizing,html.wordbox-resizing *{cursor:ns-resize!important;user-se
 @keyframes groundTickDraw{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}
 @keyframes groundTickSpark{0%,100%{opacity:.4}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){#ground-lab .ground-enter *{animation:none!important}}
+
+/* Keep submit and ghost together; copy occupies the far right. */
+#gpg-page .bottom-row{justify-content:flex-start;flex-wrap:nowrap;gap:6px}
+#gpg-page .bottom-row button:first-child{flex:0 1 auto}
+#gpg-page .bottom-row #ground-lab-open{flex:0 0 auto;min-width:0;border-radius:999px;margin:0;padding:7px 12px;background:radial-gradient(ellipse at 80% 20%,#584065,#303034 75%);color:#ead8ff;border:1px solid #bd83ff;white-space:nowrap}
+#gpg-page .bottom-row .copy-poem{margin-left:auto;flex:0 1 auto}
+@media(max-width:480px){#gpg-page .bottom-row button:first-child,#gpg-page .bottom-row .copy-poem{min-width:0;padding:8px 7px}#gpg-page .bottom-row #ground-lab-open{padding:6px 9px}}
