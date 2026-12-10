@@ -8,7 +8,7 @@
 
 
 
-<link rel="stylesheet" href="Style/style.css">
+<link rel="stylesheet" href="Style/style.css?v=ground-lab-1">
 <link rel="stylesheet" href="/Navigation/navigation.css">
 <meta property="og:image" content="https://lh3.googleusercontent.com/d/1mBjuBb9zTtKQDsSutV70reARSIQzGGNT=w1200">
 <meta property="og:image:width" content="1200">
@@ -71,7 +71,7 @@
     </div>
     <div id="live" class="live" aria-label="লাইভ কবিতা"></div><div id="status" class="status-note" role="status" aria-live="polite"></div>
     <div class="bottom-row">
-      <button onclick="send()">সাবমিট</button>
+      <button onclick="send()">সাবমিট</button><button type="button" id="ground-lab-open">✧ Open Lab</button>
       <button class="copy-poem" onclick="copyText()" title="কবিতা কপি করুন" aria-label="কবিতা কপি করুন"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="17" height="21" rx="3"/><path d="M7 10H5a2 2 0 0 0-2 2v14a3 3 0 0 0 3 3h12a2 2 0 0 0 2-2v-2M12 10h7M12 15h7M12 20h4"/><path class="copy-spark" d="M27 5v6M24 8h6"/></svg><span>কপি</span></button>
     </div>
   </div>
@@ -119,13 +119,13 @@
   </a>
 </section></footer>
 </div>
-<div id="moon-shade" class="moon-shade" hidden></div><div id="moon-menu" class="moon-menu" role="dialog" aria-modal="true" aria-label="যতিচিহ্ন ও শব্দ সংযোগ" hidden></div>
+<dialog id="ground-lab" aria-labelledby="ground-lab-title"><header><strong id="ground-lab-title">✧ গিগা ভূত · কবিতা চেম্বার</strong><button type="button" id="ground-lab-close" aria-label="বন্ধ করুন">×</button></header><form id="ground-lab-name"><label for="ground-name">তোমার নাম কী?</label><div class="ground-lab-entry"><input id="ground-name" maxlength="60" required placeholder="নাম লিখুন"><button aria-label="প্রবেশ করুন">✓</button></div><small>কবিতা ও কথোপকথন উত্তর তৈরির জন্য AI পরিষেবায় পাঠানো হবে। এই চ্যাট মূল ওপেন ল্যাব থেকে আলাদা।</small></form><section id="ground-lab-room" hidden><div id="ground-lab-messages" role="log" aria-live="polite"></div><form id="ground-lab-send" class="ground-lab-entry"><textarea id="ground-lab-text" maxlength="4000" rows="2" placeholder="ভূতকে আরও কিছু জিজ্ঞেস করো..." required></textarea><button aria-label="পাঠান">➤</button></form></section></dialog><div id="moon-shade" class="moon-shade" hidden></div><div id="moon-menu" class="moon-menu" role="dialog" aria-modal="true" aria-label="যতিচিহ্ন ও শব্দ সংযোগ" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 
 
 
 
-<script src="Script/script.js" defer></script>
+<script src="Script/script.js?v=ground-lab-1" defer></script>
 <script src="/Navigation/navigation.js" defer></script>
 </body>
 </html>
