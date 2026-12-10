@@ -21,7 +21,12 @@ function puzzle(){
       const m=Math.max(.5,1+a[0]*b[0]+a[1]*b[1]);
       return [x0+p[0]+side*(a[0]+b[0])/m,p[1]+side*(a[1]+b[1])/m];
     });
-    const poly=edge.concat(i?[[w,h],[w,26],[w-26,0]]:[[26,h],[0,h-26],[0,0]]);
+    const outer=[[0,1],[0,.91],[.65,.85],[0,.76],[.9,.68],[0,.59],[.45,.52],[0,.43],[.85,.34],[0,.25],[.55,.16],[0,.08],[0,0]];
+    const top=[[0,0],[.12,0],[.19,.55],[.27,0],[.36,.85],[.44,0],[.57,0],[.64,.65],[.72,0],[.83,.45],[.91,0],[1,0]];
+    const end=edge[0][0];
+    const outerEdge=outer.map(([d,y])=>[i?w-d*k:d*k,y*h]);
+    const topEdge=top.map(([f,d])=>[i?w+(end-w)*f:end*f,d*k]);
+    const poly=edge.concat(outerEdge,topEdge);
     el.style.clipPath='polygon('+poly.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join()+')';
   });
 }
