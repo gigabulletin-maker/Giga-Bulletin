@@ -180,13 +180,13 @@ function showPopup(){ popupOverlay.classList.add('show'); }
 function hidePopup(){ popupOverlay.classList.remove('show'); }
 function closeAndReschedule(){
   hidePopup();
-  setTimeout(showPopup, 480000); // next popup 8 min after this close
+  setTimeout(showPopup, 180000); // next popup 3 min after this close
 }
 popupClose.addEventListener('click', closeAndReschedule);
 popupOverlay.addEventListener('click', (e) => {
   if (e.target === popupOverlay) closeAndReschedule();
 });
-setTimeout(showPopup, 360000); // first popup appears 6 min after load
+setTimeout(showPopup, 240000); // first popup appears 4 min after load
 
 /* ---------- TICKER ---------- */
 (function(){
