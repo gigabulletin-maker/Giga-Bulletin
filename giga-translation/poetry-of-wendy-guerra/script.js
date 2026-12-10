@@ -12,8 +12,8 @@
 (function(){
   var ov=document.getElementById('ov'),tm;
   function show(){ov.style.display='flex'}
-  function hide(){ov.style.display='none';clearTimeout(tm);tm=setTimeout(show,80000)}
-  tm=setTimeout(show,120000);
+  function hide(){ov.style.display='none';clearTimeout(tm);tm=setTimeout(show,180000)}
+  tm=setTimeout(show,240000);
   document.getElementById('x').addEventListener('click',hide);
   ov.addEventListener('click',function(e){if(e.target===ov)hide()});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.style.display==='flex')hide()});
