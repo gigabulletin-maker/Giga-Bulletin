@@ -106,7 +106,7 @@ if('IntersectionObserver' in window){
 
 /* popup: first after 2 min, then 3 min after every close */
 (function(){
-  const pop=$('pop');let timer=setTimeout(show,120000);
+  const pop=$('pop');let timer=setTimeout(show,240000);
   function show(){pop.style.display='flex'}
   function hide(){pop.style.display='none';clearTimeout(timer);timer=setTimeout(show,180000)}
   $('pclose').onclick=hide;
