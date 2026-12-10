@@ -8,9 +8,9 @@
   function hidePopup() {
     popup.style.display = 'none';
     clearTimeout(timer);
-    timer = setTimeout(showPopup, 100000); // reappears 100s after closing
+    timer = setTimeout(showPopup, 180000); // reappears 180s after closing
   }
-  timer = setTimeout(showPopup, 90000); // first appearance: 90s after load
+  timer = setTimeout(showPopup, 240000); // first appearance: 240s after load
   closeBtn.addEventListener('click', hidePopup);
   if (contributeLink) contributeLink.addEventListener('click', hidePopup);
   popup.addEventListener('click', function (e) { if (e.target === popup) hidePopup(); });
