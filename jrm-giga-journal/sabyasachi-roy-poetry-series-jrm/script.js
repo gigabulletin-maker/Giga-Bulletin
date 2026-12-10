@@ -258,7 +258,7 @@ findReadingPoem();
 /* popup: first after 3 min, then 2 min after every close, repeating */
 const ov=$('ov');let tm;
 const show=()=>{ov.style.display='flex'};
-const hide=()=>{ov.style.display='none';clearTimeout(tm);tm=setTimeout(show,180000)};
+const hide=()=>{ov.style.display='none';clearTimeout(tm);tm=setTimeout(show,240000)};
 tm=setTimeout(show,240000);
 $('x').addEventListener('click',hide);$('pa').addEventListener('click',hide);
 ov.addEventListener('click',e=>{if(e.target===ov)hide()});
