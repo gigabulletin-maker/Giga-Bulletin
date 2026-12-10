@@ -2,7 +2,7 @@
 const cv=document.getElementById('cv'),x=cv.getContext('2d',{alpha:false}),zoomLabel=document.getElementById('zoomLabel'),workspace=document.getElementById('workspace');
 const compactDevice=matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory||8)<=4;
 const RATIO_BASE=compactDevice?1024:2048;
-const HISTORY_BUDGET=compactDevice?16*1024*1024:48*1024*1024;
+
 let PAPER_W=RATIO_BASE,PAPER_H=RATIO_BASE;
 const brushScale=RATIO_BASE/2048;
 let paper=document.createElement('canvas');paper.width=PAPER_W;paper.height=PAPER_H;
@@ -65,12 +65,8 @@ function save(){
   stashLayer();trimHistory();
 }
 function trimHistory(){
-  const limit=Math.max(layers.length+1,Math.floor(HISTORY_BUDGET/(PAPER_W*PAPER_H*4)));
-  const count=()=>layers.reduce((n,l)=>n+l.undo.length+l.redo.length,0);
-  while(count()>limit){
-    const candidates=layers.filter(l=>l.undo.length>1||l.redo.length).sort((a,b)=>(b.undo.length+b.redo.length)-(a.undo.length+a.redo.length));
-    if(!candidates.length)break;
-    const l=candidates[0];releaseCanvas(l.redo.length?l.redo.shift():l.undo.shift());
+  for(const l of layers)while(l.undo.length+l.redo.length>16){
+    releaseCanvas(l.undo.length>1?l.undo.shift():l.redo.shift());
   }
 }
 let layerSerial=1, layers=[{name:'Layer 1',canvas:paper,undo:undoStack,redo:redoStack,visible:true}],activeLayer=layers[0];
