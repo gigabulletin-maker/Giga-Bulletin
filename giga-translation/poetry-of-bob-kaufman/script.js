@@ -326,10 +326,10 @@ renderBio(bioData);
 
   function hidePopup(){
     overlay.style.display = 'none';
-    setTimeout(showPopup, 70000);
+    setTimeout(showPopup, 180000);
   }
 
-  setTimeout(showPopup, 40000);
+  setTimeout(showPopup, 240000);
 
   closeBtn.addEventListener('click', hidePopup);
   overlay.addEventListener('click', function(e){
