@@ -11,6 +11,32 @@ function saveHistory(){
   redoStack=[];
 }
 const cards=document.getElementById('cards'),live=document.getElementById('live'),nw=document.getElementById('nw');
+const GPG_DRAFT_KEY='giga-poetry-ground:draft:v1',GPG_DRAFT_TTL=72*60*60*1000;
+let draftSignature=JSON.stringify([items,nw.value,history,redoStack]);
+function restorePoetryDraft(){
+  try{
+    const raw=localStorage.getItem(GPG_DRAFT_KEY);if(!raw)return;
+    const d=JSON.parse(raw);
+    if(!Number.isFinite(d.expires)||d.expires<=Date.now()){localStorage.removeItem(GPG_DRAFT_KEY);return}
+    const valid=a=>Array.isArray(a)&&a.every(v=>typeof v==='string');
+    if(!valid(d.items)||typeof d.input!=='string')return;
+    items=d.items;nw.value=d.input;
+    history=Array.isArray(d.history)?d.history.filter(valid).slice(-MAX_HISTORY):[];
+    redoStack=Array.isArray(d.redo)?d.redo.filter(valid).slice(-MAX_HISTORY):[];
+    draftSignature=JSON.stringify([items,nw.value,history,redoStack]);
+  }catch(e){console.warn('Poetry draft recovery unavailable',e)}
+}
+function savePoetryDraft(){
+  try{
+    const signature=JSON.stringify([items,nw.value,history,redoStack]);
+    if(signature===draftSignature)return;
+    localStorage.setItem(GPG_DRAFT_KEY,JSON.stringify({expires:Date.now()+GPG_DRAFT_TTL,items,input:nw.value,history,redo:redoStack}));
+    draftSignature=signature;
+  }catch(e){console.warn('Poetry draft storage unavailable',e)}
+}
+restorePoetryDraft();
+nw.addEventListener('input',savePoetryDraft);
+window.addEventListener('pagehide',savePoetryDraft);
 function update(){
   let poem = "";
   items.forEach((item)=>{
@@ -22,6 +48,7 @@ function update(){
   });
   if(live.textContent !== poem)live.textContent = poem;
   syncHistoryButtons();
+  savePoetryDraft();
 }
 let selectedIndex=-1,menuTrigger=null,dragging=false,dragClickTimer=0;
 const moonMenu=document.getElementById('moon-menu'),moonShade=document.getElementById('moon-shade');
