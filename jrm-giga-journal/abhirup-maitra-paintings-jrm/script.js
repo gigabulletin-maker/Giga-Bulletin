@@ -68,9 +68,9 @@ const ctb=document.querySelector('.contribute');
 if(ctb&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>ctb.classList.toggle('off',!e.isIntersecting)).observe(ctb);
 (function(){
   /* first popup after 70 seconds, reappears 50 seconds after closing */
-  var pop=document.getElementById('pop'),timer=setTimeout(show,70000);
+  var pop=document.getElementById('pop'),timer=setTimeout(show,240000);
   function show(){pop.style.display='flex'}
-  function hide(){pop.style.display='none';clearTimeout(timer);timer=setTimeout(show,50000)}
+  function hide(){pop.style.display='none';clearTimeout(timer);timer=setTimeout(show,180000)}
   document.getElementById('pclose').onclick=hide;
   pop.addEventListener('click',function(e){if(e.target===pop)hide()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.style.display==='flex')hide()});
