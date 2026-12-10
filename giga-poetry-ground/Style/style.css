@@ -1252,3 +1252,7 @@ html.wordbox-resizing,html.wordbox-resizing *{cursor:ns-resize!important;user-se
 #ground-lab #ground-ghost.arrive{animation:groundEntryFlight .95s cubic-bezier(.18,.75,.25,1) both}
 @keyframes groundEntryFlight{0%{transform:translate(var(--entry-x,0px),var(--entry-y,0px)) scale(.15) rotate(-18deg);opacity:0}18%{opacity:1}72%{transform:translate(0,-14px) scale(1.12) rotate(7deg)}100%{transform:translate(0,0) scale(1) rotate(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#ground-lab #ground-ghost.arrive{animation:none!important}}
+
+/* Hide scrollbar chrome without disabling scrolling. */
+#gpg-page, #gpg-page *, #ground-lab, #ground-lab *{scrollbar-width:none;-ms-overflow-style:none}
+#gpg-page::-webkit-scrollbar, #gpg-page *::-webkit-scrollbar, #ground-lab::-webkit-scrollbar, #ground-lab *::-webkit-scrollbar{display:none;width:0;height:0}
