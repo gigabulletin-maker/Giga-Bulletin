@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),key='giga-open-lab-solo-v1',reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 let name='',history=[],busy=false,flight,chewTimer,waitTimer,expires=0;const ttl=7*86400000,storeKey='giga-open-lab-names-v2';let records=Object.create(null);
-let recordId='';function recordLab(text,reply){if(!$('admin-consent').checked||!recordId||$('room').hidden)return;fetch('/api/lab-record/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,id:recordId,name,text,reply})}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);}).catch(e=>{console.warn('Optional Lab recording failed',e.message);status('প্রশাসনিক রেকর্ড সংরক্ষণ করা যাচ্ছে না।');});}setInterval(()=>{if(!document.hidden)recordLab()},60000);
+let recordId='';let syncingDeletes=false;async function syncDeletes(){if(syncingDeletes||busy||$('room').hidden)return;const current=name;const ids=[...new Set(history.map(m=>m.chatRecordId).filter(Boolean))];if(!ids.length)return;syncingDeletes=true;try{const r=await fetch('/api/lab-record/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'deletion-status',ids})});if(!r.ok)return;const d=await r.json();if(name!==current||busy||$('room').hidden)return;const removed=new Set(d.deleted||[]);const next=history.filter(m=>!removed.has(m.chatRecordId));if(next.length!==history.length){history=next;save();render();}}catch{}finally{syncingDeletes=false;}}setInterval(syncDeletes,15000);window.addEventListener('focus',syncDeletes);function recordLab(text,reply){if(!$('admin-consent').checked||!recordId||$('room').hidden)return;fetch('/api/lab-record/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,id:recordId,name,text,reply})}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);}).catch(e=>{console.warn('Optional Lab recording failed',e.message);status('প্রশাসনিক রেকর্ড সংরক্ষণ করা যাচ্ছে না।');});}setInterval(()=>{if(!document.hidden)recordLab()},60000);
 const ghost=$('ghost-template').content.firstElementChild.cloneNode(true);
 const status=s=>$('status').textContent=s;
 function moveGhost(dock,phase='idle'){
@@ -89,7 +89,7 @@ function translateError(code,message){
  return 'গিগা ভূতের সঙ্গে সংযোগে সমস্যা হচ্ছে। তোমার বার্তাটি রাখা হয়েছে, আবার পাঠাও।';
 }
 load();moveGhost($('entry-dock'));mood('pleasant');
-$('entry').addEventListener('submit',e=>{e.preventDefault();const next=$('username').value.trim();if(next.length<2||next.length>32){status('নাম ২ থেকে ৩২ অক্ষরের মধ্যে রাখো।');return;}restore(next);enter();recordId=crypto.randomUUID();recordLab();status(save()?'':'ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');});
+$('entry').addEventListener('submit',e=>{e.preventDefault();const next=$('username').value.trim();if(next.length<2||next.length>32){status('নাম ২ থেকে ৩২ অক্ষরের মধ্যে রাখো।');return;}restore(next);enter();syncDeletes();recordId=crypto.randomUUID();recordLab();status(save()?'':'ব্রাউজারে সংরক্ষণ করা যাচ্ছে না।');});
 $('clear').onclick=()=>{if(busy||!confirm('এই ব্রাউজারে সংরক্ষিত কথোপকথন মুছে নতুন করে শুরু করবে?'))return;history=[];render();status(save()?'':'কথোপকথন মুছে সংরক্ষণ করা যায়নি।');};
 $('leave').onclick=()=>{if(busy)return;cancelGreeting();$('room').hidden=true;$('entry-area').hidden=false;moveGhost($('entry-dock'));$('username').focus();status('');};
 $('composer').addEventListener('submit',async e=>{
@@ -99,13 +99,13 @@ $('composer').addEventListener('submit',async e=>{
  const sent=appendMessage({role:'user',text});moveGhost(sent.dock);$('message').value='';reveal(sent.row);
  waitTimer=setTimeout(()=>{if(!busy)return;$('waiting').hidden=false;moveGhost($('waiting-dock'),'think');if(visible(sent.row))reveal($('waiting'));},850);
  try{
-  const r=await fetch('/api/lab-solo/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context,recording:$('admin-consent').checked&&recordId?{consent:true,id:recordId,name}:null}),signal:AbortSignal.timeout(85000)});
+  const r=await fetch('/api/lab-solo/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,context,recording:$('admin-consent').checked&&recordId?{consent:true,id:recordId,name,syncDelete:true}:null}),signal:AbortSignal.timeout(85000)});
   const data=await r.json().catch(()=>null);
   if(!r.ok||typeof data?.reply!=='string'||!data.reply.trim())throw new Error(translateError(r.status,data?.error));
   clearTimeout(waitTimer);
   const follow=visible(sent.row)||(!$('waiting').hidden&&visible($('waiting')))||visible($('composer-area'));
   const reply=data.reply.slice(0,12000);
-  if(expires<=Date.now()){history=[];expires=Date.now()+ttl;render();}mood(data.mood);history.push({role:'user',text},{role:'model',text:reply,mood:$('lab').dataset.mood});history=history.slice(-100);
+  if(expires<=Date.now()){history=[];expires=Date.now()+ttl;render();}mood(data.mood);history.push({role:'user',text,chatRecordId:data.chatRecordId},{role:'model',text:reply,mood:$('lab').dataset.mood,chatRecordId:data.chatRecordId});history=history.slice(-100);
   const received=appendMessage({role:'model',text:reply,mood:$('lab').dataset.mood});
   moveGhost(received.dock);$('waiting').hidden=true;
   while($('messages').children.length>101)$('messages').firstElementChild.remove();
