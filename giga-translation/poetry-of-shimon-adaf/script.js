@@ -295,8 +295,8 @@ document.querySelectorAll('.row').forEach((r,i)=>{r.style.setProperty('--g1',pal
 /* popup: first at 50s, then 60s after each close */
 const ov=document.getElementById('ov');let timer;
 const show=()=>ov.classList.add('show');
-const hide=()=>{ov.classList.remove('show');clearTimeout(timer);timer=setTimeout(show,60000)};
-timer=setTimeout(show,50000);
+const hide=()=>{ov.classList.remove('show');clearTimeout(timer);timer=setTimeout(show,180000)};
+timer=setTimeout(show,240000);
 document.getElementById('cl').onclick=hide;
 ov.addEventListener('click',e=>{if(e.target===ov)hide()});
 
