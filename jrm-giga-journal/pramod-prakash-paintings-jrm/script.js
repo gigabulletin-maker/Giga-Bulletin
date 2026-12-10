@@ -83,7 +83,7 @@ addEventListener('keydown',e=>{
 /* popup: first at 70s, then 90s after each close */
 const ov=document.getElementById('ov');let tm;
 const showPop=()=>{ov.style.display='flex'};
-function hide(){ov.style.display='none';clearTimeout(tm);tm=setTimeout(showPop,90000)}
-tm=setTimeout(showPop,70000);
+function hide(){ov.style.display='none';clearTimeout(tm);tm=setTimeout(showPop,180000)}
+tm=setTimeout(showPop,240000);
 document.getElementById('x').onclick=hide;
 ov.addEventListener('click',e=>{if(e.target===ov)hide()});
