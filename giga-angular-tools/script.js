@@ -21,12 +21,12 @@ function puzzle(){
       const m=Math.max(.5,1+a[0]*b[0]+a[1]*b[1]);
       return [x0+p[0]+side*(a[0]+b[0])/m,p[1]+side*(a[1]+b[1])/m];
     });
-    const outer=[[0,1],[0,.91],[.65,.85],[0,.76],[.9,.68],[0,.59],[.45,.52],[0,.43],[.85,.34],[0,.25],[.55,.16],[0,.08],[0,0]];
-    const top=[[0,0],[.12,0],[.19,.55],[.27,0],[.36,.85],[.44,0],[.57,0],[.64,.65],[.72,0],[.83,.45],[.91,0],[1,0]];
-    const end=edge[0][0];
-    const outerEdge=outer.map(([d,y])=>[i?w-d*k:d*k,y*h]);
-    const topEdge=top.map(([f,d])=>[i?w+(end-w)*f:end*f,d*k]);
-    const poly=edge.concat(outerEdge,topEdge);
+    const end=edge[0][0], bottom=edge[edge.length-1][0];
+    const outerK=Math.min(k*.65,h*.065), topK=Math.min(k*.65,Math.abs(end-(i?w:0))*.065);
+    const outerEdge=q.slice().reverse().map(([d,y])=>[i?w-outerK*(1+d/k):outerK*(1+d/k),y]);
+    const outerX=i?w-outerK:outerK;
+    const topEdge=q.map(([d,y])=>[outerX+(end-outerX)*y/h,topK*(1+d/k)*Math.sin(Math.PI*y/h)]);
+    const poly=edge.concat([[bottom,h]],outerEdge,topEdge);
     el.style.clipPath='polygon('+poly.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join()+')';
   });
 }
