@@ -294,9 +294,9 @@ renderPoems(poemsData);
   function hidePopup(){
     overlay.style.display = 'none';
     if (scale < maxScale) scale += growStep;
-    setTimeout(showPopup, 240000);
+    setTimeout(showPopup, 180000);
   }
-  setTimeout(showPopup, 180000);
+  setTimeout(showPopup, 240000);
   closeBtn.addEventListener('click', hidePopup);
   overlay.addEventListener('click', function(e){ if (e.target === overlay) hidePopup(); });
 })();
