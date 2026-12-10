@@ -33,11 +33,11 @@ nextSpines.forEach(function(nextSpine){nextSpine.addEventListener('click',functi
 
 var pop=document.querySelector('.pop'), popTimer;
 function show(){clearTimeout(popTimer);pop.classList.add('on')}
-function hide(){if(!pop.classList.contains('on'))return;pop.classList.remove('on');clearTimeout(popTimer);popTimer=setTimeout(show,360000)}
+function hide(){if(!pop.classList.contains('on'))return;pop.classList.remove('on');clearTimeout(popTimer);popTimer=setTimeout(show,180000)}
 pop.querySelector('.pclose').addEventListener('click',hide);
 pop.addEventListener('click',function(e){if(e.target===pop)hide()});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))hide()});
-popTimer=setTimeout(show,180000);
+popTimer=setTimeout(show,240000);
 })();
 ;
 
