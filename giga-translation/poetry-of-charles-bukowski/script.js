@@ -6,8 +6,8 @@ function full(){var x=new Image();x.referrerPolicy='no-referrer';x.onload=functi
 if('IntersectionObserver' in window){var iio=new IntersectionObserver(function(es){if(es[0].isIntersecting){iio.disconnect();full()}},{rootMargin:'600px 0px'});iio.observe(im)}else full();
 var ov=d.getElementById('ov'),t;
 function show(){ov.style.display='flex'}
-function hide(){ov.style.display='none';clearTimeout(t);t=setTimeout(show,150000)}
-t=setTimeout(show,180000);
+function hide(){ov.style.display='none';clearTimeout(t);t=setTimeout(show,180000)}
+t=setTimeout(show,240000);
 d.getElementById('x').onclick=hide;
 ov.onclick=function(e){if(e.target===ov)hide()};
 d.onkeydown=function(e){if(e.key==='Escape'&&ov.style.display==='flex')hide()};
