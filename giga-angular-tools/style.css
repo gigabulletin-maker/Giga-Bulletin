@@ -18,7 +18,7 @@ h1 span:nth-child(3) i{background:#f4f4f4;color:#111;border-bottom:5px solid #c8
 .break i:last-child{background:#c8102e;clip-path:polygon(0 0,100% 50%,0 100%)}
 .break svg{width:38px;height:38px;margin:0 10px;fill:#111;animation:turn 4s linear infinite}
 @keyframes jab{from{transform:scaleX(.8)}}
-.tag{contain:paint;position:relative;display:inline-block;white-space:nowrap;margin-top:8px;font:700 clamp(11px,3.3vw,20px)/2.8 'Noto Serif Bengali',serif}
+.tag{contain:layout;position:relative;display:inline-block;white-space:nowrap;margin-top:8px;font:700 clamp(11px,3.3vw,20px)/3.4 'Noto Serif Bengali',serif}
 .lens{position:absolute;inset:0;background:#111;color:#fff;clip-path:circle(1.5em at 0 50%);animation:lens 4s ease-in-out infinite alternate}
 .reticle{position:absolute;top:50%;left:0;width:3em;height:3em;margin:-1.5em;border:2px solid #e3173a;border-radius:50%;background:linear-gradient(#e3173a,#e3173a) 50%/2px 100% no-repeat;-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%)}
 @keyframes lens{to{clip-path:circle(1.5em at 100% 50%)}}
