@@ -1844,7 +1844,7 @@ brg(close);
 function scheduleFirst(){timer=setTimeout(show,240000)}
 if(document.readyState==='complete')scheduleFirst();else window.addEventListener('load',scheduleFirst,{once:true});
 function show(){previous=document.activeElement;pop.classList.add('on');syncModalScroll();close.focus()}
-function hide(){pop.classList.remove('on');syncModalScroll();clearTimeout(timer);timer=setTimeout(show,300000);if(previous&&previous.isConnected)previous.focus()}
+function hide(){pop.classList.remove('on');syncModalScroll();clearTimeout(timer);timer=setTimeout(show,180000);if(previous&&previous.isConnected)previous.focus()}
 close.onclick=hide;pop.addEventListener('click',e=>{if(e.target===pop)hide()});
 document.addEventListener('keydown',e=>{if(!pop.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hide()}if(e.key==='Tab'){const link=pop.querySelector('a');if(e.shiftKey&&document.activeElement===close){e.preventDefault();link.focus()}else if(!e.shiftKey&&document.activeElement===link){e.preventDefault();close.focus()}}},true);
 })();
