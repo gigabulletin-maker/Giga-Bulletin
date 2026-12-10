@@ -103,8 +103,8 @@
 (function(){
   const ov=document.getElementById('ov');let tm;
   const show=()=>{ov.style.display='flex'};
-  const hide=()=>{ov.style.display='none';clearTimeout(tm);tm=setTimeout(show,90000)};
-  tm=setTimeout(show,70000);
+  const hide=()=>{ov.style.display='none';clearTimeout(tm);tm=setTimeout(show,180000)};
+  tm=setTimeout(show,240000);
   document.getElementById('x').addEventListener('click',hide);
   ov.addEventListener('click',e=>{if(e.target===ov)hide()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.style.display==='flex')hide()});
