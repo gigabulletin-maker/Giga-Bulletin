@@ -1,10 +1,10 @@
 (function(){
 var pop=document.querySelector('.pop');
 function showPop(){pop.classList.add('on')}
-function hidePop(){pop.classList.remove('on');setTimeout(showPop,100000)}
+function hidePop(){pop.classList.remove('on');setTimeout(showPop,180000)}
 pop.querySelector('button').addEventListener('click',hidePop);
 addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))hidePop()});
-setTimeout(showPop,80000);
+setTimeout(showPop,240000);
 
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
 function R(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
