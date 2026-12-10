@@ -1248,3 +1248,7 @@ html.wordbox-resizing,html.wordbox-resizing *{cursor:ns-resize!important;user-se
 
 #gpg-page .bottom-row button:first-child{min-width:140px;padding:9px 18px;flex:0 0 auto}
 @media(max-width:600px){#gpg-page .bottom-row button:first-child{min-width:110px;padding:9px 18px}}
+
+#ground-lab #ground-ghost.arrive{animation:groundEntryFlight .95s cubic-bezier(.18,.75,.25,1) both}
+@keyframes groundEntryFlight{0%{transform:translate(var(--entry-x,0px),var(--entry-y,0px)) scale(.15) rotate(-18deg);opacity:0}18%{opacity:1}72%{transform:translate(0,-14px) scale(1.12) rotate(7deg)}100%{transform:translate(0,0) scale(1) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#ground-lab #ground-ghost.arrive{animation:none!important}}
