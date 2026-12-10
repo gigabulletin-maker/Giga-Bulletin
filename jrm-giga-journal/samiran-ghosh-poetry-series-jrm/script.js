@@ -363,10 +363,10 @@
   const hide = () => {
     overlay.style.display = "none";
     clearTimeout(timer);
-    timer = setTimeout(show, 90000);
+    timer = setTimeout(show, 180000);
   };
 
-  timer = setTimeout(show, 70000);
+  timer = setTimeout(show, 240000);
 
   document
     .getElementById("x")
