@@ -658,9 +658,9 @@ document.addEventListener('visibilitychange', () => {
 const popupOverlay = document.getElementById('popupOverlay');
 const popupClose = document.getElementById('popupClose');
 
-setTimeout(() => { popupOverlay.classList.add('show'); }, 18000);
-popupClose.addEventListener('click', () => popupOverlay.classList.remove('show'));
-popupOverlay.addEventListener('click', (e) => { if (e.target === popupOverlay) popupOverlay.classList.remove('show'); });
+let contributionTimer; const showContribution=()=>popupOverlay.classList.add('show'); const hideContribution=()=>{if(!popupOverlay.classList.contains('show'))return;popupOverlay.classList.remove('show');clearTimeout(contributionTimer);contributionTimer=setTimeout(showContribution,180000);}; contributionTimer=setTimeout(showContribution,240000);
+popupClose.addEventListener('click', hideContribution);
+popupOverlay.addEventListener('click', (e) => { if (e.target === popupOverlay) hideContribution(); });
 
 /* ================= TICKER ================= */
 (function(){
