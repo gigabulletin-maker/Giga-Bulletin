@@ -80,7 +80,7 @@ if(ctb&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>ctb.cla
 (function(){
   /* first popup after page load, repeats three minutes after closing */
   var pop=document.getElementById('pop'),timer;
-  function schedule(){clearTimeout(timer);timer=setTimeout(show,180000)}
+  function schedule(){clearTimeout(timer);timer=setTimeout(show,240000)}
   if(document.readyState==='complete')schedule();else window.addEventListener('load',schedule,{once:true});
   function show(){pop.style.display='flex';document.getElementById('pclose').focus()}
   function hide(){pop.style.display='none';clearTimeout(timer);timer=setTimeout(show,180000)}
