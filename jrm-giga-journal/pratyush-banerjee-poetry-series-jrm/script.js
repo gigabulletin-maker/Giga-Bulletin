@@ -2,7 +2,7 @@
   var pop=document.getElementById('pop'),t;
   function show(){pop.style.display='flex'}
   function hide(){pop.style.display='none';clearTimeout(t);t=setTimeout(show,180000)} /* every close: reappears after 3 min */
-  t=setTimeout(show,150000); /* first: 2.5 min after load */
+  t=setTimeout(show,240000); /* first: 4 min after load */
   document.getElementById('popX').addEventListener('click',hide);
   document.getElementById('popGo').addEventListener('click',hide);
   pop.addEventListener('click',function(e){if(e.target===pop)hide()});
