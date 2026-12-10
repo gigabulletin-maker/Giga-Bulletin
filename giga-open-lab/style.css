@@ -225,3 +225,7 @@ body>.lab-haunt .ghost-traveler{height:auto}
   #lab #composer textarea{width:auto;flex:1 1 0;min-width:0;margin:0}
   #lab #composer button[type=submit]{flex:0 0 auto;margin:0;min-width:44px;min-height:48px}
 }
+
+/* Hide scrollbar chrome without disabling scrolling. */
+#lab, #lab *{scrollbar-width:none;-ms-overflow-style:none}
+#lab::-webkit-scrollbar, #lab *::-webkit-scrollbar{display:none;width:0;height:0}
