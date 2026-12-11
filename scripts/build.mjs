@@ -174,7 +174,7 @@ if (process.argv.includes('--sitemap-only')) {
   await writeFile(join(out,'favicon.png'),faviconPng);
   const home=join(out,'index.html');
   const homeHtml=await readFile(home,'utf8');
-  await writeFile(home,homeHtml.replace(/<link\\b[^>]*\\brel=["'](?:shortcut icon|icon)["'][^>]*>/gi,'').replace(/<\\/head\\s*>/i,'<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">\\n</head>'));
+  await writeFile(home,homeHtml.replace(/<link\b[^>]*\brel=["'](?:shortcut icon|icon)["'][^>]*>/gi,'').replace(/<\/head\s*>/i,'<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">\n</head>'));
   const flowPopupRows=[];
   try {
     const flow = await readFile(join(root,'giga-flow/Script/script.js'),'utf8');
