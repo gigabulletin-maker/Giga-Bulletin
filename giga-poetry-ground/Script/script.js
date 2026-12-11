@@ -26,7 +26,10 @@ function restorePoetryDraft(){
     draftSignature=JSON.stringify([items,nw.value,history,redoStack]);
   }catch(e){console.warn('Poetry draft recovery unavailable',e)}
 }
+let draftTimer=0;
+function schedulePoetryDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(savePoetryDraft,250)}
 function savePoetryDraft(){
+  clearTimeout(draftTimer);draftTimer=0;
   try{
     const signature=JSON.stringify([items,nw.value,history,redoStack]);
     if(signature===draftSignature)return;
@@ -35,7 +38,8 @@ function savePoetryDraft(){
   }catch(e){console.warn('Poetry draft storage unavailable',e)}
 }
 restorePoetryDraft();
-nw.addEventListener('input',savePoetryDraft);
+nw.addEventListener('input',schedulePoetryDraft);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)savePoetryDraft()});
 window.addEventListener('pagehide',savePoetryDraft);
 function update(){
   let poem = "";
@@ -48,7 +52,7 @@ function update(){
   });
   if(live.textContent !== poem)live.textContent = poem;
   syncHistoryButtons();
-  savePoetryDraft();
+  schedulePoetryDraft();
 }
 let selectedIndex=-1,menuTrigger=null,dragging=false,dragClickTimer=0;
 const moonMenu=document.getElementById('moon-menu'),moonShade=document.getElementById('moon-shade');
@@ -67,8 +71,7 @@ function availableMoonActions(word){
 }
 function closeMoon(restore=true){
   const previous=menuTrigger;moonMenu.hidden=true;moonShade.hidden=true;selectedIndex=-1;menuTrigger=null;
-  cards.querySelectorAll('.selected').forEach(el=>el.classList.remove('selected'));
-  cards.querySelectorAll('.word[aria-expanded="true"]').forEach(el=>el.setAttribute('aria-expanded','false'));
+  if(previous){previous.closest('.card')?.classList.remove('selected');previous.setAttribute('aria-expanded','false')}
   if(restore&&previous&&previous.isConnected)previous.focus({preventScroll:true});
 }
 function positionMoon(){
@@ -123,15 +126,17 @@ addEventListener('resize',positionMoon);addEventListener('scroll',()=>{if(!moonM
 cards.addEventListener('scroll',()=>{if(!moonMenu.hidden)closeMoon(false)},{passive:true});
 if(window.visualViewport){visualViewport.addEventListener('resize',positionMoon);visualViewport.addEventListener('scroll',positionMoon)}
 function render(){
-  closeMoon(false);const frag=document.createDocumentFragment();
+  closeMoon(false);const pool=new Map();for(const node of cards.children){const key=node.dataset.token;if(!pool.has(key))pool.set(key,[]);pool.get(key).push(node)}
+  const desired=[];
   items.forEach((t,i)=>{
-    const d=document.createElement('div'),isBreak=t==='⏎';d.className='card'+(isBreak?' break':'');
+    const reused=pool.get(t)?.shift();if(reused){desired.push(reused);return}
+    const d=document.createElement('div'),isBreak=t==='⏎';d.className='card'+(isBreak?' break':'');d.dataset.token=t;
     const word=document.createElement('button');word.type='button';word.className='word';word.textContent=isBreak?'⤶':t;
     if(!isBreak){word.setAttribute('aria-haspopup','dialog');word.setAttribute('aria-expanded','false');word.onclick=()=>{const current=[...cards.children].indexOf(d);if(current>=0)openMoon(current,word)}}
     else{word.setAttribute('aria-label','নতুন পঙ্‌ক্তি');word.tabIndex=-1}
     const remove=document.createElement('button');remove.type='button';remove.className='icon';remove.textContent='×';remove.setAttribute('aria-label',(isBreak?'নতুন পঙ্‌ক্তি':t)+' মুছুন');
-    remove.onclick=e=>{e.stopPropagation();if(dragging)return;const current=[...cards.children].indexOf(d);if(current<0)return;saveHistory();items.splice(current,1);render()};d.append(word,remove);frag.append(d);
-  });cards.replaceChildren(frag);update();
+    remove.onclick=e=>{e.stopPropagation();if(dragging)return;const current=[...cards.children].indexOf(d);if(current<0)return;saveHistory();items.splice(current,1);render()};d.append(word,remove);desired.push(d);
+  });for(let i=0;i<desired.length;i++){if(cards.children[i]!==desired[i])cards.insertBefore(desired[i],cards.children[i]||null)}while(cards.children.length>desired.length)cards.lastElementChild.remove();update();
 }
 let puzzleScrollLocked=false;
 function preventPuzzleScroll(e){if(puzzleScrollLocked&&e.cancelable)e.preventDefault()}
@@ -283,7 +288,7 @@ setupWordboxResize(document.getElementById('cards'),document.getElementById('car
 (()=>{const $=id=>document.getElementById(id),dialog=$('ground-lab'),messages=$('ground-lab-messages'),nameForm=$('ground-lab-name'),room=$('ground-lab-room'),sendForm=$('ground-lab-send');let poem='',poetName='',recordId='',recordConsent=false,context=[],session=0,busy=false,controller;
 function formatted(el,text){el.replaceChildren();const lines=text.split('\n');lines.forEach((line,i)=>{if(i)el.append(document.createTextNode('\n'));const heading=/^\s*#{1,6}\s*/.test(line);line=line.replace(/^\s*#{1,6}\s*/,'').replace(/^\s*[*-]\s+/,'• ');const target=heading?document.createElement('strong'):el;for(const part of line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)){if(/^\*.+\*$/.test(part)){const b=document.createElement('strong');b.textContent=part.replace(/[*#]/g,'');target.append(b)}else target.append(document.createTextNode(part.replace(/[*#]/g,'')))}if(heading)el.append(target)})}
 let ghostTimer,gestureTimer;const ghost=$('ground-ghost'),traveler=ghost.querySelector('.ghost-traveler');function mood(value){traveler.dataset.mood=value==='thinking'?'thoughtful':value||'happy';traveler.classList.toggle('thinking',value==='thinking')}
-function gesture(){if(!dialog.open)return;const actions=['act-dance','act-spin','eating','tongue-out','act-blast','fly'];const action=actions[Math.floor(Math.random()*actions.length)];if(!busy){const faces=['happy','excited','surprised','thoughtful','angry','sad'];mood(faces[Math.floor(Math.random()*faces.length)])}traveler.classList.remove(...actions);ghost.classList.remove('roam','arrive','fly');const target=messages.lastElementChild;target?.classList.remove('ground-bitten','ground-licked');void ghost.offsetWidth;ghost.classList.add(action==='fly'?'fly':'roam');traveler.classList.add(action);if(action==='eating'||action==='tongue-out'){target?.classList.add(action==='eating'?'ground-bitten':'ground-licked')}clearTimeout(gestureTimer);gestureTimer=setTimeout(()=>{traveler.classList.remove(...actions);ghost.classList.remove('roam','fly');target?.classList.remove('ground-bitten','ground-licked')},1900)}
+function gesture(){if(!dialog.open||document.hidden)return;const actions=['act-dance','act-spin','eating','tongue-out','act-blast','fly'];const action=actions[Math.floor(Math.random()*actions.length)];if(!busy){const faces=['happy','excited','surprised','thoughtful','angry','sad'];mood(faces[Math.floor(Math.random()*faces.length)])}traveler.classList.remove(...actions);ghost.classList.remove('roam','arrive','fly');const target=messages.lastElementChild;target?.classList.remove('ground-bitten','ground-licked');void ghost.offsetWidth;ghost.classList.add(action==='fly'?'fly':'roam');traveler.classList.add(action);if(action==='eating'||action==='tongue-out'){target?.classList.add(action==='eating'?'ground-bitten':'ground-licked')}clearTimeout(gestureTimer);gestureTimer=setTimeout(()=>{traveler.classList.remove(...actions);ghost.classList.remove('roam','fly');target?.classList.remove('ground-bitten','ground-licked')},1900)}
 function bubble(text,user=false){const el=document.createElement('div');el.className=user?'ground-user':'ground-vut';if(user)el.textContent=text;else formatted(el,text);messages.append(el);messages.scrollTop=messages.scrollHeight;return el}
 function close(){clearInterval(ghostTimer);clearTimeout(gestureTimer);session++;controller?.abort();busy=false;context=[];dialog.close()}
 $('ground-lab-close').onclick=close;dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
