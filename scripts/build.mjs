@@ -181,9 +181,12 @@ if (process.argv.includes('--sitemap-only')) {
   }
   if(!faviconPng)throw Error('96px brand favicon PNG missing');
   await writeFile(join(out,'favicon.png'),faviconPng);
-  const home=join(out,'index.html');
-  const homeHtml=await readFile(home,'utf8');
-  await writeFile(home,homeHtml.replace(/<link\b[^>]*\brel=["'](?:shortcut icon|icon)["'][^>]*>/gi,'').replace(/<\/head\s*>/i,'<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">\n</head>'));
+  // Use the same stable favicon on every public HTML page.
+  for(const f of files.filter(f=>f.endsWith('.html')&&!f.startsWith('admin/'))){
+    const dest=join(out,f);
+    const html=await readFile(dest,'utf8');
+    await writeFile(dest,html.replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i,head=>head.replace(/<link\b[^>]*\brel\s*=\s*["'](?:shortcut icon|icon)["'][^>]*>/gi,'').replace(/<\/head\s*>/i,'<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">\n</head>')));
+  }
   const flowPopupRows=[];
   try {
     const flow = await readFile(join(root,'giga-flow/Script/script.js'),'utf8');
