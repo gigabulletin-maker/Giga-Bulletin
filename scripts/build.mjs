@@ -152,6 +152,15 @@ if (process.argv.includes('--sitemap-only')) {
         return nav.replace(anchor('giga-flow'), '').replace(anchor('giga-open-lab'), '').replace(translation, translation + '\n' + lab + '\n' + flow);
       });
       const literary = pagePaths.includes(f) ? await readingPage(html,f,route(f),root) : {html,rows:[]};
+      // Uniform social sharing metadata on every public HTML page.
+      literary.html = literary.html.replace(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i, head => {
+        const fields = ['og:title','og:description','twitter:title','twitter:description'];
+        head = head.replace(/<meta\b[^>]*>/gi, tag => {
+          const key = tag.match(/\b(?:name|property)\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+          return fields.includes(key) ? '' : tag;
+        });
+        return head.replace(/<\/head\s*>/i, end => '<meta property="og:title" content="গিগা বুলেটিন">\n<meta property="og:description" content="কবিতার একবিংশ আয়ুকাল">\n<meta name="twitter:title" content="গিগা বুলেটিন">\n<meta name="twitter:description" content="কবিতার একবিংশ আয়ুকাল">\n'+end);
+      });
       readingRows.push(...literary.rows);
       const alreadyTagged = literary.html.includes(measurementId);
       await writeFile(dest, (alreadyTagged ? literary.html : literary.html.replace(/<\/head\s*>/i, end => analyticsTag + '\n' + end)).replace(/<\/head\s*>/i,end=>"<script>(function(){if(location.pathname.startsWith('/admin/'))return;function ping(){try{if(document.hidden||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||localStorage.getItem('giga-analytics-consent')!=='granted')return;let id=sessionStorage.getItem('giga-visitor-id');if(!id){id=crypto.randomUUID();sessionStorage.setItem('giga-visitor-id',id);}fetch('/api/visitor-event/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,browser:(function(){let b=localStorage.getItem('giga-visitor-browser');if(!b){b=crypto.randomUUID();localStorage.setItem('giga-visitor-browser',b);}return b;})(),consent:true,page:location.pathname,title:document.title.slice(0,180)}),keepalive:true}).catch(()=>{});}catch{}}ping();setInterval(ping,60000);document.addEventListener('visibilitychange',ping);document.addEventListener('click',function(e){const b=e.target.closest('[data-giga-consent]');if(b){if(b.dataset.gigaConsent==='denied'){localStorage.removeItem('giga-visitor-browser');sessionStorage.removeItem('giga-visitor-id');}else setTimeout(ping,0);}});})();</script>"+end));
