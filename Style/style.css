@@ -82,6 +82,8 @@ section{position:relative}
   color:#fff;
 }
 .hero h1 .giga{
+  font-family:'Noto Serif Bengali',serif;
+  font-weight:700;
   color:#fff;
   text-shadow:0 0 2px #fff,0 0 10px rgba(255,32,32,.9),0 0 26px rgba(255,32,32,.6);
   animation:tube 6.5s steps(1,end) infinite;
