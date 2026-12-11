@@ -159,6 +159,22 @@ if (process.argv.includes('--sitemap-only')) {
       await copyFile(join(root, f), dest);
     }
   }
+  // Reuse the original 96px PNG embedded in the existing brand ICO.
+  const ico=await readFile(join(root,'favicon.ico'));
+  const iconCount=ico.readUInt16LE(4);
+  let faviconPng;
+  for(let i=0;i<iconCount;i++){
+    const at=6+i*16;
+    if(ico[at]!==96||ico[at+1]!==96)continue;
+    const start=ico.readUInt32LE(at+12),size=ico.readUInt32LE(at+8);
+    const bytes=ico.subarray(start,start+size);
+    if(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))faviconPng=bytes;
+  }
+  if(!faviconPng)throw Error('96px brand favicon PNG missing');
+  await writeFile(join(out,'favicon.png'),faviconPng);
+  const home=join(out,'index.html');
+  const homeHtml=await readFile(home,'utf8');
+  await writeFile(home,homeHtml.replace(/<link\\b[^>]*\\brel=["'](?:shortcut icon|icon)["'][^>]*>/gi,'').replace(/<\\/head\\s*>/i,'<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">\\n</head>'));
   const flowPopupRows=[];
   try {
     const flow = await readFile(join(root,'giga-flow/Script/script.js'),'utf8');
