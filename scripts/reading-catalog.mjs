@@ -107,7 +107,7 @@ function safeJson(value){return JSON.stringify(value).replace(/</g,'\\u003c')}
 function addScript(html,config){
  // Replace the original single-page opt-in, preserving its placement and timing.
  html=html.replace(/<script\b[^>]*\bsrc=["']\/assets\/reading-launcher\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/gi,'');
- const tag='<script type="application/json" id="giga-reading-config">'+safeJson(config)+'</script>\n<script src="/assets/reading-launcher.js?v=6" defer></script>\n';
+ const tag='<script type="application/json" id="giga-reading-config">'+safeJson(config)+'</script>\n<script src="/assets/reading-launcher.js?v=7" defer></script>\n';
  return html.replace(/<\/body\s*>/i,tag+'$&');
 }
 function heading(n){const all=nodes(n);const h=all.find(x=>/^h[1-6]$/.test(x.tag)&&text(x))||all.find(x=>['ptitle','poem-title','title','ttl','pt','hd'].some(c=>cls(x,c))&&text(x));return h?cleanTitle(text(h)):''}
